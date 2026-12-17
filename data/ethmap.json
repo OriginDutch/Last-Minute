@@ -1,0 +1,5032 @@
+{
+"am0": [
+21,
+"white Southern European (Mediterranean)",
+"slightly overgrown hair, patchy beard."
+],
+"am1": [
+31,
+"white Northern European",
+"receding hairline, moustache."
+],
+"am2": [
+26,
+"Black West African",
+"short and practical, moustache."
+],
+"am3": [
+23,
+"North African / Arab",
+"receding hairline, patchy beard, high cheekbones."
+],
+"am4": [
+27,
+"white Eastern European",
+"plain fringe, three-day stubble."
+],
+"am5": [
+29,
+"white Southern European (Mediterranean)",
+"short back and sides, stubble, wide flat nose."
+],
+"am6": [
+33,
+"Black West African",
+"short and practical, sideburns, wide-set eyes."
+],
+"am7": [
+23,
+"white Northern European",
+"short back and sides, clean-shaven."
+],
+"am8": [
+26,
+"South Asian",
+"short and practical, patchy beard."
+],
+"am9": [
+22,
+"North African / Arab",
+"shaved head, clean-shaven, freckles."
+],
+"am10": [
+21,
+"white Northern European",
+"thinning on top, three-day stubble."
+],
+"am11": [
+33,
+"South Asian",
+"slightly overgrown hair, patchy beard."
+],
+"am12": [
+29,
+"white Eastern European",
+"short and practical, stubble."
+],
+"am13": [
+31,
+"white Southern European (Mediterranean)",
+"short back and sides, patchy beard."
+],
+"am14": [
+33,
+"white Southern European (Mediterranean)",
+"short and practical, sideburns."
+],
+"am15": [
+34,
+"white Eastern European",
+"messy side parting, patchy beard, rosy cheeks."
+],
+"am16": [
+20,
+"white Northern European",
+"short back and sides, full beard."
+],
+"am17": [
+23,
+"white Northern European",
+"shaved head, three-day stubble."
+],
+"am18": [
+23,
+"white Eastern European",
+"buzz cut, clean-shaven."
+],
+"am19": [
+27,
+"mixed Black and white",
+"shaved head, three-day stubble."
+],
+"am20": [
+23,
+"white Northern European",
+"slightly overgrown hair, clean-shaven."
+],
+"am21": [
+20,
+"mixed Black and white",
+"short and practical, patchy beard."
+],
+"am22": [
+30,
+"North African / Arab",
+"slightly overgrown hair, clean-shaven, dimples."
+],
+"am23": [
+27,
+"white Eastern European",
+"slightly overgrown hair, full beard."
+],
+"am24": [
+29,
+"Latin American",
+"short and practical, full beard."
+],
+"am25": [
+29,
+"white Eastern European",
+"curly and a bit long, three-day stubble."
+],
+"am26": [
+23,
+"mixed Black and white",
+"thinning on top, stubble."
+],
+"am27": [
+29,
+"Black West African",
+"mullet, stubble."
+],
+"am28": [
+34,
+"white Northern European",
+"buzz cut, some grey, moustache, mole on cheek."
+],
+"am29": [
+24,
+"white Southern European (Mediterranean)",
+"plain fringe, three-day stubble, very thin face."
+],
+"am30": [
+30,
+"Black Caribbean",
+"shaved head, patchy beard, wide flat nose."
+],
+"am31": [
+28,
+"Black Caribbean",
+"short and practical, patchy beard, dimples."
+],
+"am32": [
+26,
+"white Southern European (Mediterranean)",
+"buzz cut, full beard, round chubby face."
+],
+"am33": [
+32,
+"North African / Arab",
+"slightly overgrown hair, stubble."
+],
+"am34": [
+22,
+"white Southern European (Mediterranean)",
+"shaved head, clean-shaven."
+],
+"am35": [
+23,
+"mixed Black and white",
+"thinning on top, moustache."
+],
+"am36": [
+30,
+"South Asian",
+"short back and sides, some grey, patchy beard, small scar on eyebrow."
+],
+"am37": [
+25,
+"white Northern European",
+"plain fringe, stubble, deep-set eyes."
+],
+"am38": [
+26,
+"Black West African",
+"short and practical, patchy beard."
+],
+"am39": [
+30,
+"white Southern European (Mediterranean)",
+"curly and a bit long, moustache."
+],
+"am40": [
+30,
+"white Eastern European",
+"short back and sides, clean-shaven."
+],
+"am41": [
+26,
+"Turkish",
+"plain fringe, clean-shaven."
+],
+"am42": [
+26,
+"white Southern European (Mediterranean)",
+"ginger short hair, patchy beard."
+],
+"am43": [
+30,
+"Black Caribbean",
+"mullet, some grey, sideburns."
+],
+"am44": [
+20,
+"Black Caribbean",
+"receding hairline, moustache, small scar on eyebrow."
+],
+"am45": [
+23,
+"mixed Black and white",
+"shaved head, clean-shaven."
+],
+"am46": [
+32,
+"Latin American",
+"mullet, full beard."
+],
+"am47": [
+31,
+"Black Caribbean",
+"mullet, clean-shaven, very thin face."
+],
+"am48": [
+33,
+"white Northern European",
+"thinning on top, stubble."
+],
+"am49": [
+30,
+"white Northern European",
+"messy side parting, some grey, clean-shaven."
+],
+"am50": [
+29,
+"white Northern European",
+"short spiky hair, stubble, cauliflower ear."
+],
+"am51": [
+26,
+"white Eastern European",
+"plain fringe, patchy beard."
+],
+"am52": [
+23,
+"Black West African",
+"curly top fade, patchy beard, round chubby face."
+],
+"am53": [
+33,
+"white Southern European (Mediterranean)",
+"wavy medium hair, sideburns, deep-set eyes."
+],
+"am54": [
+24,
+"Black West African",
+"receding hairline, clean-shaven, deep-set eyes."
+],
+"am55": [
+21,
+"mixed Black and white",
+"short afro, sideburns."
+],
+"am56": [
+20,
+"white Northern European",
+"short back and sides, moustache."
+],
+"am57": [
+31,
+"white Northern European",
+"short and practical, stubble."
+],
+"am58": [
+26,
+"Black Caribbean",
+"grown-out buzz cut, three-day stubble, thin hooked nose."
+],
+"am59": [
+28,
+"white Southern European (Mediterranean)",
+"mullet, stubble, deep-set eyes."
+],
+"am60": [
+29,
+"mixed Black and white",
+"neat side parting, moustache."
+],
+"am61": [
+26,
+"white Northern European",
+"curly and a bit long, sideburns."
+],
+"am62": [
+26,
+"white Northern European",
+"balding with short sides, moustache."
+],
+"am63": [
+28,
+"Black Caribbean",
+"short twists, full beard."
+],
+"am64": [
+32,
+"mixed Black and white",
+"short back and sides, sideburns."
+],
+"am65": [
+21,
+"white Southern European (Mediterranean)",
+"neat side parting, moustache."
+],
+"am66": [
+22,
+"white Eastern European",
+"curly and a bit long, clean-shaven."
+],
+"am67": [
+24,
+"white Northern European",
+"grown-out buzz cut, full beard."
+],
+"am68": [
+23,
+"East Asian",
+"short and practical, full beard, very thin face."
+],
+"am69": [
+30,
+"white Southern European (Mediterranean)",
+"mullet, full beard."
+],
+"am70": [
+20,
+"Latin American",
+"slightly overgrown hair, moustache."
+],
+"am71": [
+29,
+"North African / Arab",
+"buzz cut, full beard."
+],
+"am72": [
+29,
+"white Northern European",
+"plain fringe, patchy beard."
+],
+"am73": [
+20,
+"East Asian",
+"short spiky hair, moustache, very thin face."
+],
+"am74": [
+22,
+"Black West African",
+"curly top fade, clean-shaven, crooked broken nose."
+],
+"am75": [
+31,
+"white Southern European (Mediterranean)",
+"receding hairline, stubble."
+],
+"am76": [
+34,
+"Black West African",
+"wavy medium hair, some grey, sideburns, weak chin."
+],
+"am77": [
+29,
+"white Southern European (Mediterranean)",
+"balding with short sides, three-day stubble."
+],
+"am78": [
+31,
+"Black West African",
+"thinning on top, sideburns."
+],
+"am79": [
+20,
+"mixed Black and white",
+"short afro, full beard."
+],
+"am80": [
+33,
+"East Asian",
+"curly top fade, stubble."
+],
+"am81": [
+29,
+"Black Caribbean",
+"balding with short sides, stubble."
+],
+"am82": [
+32,
+"white Northern European",
+"curly and a bit long, some grey, clean-shaven."
+],
+"am83": [
+27,
+"mixed Black and white",
+"short back and sides, three-day stubble."
+],
+"am84": [
+29,
+"Black West African",
+"short spiky hair, clean-shaven."
+],
+"am85": [
+28,
+"North African / Arab",
+"wavy medium hair, clean-shaven, tired bags under eyes."
+],
+"am86": [
+25,
+"North African / Arab",
+"receding hairline, sideburns."
+],
+"am87": [
+24,
+"Turkish",
+"thinning on top, clean-shaven, prominent jaw."
+],
+"am88": [
+22,
+"Black West African",
+"messy side parting, full beard."
+],
+"am89": [
+25,
+"mixed Black and white",
+"slightly overgrown hair, clean-shaven."
+],
+"am90": [
+28,
+"Black Caribbean",
+"plain fringe, sideburns."
+],
+"am91": [
+34,
+"East Asian",
+"shaved head, some grey, three-day stubble, wide-set eyes."
+],
+"am92": [
+33,
+"mixed Black and white",
+"short twists, patchy beard."
+],
+"am93": [
+22,
+"white Eastern European",
+"neat side parting, full beard."
+],
+"am94": [
+24,
+"white Eastern European",
+"grown-out buzz cut, full beard, heavy eyelids."
+],
+"am95": [
+22,
+"Black West African",
+"buzz cut, moustache."
+],
+"am96": [
+25,
+"white Eastern European",
+"plain fringe, moustache."
+],
+"am97": [
+30,
+"Black West African",
+"receding hairline, full beard."
+],
+"am98": [
+27,
+"Black Caribbean",
+"shaved head, moustache."
+],
+"am99": [
+22,
+"mixed Black and white",
+"short twists, stubble, thin hooked nose."
+],
+"am100": [
+23,
+"white Northern European",
+"buzz cut, full beard."
+],
+"am101": [
+28,
+"mixed Black and white",
+"balding with short sides, three-day stubble."
+],
+"am102": [
+29,
+"Turkish",
+"short and practical, stubble, cauliflower ear."
+],
+"am103": [
+30,
+"South Asian",
+"curly and a bit long, sideburns."
+],
+"am104": [
+22,
+"white Northern European",
+"thinning on top, moustache, freckles."
+],
+"am105": [
+32,
+"North African / Arab",
+"short spiky hair, full beard."
+],
+"am106": [
+31,
+"white Northern European",
+"ginger short hair, some grey, sideburns."
+],
+"am107": [
+34,
+"South Asian",
+"short back and sides, some grey, moustache."
+],
+"am108": [
+21,
+"white Northern European",
+"wavy medium hair, stubble."
+],
+"am109": [
+33,
+"Latin American",
+"messy side parting, three-day stubble, wide-set eyes."
+],
+"am110": [
+32,
+"white Eastern European",
+"neat side parting, clean-shaven."
+],
+"am111": [
+27,
+"North African / Arab",
+"mullet, three-day stubble."
+],
+"am112": [
+33,
+"white Northern European",
+"mullet, some grey, sideburns."
+],
+"am113": [
+33,
+"Black Caribbean",
+"short back and sides, patchy beard, dimples."
+],
+"am114": [
+28,
+"South Asian",
+"plain fringe, clean-shaven."
+],
+"am115": [
+25,
+"white Southern European (Mediterranean)",
+"ginger short hair, moustache."
+],
+"am116": [
+25,
+"white Northern European",
+"balding with short sides, full beard."
+],
+"am117": [
+33,
+"white Eastern European",
+"grown-out buzz cut, patchy beard."
+],
+"am118": [
+20,
+"Black West African",
+"buzz cut, patchy beard."
+],
+"am119": [
+31,
+"white Northern European",
+"neat side parting, patchy beard, weak chin."
+],
+"am120": [
+30,
+"North African / Arab",
+"curly and a bit long, sideburns, acne marks."
+],
+"am121": [
+22,
+"mixed Black and white",
+"short twists, full beard."
+],
+"am122": [
+30,
+"Black West African",
+"short spiky hair, some grey, full beard."
+],
+"am123": [
+23,
+"North African / Arab",
+"receding hairline, full beard, very thin face."
+],
+"am124": [
+23,
+"Black West African",
+"thinning on top, clean-shaven."
+],
+"am125": [
+21,
+"North African / Arab",
+"curly top fade, clean-shaven."
+],
+"am126": [
+34,
+"white Eastern European",
+"wavy medium hair, clean-shaven."
+],
+"am127": [
+31,
+"white Northern European",
+"short and practical, clean-shaven."
+],
+"am128": [
+26,
+"white Northern European",
+"shaved head, full beard, thick unibrow."
+],
+"am129": [
+24,
+"Turkish",
+"balding with short sides, patchy beard."
+],
+"am130": [
+23,
+"Turkish",
+"grown-out buzz cut, sideburns."
+],
+"am131": [
+32,
+"Black West African",
+"short back and sides, some grey, full beard, rosy cheeks."
+],
+"am132": [
+32,
+"East Asian",
+"short and practical, clean-shaven."
+],
+"am133": [
+25,
+"mixed Black and white",
+"curly top fade, stubble."
+],
+"am134": [
+23,
+"mixed Black and white",
+"messy side parting, three-day stubble."
+],
+"am135": [
+29,
+"Turkish",
+"neat side parting, sideburns."
+],
+"am136": [
+27,
+"Black West African",
+"short afro, stubble, dimples."
+],
+"am137": [
+28,
+"Turkish",
+"plain fringe, three-day stubble."
+],
+"am138": [
+24,
+"South Asian",
+"slightly overgrown hair, full beard, crooked broken nose."
+],
+"am139": [
+28,
+"North African / Arab",
+"curly and a bit long, full beard, small scar on eyebrow."
+],
+"am140": [
+31,
+"white Eastern European",
+"receding hairline, sideburns."
+],
+"am141": [
+27,
+"white Eastern European",
+"thinning on top, sideburns."
+],
+"am142": [
+26,
+"white Southern European (Mediterranean)",
+"short spiky hair, full beard, rosy cheeks."
+],
+"am143": [
+21,
+"Black West African",
+"short twists, full beard."
+],
+"y0": [
+22,
+"Black West African",
+"side parting, neat, small goatee, wide flat nose."
+],
+"y1": [
+22,
+"Black Caribbean",
+"mullet, faint wispy moustache, small scar on eyebrow."
+],
+"y2": [
+22,
+"mixed Black and white",
+"mullet, small goatee."
+],
+"y3": [
+21,
+"North African / Arab",
+"crew cut, clean-shaven."
+],
+"y4": [
+22,
+"white Eastern European",
+"crew cut, clean-shaven."
+],
+"y5": [
+21,
+"white Southern European (Mediterranean)",
+"shaggy surfer hair, patchy stubble."
+],
+"y6": [
+20,
+"white Northern European",
+"mohawk fade, patchy stubble, thick unibrow."
+],
+"y7": [
+18,
+"white Northern European",
+"ginger wavy hair, clean-shaven."
+],
+"y8": [
+22,
+"white Southern European (Mediterranean)",
+"bleached blond crop, patchy stubble."
+],
+"y9": [
+21,
+"white Southern European (Mediterranean)",
+"frosted tips, faint wispy moustache."
+],
+"y10": [
+21,
+"white Southern European (Mediterranean)",
+"shoulder-length straight hair, clean-shaven."
+],
+"y11": [
+20,
+"mixed Black and white",
+"crew cut, faint wispy moustache."
+],
+"y12": [
+19,
+"Black West African",
+"shaggy surfer hair, clean-shaven."
+],
+"y13": [
+22,
+"Black Caribbean",
+"short afro, small goatee, wide flat nose."
+],
+"y14": [
+20,
+"East Asian",
+"crew cut, small goatee, freckles."
+],
+"y15": [
+19,
+"North African / Arab",
+"crew cut, light stubble, very thin face."
+],
+"y16": [
+19,
+"Turkish",
+"side parting, neat, thin chin-strap beard."
+],
+"y17": [
+22,
+"white Southern European (Mediterranean)",
+"side parting, neat, clean-shaven."
+],
+"y18": [
+19,
+"white Northern European",
+"messy curly mop, thin chin-strap beard."
+],
+"y19": [
+18,
+"Black West African",
+"buzz cut, clean-shaven."
+],
+"y20": [
+21,
+"South Asian",
+"shaggy surfer hair, thin chin-strap beard."
+],
+"y21": [
+22,
+"Black West African",
+"spiky gelled hair, small goatee."
+],
+"y22": [
+17,
+"mixed Black and white",
+"long hair tied in a small bun, clean-shaven."
+],
+"y23": [
+21,
+"Black West African",
+"shaggy surfer hair, faint wispy moustache."
+],
+"y24": [
+22,
+"white Northern European",
+"mohawk fade, light stubble."
+],
+"y25": [
+22,
+"white Northern European",
+"side parting, neat, clean-shaven."
+],
+"y26": [
+22,
+"mixed Black and white",
+"mullet, light stubble, thick unibrow."
+],
+"y27": [
+20,
+"mixed Black and white",
+"French crop with fringe, clean-shaven."
+],
+"y28": [
+20,
+"white Northern European",
+"French crop with fringe, small goatee."
+],
+"y29": [
+21,
+"white Northern European",
+"frosted tips, clean-shaven, thin hooked nose."
+],
+"y30": [
+21,
+"white Southern European (Mediterranean)",
+"shaggy surfer hair, faint wispy moustache, mole on cheek."
+],
+"y31": [
+21,
+"Turkish",
+"crew cut, clean-shaven."
+],
+"y32": [
+19,
+"Black West African",
+"shoulder-length straight hair, small goatee."
+],
+"y33": [
+18,
+"North African / Arab",
+"shaggy surfer hair, light stubble."
+],
+"y34": [
+20,
+"white Northern European",
+"mullet, small goatee, deep-set eyes."
+],
+"y35": [
+20,
+"Black Caribbean",
+"long hair tied in a small bun, small goatee."
+],
+"y36": [
+22,
+"white Southern European (Mediterranean)",
+"buzz cut, small goatee."
+],
+"y37": [
+21,
+"Black Caribbean",
+"French crop with fringe, clean-shaven."
+],
+"y38": [
+20,
+"white Eastern European",
+"spiky gelled hair, clean-shaven."
+],
+"y39": [
+20,
+"white Northern European",
+"skin fade with textured top, light stubble, thin hooked nose."
+],
+"y40": [
+22,
+"mixed Black and white",
+"shoulder-length straight hair, patchy stubble."
+],
+"y41": [
+20,
+"white Southern European (Mediterranean)",
+"bleached blond crop, small goatee, dimples."
+],
+"y42": [
+20,
+"Black West African",
+"shaggy surfer hair, thin chin-strap beard."
+],
+"y43": [
+17,
+"Black West African",
+"spiky gelled hair, clean-shaven."
+],
+"y44": [
+19,
+"white Northern European",
+"frosted tips, small goatee."
+],
+"y45": [
+20,
+"Black West African",
+"curtain fringe, faint wispy moustache."
+],
+"y46": [
+21,
+"white Southern European (Mediterranean)",
+"buzz cut, thin chin-strap beard."
+],
+"y47": [
+22,
+"North African / Arab",
+"buzz cut, clean-shaven."
+],
+"y48": [
+17,
+"mixed Black and white",
+"long hair tied in a small bun, patchy stubble."
+],
+"y49": [
+18,
+"white Northern European",
+"crew cut, clean-shaven."
+],
+"y50": [
+17,
+"white Eastern European",
+"ginger wavy hair, faint wispy moustache, weak chin."
+],
+"y51": [
+21,
+"white Northern European",
+"mullet, clean-shaven."
+],
+"y52": [
+18,
+"white Eastern European",
+"mullet, patchy stubble."
+],
+"y53": [
+17,
+"white Southern European (Mediterranean)",
+"long hair tied in a small bun, clean-shaven, weak chin."
+],
+"y54": [
+21,
+"white Southern European (Mediterranean)",
+"mohawk fade, faint wispy moustache, tired bags under eyes."
+],
+"y55": [
+20,
+"white Northern European",
+"skin fade with textured top, small goatee."
+],
+"y56": [
+21,
+"white Northern European",
+"buzz cut, light stubble."
+],
+"y57": [
+22,
+"Black Caribbean",
+"short twists, thin chin-strap beard."
+],
+"y58": [
+20,
+"white Eastern European",
+"mohawk fade, small goatee."
+],
+"y59": [
+17,
+"Black Caribbean",
+"mohawk fade, light stubble."
+],
+"y60": [
+17,
+"white Northern European",
+"mohawk fade, faint wispy moustache."
+],
+"y61": [
+19,
+"Black Caribbean",
+"long hair tied in a small bun, clean-shaven."
+],
+"y62": [
+21,
+"white Northern European",
+"shoulder-length straight hair, clean-shaven, tired bags under eyes."
+],
+"y63": [
+22,
+"Black West African",
+"shoulder-length straight hair, clean-shaven."
+],
+"y64": [
+18,
+"Black West African",
+"messy curly mop, patchy stubble, thin hooked nose."
+],
+"y65": [
+18,
+"mixed Black and white",
+"buzz cut, patchy stubble."
+],
+"y66": [
+17,
+"Black Caribbean",
+"short afro, light stubble, prominent jaw."
+],
+"y67": [
+20,
+"white Northern European",
+"buzz cut, thin chin-strap beard, sunburnt cheeks."
+],
+"y68": [
+20,
+"Latin American",
+"long hair tied in a small bun, light stubble."
+],
+"y69": [
+19,
+"white Northern European",
+"bleached blond crop, clean-shaven."
+],
+"y70": [
+20,
+"Black West African",
+"spiky gelled hair, light stubble."
+],
+"y71": [
+17,
+"Turkish",
+"French crop with fringe, light stubble."
+],
+"y72": [
+20,
+"mixed Black and white",
+"shoulder-length straight hair, clean-shaven."
+],
+"y73": [
+17,
+"white Southern European (Mediterranean)",
+"frosted tips, small goatee."
+],
+"y74": [
+18,
+"mixed Black and white",
+"tight curls with high top, faint wispy moustache."
+],
+"y75": [
+18,
+"white Northern European",
+"curtain fringe, thin chin-strap beard."
+],
+"y76": [
+19,
+"East Asian",
+"shoulder-length straight hair, small goatee."
+],
+"y77": [
+21,
+"Black Caribbean",
+"curtain fringe, small goatee."
+],
+"y78": [
+22,
+"white Northern European",
+"spiky gelled hair, small goatee."
+],
+"y79": [
+19,
+"white Eastern European",
+"mullet, small goatee, crooked broken nose."
+],
+"y80": [
+17,
+"white Northern European",
+"shaggy surfer hair, faint wispy moustache."
+],
+"y81": [
+18,
+"mixed Black and white",
+"short afro, clean-shaven."
+],
+"y82": [
+22,
+"white Southern European (Mediterranean)",
+"side parting, neat, thin chin-strap beard."
+],
+"y83": [
+19,
+"Black Caribbean",
+"spiky gelled hair, faint wispy moustache."
+],
+"y84": [
+18,
+"Black West African",
+"mohawk fade, clean-shaven."
+],
+"y85": [
+18,
+"North African / Arab",
+"mullet, faint wispy moustache."
+],
+"y86": [
+20,
+"Latin American",
+"long hair tied in a small bun, thin chin-strap beard."
+],
+"y87": [
+17,
+"white Northern European",
+"buzz cut, clean-shaven."
+],
+"y88": [
+19,
+"white Eastern European",
+"skin fade with textured top, faint wispy moustache."
+],
+"y89": [
+21,
+"Turkish",
+"buzz cut, clean-shaven."
+],
+"y90": [
+17,
+"white Southern European (Mediterranean)",
+"mullet, small goatee, big ears."
+],
+"y91": [
+18,
+"North African / Arab",
+"crew cut, small goatee."
+],
+"y92": [
+20,
+"North African / Arab",
+"shaggy surfer hair, patchy stubble, high cheekbones."
+],
+"y93": [
+22,
+"white Northern European",
+"crew cut, thin chin-strap beard."
+],
+"y94": [
+19,
+"white Eastern European",
+"long hair tied in a small bun, faint wispy moustache."
+],
+"y95": [
+20,
+"Latin American",
+"messy curly mop, clean-shaven, thin hooked nose."
+],
+"y96": [
+21,
+"white Southern European (Mediterranean)",
+"curtain fringe, clean-shaven."
+],
+"y97": [
+19,
+"North African / Arab",
+"side parting, neat, thin chin-strap beard, acne marks."
+],
+"y98": [
+20,
+"white Northern European",
+"bleached blond crop, thin chin-strap beard, dimples."
+],
+"y99": [
+20,
+"white Northern European",
+"curtain fringe, clean-shaven."
+],
+"y100": [
+21,
+"white Eastern European",
+"spiky gelled hair, thin chin-strap beard."
+],
+"y101": [
+19,
+"white Northern European",
+"French crop with fringe, clean-shaven."
+],
+"y102": [
+21,
+"white Eastern European",
+"curtain fringe, faint wispy moustache, prominent jaw."
+],
+"y103": [
+22,
+"mixed Black and white",
+"short twists, patchy stubble, big ears."
+],
+"y104": [
+18,
+"white Eastern European",
+"buzz cut, light stubble, tired bags under eyes."
+],
+"y105": [
+18,
+"white Northern European",
+"shaggy surfer hair, patchy stubble."
+],
+"y106": [
+18,
+"Black West African",
+"tight curls with high top, faint wispy moustache."
+],
+"y107": [
+20,
+"East Asian",
+"messy curly mop, patchy stubble."
+],
+"y108": [
+19,
+"white Eastern European",
+"side parting, neat, faint wispy moustache, mole on cheek."
+],
+"y109": [
+22,
+"Black West African",
+"side parting, neat, clean-shaven."
+],
+"y110": [
+17,
+"white Eastern European",
+"spiky gelled hair, faint wispy moustache."
+],
+"y111": [
+19,
+"Black Caribbean",
+"shaggy surfer hair, thin chin-strap beard, rosy cheeks."
+],
+"y112": [
+18,
+"Black Caribbean",
+"French crop with fringe, faint wispy moustache, deep-set eyes."
+],
+"y113": [
+20,
+"North African / Arab",
+"mullet, clean-shaven."
+],
+"y114": [
+20,
+"white Eastern European",
+"ginger wavy hair, light stubble."
+],
+"y115": [
+17,
+"white Southern European (Mediterranean)",
+"skin fade with textured top, clean-shaven."
+],
+"y116": [
+19,
+"mixed Black and white",
+"crew cut, clean-shaven."
+],
+"y117": [
+19,
+"North African / Arab",
+"mohawk fade, clean-shaven."
+],
+"y118": [
+22,
+"white Southern European (Mediterranean)",
+"buzz cut, clean-shaven."
+],
+"y119": [
+21,
+"white Eastern European",
+"frosted tips, clean-shaven."
+],
+"y120": [
+21,
+"Turkish",
+"messy curly mop, patchy stubble."
+],
+"y121": [
+20,
+"Turkish",
+"long hair tied in a small bun, clean-shaven."
+],
+"y122": [
+19,
+"white Southern European (Mediterranean)",
+"bleached blond crop, clean-shaven."
+],
+"y123": [
+22,
+"Black West African",
+"box braids, clean-shaven."
+],
+"y124": [
+18,
+"Black Caribbean",
+"shoulder-length straight hair, small goatee."
+],
+"y125": [
+21,
+"North African / Arab",
+"curtain fringe, clean-shaven, thin hooked nose."
+],
+"y126": [
+21,
+"white Southern European (Mediterranean)",
+"messy curly mop, small goatee."
+],
+"y127": [
+17,
+"white Eastern European",
+"bleached blond crop, faint wispy moustache."
+],
+"y128": [
+18,
+"Black West African",
+"short afro, light stubble, round chubby face."
+],
+"y129": [
+21,
+"white Northern European",
+"mohawk fade, small goatee."
+],
+"y130": [
+18,
+"Black West African",
+"buzz cut, small goatee, acne marks."
+],
+"y131": [
+20,
+"white Southern European (Mediterranean)",
+"shoulder-length straight hair, light stubble."
+],
+"y132": [
+20,
+"mixed Black and white",
+"shaggy surfer hair, patchy stubble, wide flat nose."
+],
+"y133": [
+21,
+"white Southern European (Mediterranean)",
+"ginger wavy hair, patchy stubble."
+],
+"y134": [
+20,
+"white Northern European",
+"spiky gelled hair, clean-shaven."
+],
+"y135": [
+18,
+"white Southern European (Mediterranean)",
+"French crop with fringe, clean-shaven."
+],
+"y136": [
+22,
+"Black West African",
+"crew cut, clean-shaven."
+],
+"y137": [
+18,
+"Black West African",
+"skin fade with textured top, patchy stubble."
+],
+"y138": [
+22,
+"white Southern European (Mediterranean)",
+"long hair tied in a small bun, light stubble, wide-set eyes."
+],
+"y139": [
+22,
+"Black West African",
+"mullet, clean-shaven."
+],
+"y140": [
+22,
+"white Northern European",
+"frosted tips, faint wispy moustache."
+],
+"y141": [
+18,
+"white Southern European (Mediterranean)",
+"side parting, neat, patchy stubble."
+],
+"y142": [
+18,
+"white Eastern European",
+"shoulder-length straight hair, clean-shaven."
+],
+"y143": [
+21,
+"North African / Arab",
+"shaggy surfer hair, faint wispy moustache, sunburnt cheeks."
+],
+"y144": [
+20,
+"Black West African",
+"crew cut, faint wispy moustache."
+],
+"y145": [
+21,
+"Turkish",
+"side parting, neat, clean-shaven, thick unibrow."
+],
+"y146": [
+17,
+"white Southern European (Mediterranean)",
+"messy curly mop, clean-shaven."
+],
+"y147": [
+21,
+"Turkish",
+"curtain fringe, light stubble."
+],
+"y148": [
+20,
+"white Eastern European",
+"long hair tied in a small bun, patchy stubble, weak chin."
+],
+"y149": [
+18,
+"white Southern European (Mediterranean)",
+"frosted tips, clean-shaven."
+],
+"y150": [
+21,
+"Black Caribbean",
+"tight curls with high top, small goatee."
+],
+"y151": [
+20,
+"white Eastern European",
+"skin fade with textured top, patchy stubble."
+],
+"y152": [
+22,
+"white Northern European",
+"French crop with fringe, thin chin-strap beard, weak chin."
+],
+"y153": [
+17,
+"Turkish",
+"spiky gelled hair, small goatee."
+],
+"y154": [
+17,
+"Black Caribbean",
+"buzz cut, clean-shaven, prominent jaw."
+],
+"y155": [
+22,
+"white Northern European",
+"mohawk fade, clean-shaven, weak chin."
+],
+"y156": [
+21,
+"white Southern European (Mediterranean)",
+"ginger wavy hair, clean-shaven."
+],
+"y157": [
+19,
+"white Eastern European",
+"bleached blond crop, thin chin-strap beard."
+],
+"y158": [
+20,
+"Black West African",
+"long hair tied in a small bun, clean-shaven."
+],
+"y159": [
+18,
+"white Eastern European",
+"mullet, faint wispy moustache."
+],
+"y160": [
+21,
+"South Asian",
+"buzz cut, clean-shaven."
+],
+"y161": [
+19,
+"white Eastern European",
+"shaggy surfer hair, thin chin-strap beard, deep-set eyes."
+],
+"y162": [
+20,
+"mixed Black and white",
+"short twists, clean-shaven."
+],
+"y163": [
+17,
+"white Southern European (Mediterranean)",
+"messy curly mop, thin chin-strap beard, wide-set eyes."
+],
+"y164": [
+19,
+"North African / Arab",
+"spiky gelled hair, patchy stubble."
+],
+"y165": [
+20,
+"mixed Black and white",
+"mohawk fade, clean-shaven, crooked broken nose."
+],
+"y166": [
+21,
+"Turkish",
+"curtain fringe, clean-shaven, dimples."
+],
+"y167": [
+17,
+"Turkish",
+"crew cut, faint wispy moustache."
+],
+"y168": [
+22,
+"white Northern European",
+"skin fade with textured top, clean-shaven."
+],
+"y169": [
+20,
+"North African / Arab",
+"French crop with fringe, clean-shaven, prominent jaw."
+],
+"y170": [
+20,
+"Latin American",
+"side parting, neat, patchy stubble."
+],
+"y171": [
+18,
+"white Eastern European",
+"bleached blond crop, small goatee, cauliflower ear."
+],
+"y172": [
+20,
+"Black Caribbean",
+"short afro, thin chin-strap beard."
+],
+"y173": [
+21,
+"mixed Black and white",
+"box braids, clean-shaven."
+],
+"y174": [
+20,
+"Black West African",
+"short afro, faint wispy moustache, high cheekbones."
+],
+"y175": [
+18,
+"East Asian",
+"skin fade with textured top, thin chin-strap beard, cauliflower ear."
+],
+"y176": [
+19,
+"white Southern European (Mediterranean)",
+"buzz cut, patchy stubble."
+],
+"y177": [
+18,
+"Black Caribbean",
+"French crop with fringe, thin chin-strap beard."
+],
+"y178": [
+21,
+"white Northern European",
+"curtain fringe, patchy stubble, thick unibrow."
+],
+"y179": [
+21,
+"North African / Arab",
+"shoulder-length straight hair, faint wispy moustache."
+],
+"y180": [
+18,
+"white Southern European (Mediterranean)",
+"frosted tips, thin chin-strap beard, very thin face."
+],
+"y181": [
+19,
+"mixed Black and white",
+"crew cut, small goatee."
+],
+"y182": [
+22,
+"white Northern European",
+"ginger wavy hair, thin chin-strap beard."
+],
+"y183": [
+21,
+"North African / Arab",
+"spiky gelled hair, thin chin-strap beard."
+],
+"y184": [
+19,
+"North African / Arab",
+"side parting, neat, clean-shaven."
+],
+"y185": [
+19,
+"white Northern European",
+"mullet, thin chin-strap beard."
+],
+"y186": [
+18,
+"Latin American",
+"long hair tied in a small bun, clean-shaven, prominent jaw."
+],
+"y187": [
+19,
+"white Northern European",
+"shaggy surfer hair, small goatee."
+],
+"y188": [
+19,
+"Black Caribbean",
+"box braids, clean-shaven."
+],
+"y189": [
+18,
+"Latin American",
+"messy curly mop, faint wispy moustache."
+],
+"y190": [
+20,
+"white Eastern European",
+"bleached blond crop, clean-shaven."
+],
+"y191": [
+19,
+"South Asian",
+"crew cut, patchy stubble."
+],
+"y192": [
+21,
+"Latin American",
+"curtain fringe, small goatee."
+],
+"y193": [
+17,
+"white Northern European",
+"side parting, neat, small goatee."
+],
+"y194": [
+18,
+"white Northern European",
+"shoulder-length straight hair, light stubble."
+],
+"y195": [
+21,
+"North African / Arab",
+"messy curly mop, patchy stubble."
+],
+"y196": [
+20,
+"white Southern European (Mediterranean)",
+"mullet, clean-shaven, small scar on eyebrow."
+],
+"y197": [
+18,
+"white Eastern European",
+"shaggy surfer hair, patchy stubble."
+],
+"y198": [
+17,
+"Black West African",
+"French crop with fringe, clean-shaven, wide-set eyes."
+],
+"y199": [
+21,
+"South Asian",
+"long hair tied in a small bun, small goatee."
+],
+"y200": [
+20,
+"South Asian",
+"mohawk fade, clean-shaven, sunburnt cheeks."
+],
+"y201": [
+18,
+"Turkish",
+"skin fade with textured top, clean-shaven."
+],
+"y202": [
+19,
+"Black Caribbean",
+"tight curls with high top, thin chin-strap beard."
+],
+"y203": [
+18,
+"white Southern European (Mediterranean)",
+"spiky gelled hair, clean-shaven, prominent jaw."
+],
+"y204": [
+17,
+"mixed Black and white",
+"box braids, patchy stubble."
+],
+"y205": [
+20,
+"Turkish",
+"buzz cut, light stubble, prominent jaw."
+],
+"y206": [
+20,
+"South Asian",
+"spiky gelled hair, patchy stubble."
+],
+"y207": [
+21,
+"white Eastern European",
+"curtain fringe, clean-shaven."
+],
+"y208": [
+21,
+"Black West African",
+"short twists, faint wispy moustache, wide flat nose."
+],
+"y209": [
+19,
+"white Eastern European",
+"crew cut, patchy stubble."
+],
+"y210": [
+18,
+"white Southern European (Mediterranean)",
+"shoulder-length straight hair, thin chin-strap beard."
+],
+"y211": [
+18,
+"Black West African",
+"mohawk fade, small goatee."
+],
+"y212": [
+17,
+"South Asian",
+"mullet, thin chin-strap beard."
+],
+"y213": [
+21,
+"mixed Black and white",
+"skin fade with textured top, patchy stubble."
+],
+"y214": [
+21,
+"Black West African",
+"side parting, neat, light stubble, tired bags under eyes."
+],
+"y215": [
+20,
+"mixed Black and white",
+"shaggy surfer hair, clean-shaven."
+],
+"y216": [
+17,
+"white Southern European (Mediterranean)",
+"ginger wavy hair, light stubble."
+],
+"y217": [
+19,
+"Black Caribbean",
+"long hair tied in a small bun, patchy stubble."
+],
+"y218": [
+20,
+"white Southern European (Mediterranean)",
+"French crop with fringe, faint wispy moustache."
+],
+"y219": [
+20,
+"white Southern European (Mediterranean)",
+"buzz cut, light stubble."
+],
+"y220": [
+22,
+"white Eastern European",
+"messy curly mop, clean-shaven."
+],
+"y221": [
+19,
+"Black West African",
+"short afro, clean-shaven."
+],
+"y222": [
+22,
+"white Eastern European",
+"mullet, light stubble."
+],
+"y223": [
+18,
+"white Northern European",
+"shaggy surfer hair, clean-shaven."
+],
+"y224": [
+17,
+"Black West African",
+"crew cut, thin chin-strap beard, small scar on eyebrow."
+],
+"y225": [
+17,
+"white Eastern European",
+"messy curly mop, patchy stubble."
+],
+"y226": [
+21,
+"Black West African",
+"tight curls with high top, thin chin-strap beard, sunburnt cheeks."
+],
+"y227": [
+19,
+"Black West African",
+"curtain fringe, patchy stubble."
+],
+"y228": [
+20,
+"Black Caribbean",
+"side parting, neat, patchy stubble, round chubby face."
+],
+"y229": [
+19,
+"Turkish",
+"long hair tied in a small bun, faint wispy moustache."
+],
+"y230": [
+21,
+"North African / Arab",
+"shoulder-length straight hair, patchy stubble, heavy eyelids."
+],
+"y231": [
+17,
+"white Eastern European",
+"buzz cut, faint wispy moustache."
+],
+"y232": [
+22,
+"white Eastern European",
+"skin fade with textured top, small goatee."
+],
+"y233": [
+17,
+"Black West African",
+"mohawk fade, faint wispy moustache, rosy cheeks."
+],
+"y234": [
+18,
+"South Asian",
+"French crop with fringe, clean-shaven, heavy eyelids."
+],
+"y235": [
+20,
+"white Northern European",
+"bleached blond crop, light stubble."
+],
+"y236": [
+18,
+"Black Caribbean",
+"short twists, light stubble, wide flat nose."
+],
+"y237": [
+20,
+"Black West African",
+"box braids, faint wispy moustache."
+],
+"y238": [
+18,
+"mixed Black and white",
+"long hair tied in a small bun, light stubble."
+],
+"y239": [
+20,
+"Black West African",
+"tight curls with high top, clean-shaven."
+],
+"y240": [
+22,
+"East Asian",
+"side parting, neat, thin chin-strap beard."
+],
+"y241": [
+21,
+"North African / Arab",
+"curtain fringe, small goatee."
+],
+"y242": [
+22,
+"mixed Black and white",
+"shoulder-length straight hair, light stubble."
+],
+"y243": [
+17,
+"mixed Black and white",
+"spiky gelled hair, clean-shaven."
+],
+"y244": [
+21,
+"Black Caribbean",
+"messy curly mop, patchy stubble, big ears."
+],
+"y245": [
+21,
+"white Eastern European",
+"buzz cut, small goatee, prominent jaw."
+],
+"y246": [
+21,
+"white Northern European",
+"bleached blond crop, small goatee, dimples."
+],
+"y247": [
+20,
+"white Southern European (Mediterranean)",
+"mohawk fade, thin chin-strap beard."
+],
+"y248": [
+22,
+"Turkish",
+"French crop with fringe, patchy stubble."
+],
+"y249": [
+21,
+"white Northern European",
+"crew cut, patchy stubble, tired bags under eyes."
+],
+"y250": [
+22,
+"mixed Black and white",
+"skin fade with textured top, light stubble."
+],
+"y251": [
+21,
+"white Northern European",
+"frosted tips, patchy stubble."
+],
+"y252": [
+19,
+"North African / Arab",
+"shaggy surfer hair, small goatee, cauliflower ear."
+],
+"y253": [
+20,
+"Black West African",
+"short twists, clean-shaven, very thin face."
+],
+"y254": [
+17,
+"Latin American",
+"messy curly mop, patchy stubble, sunburnt cheeks."
+],
+"y255": [
+18,
+"mixed Black and white",
+"crew cut, patchy stubble."
+],
+"y256": [
+21,
+"white Southern European (Mediterranean)",
+"shaggy surfer hair, small goatee, high cheekbones."
+],
+"y257": [
+17,
+"white Northern European",
+"ginger wavy hair, light stubble, thick unibrow."
+],
+"y258": [
+18,
+"East Asian",
+"mullet, clean-shaven, acne marks."
+],
+"y259": [
+18,
+"mixed Black and white",
+"short afro, small goatee."
+],
+"y260": [
+21,
+"white Northern European",
+"curtain fringe, light stubble, round chubby face."
+],
+"y261": [
+17,
+"mixed Black and white",
+"short twists, light stubble."
+],
+"y262": [
+22,
+"white Southern European (Mediterranean)",
+"shoulder-length straight hair, patchy stubble, tired bags under eyes."
+],
+"y263": [
+22,
+"Black West African",
+"skin fade with textured top, small goatee."
+],
+"y264": [
+18,
+"mixed Black and white",
+"tight curls with high top, small goatee, big ears."
+],
+"y265": [
+19,
+"Turkish",
+"French crop with fringe, clean-shaven."
+],
+"y266": [
+18,
+"Black Caribbean",
+"spiky gelled hair, clean-shaven, weak chin."
+],
+"y267": [
+21,
+"East Asian",
+"long hair tied in a small bun, faint wispy moustache."
+],
+"y268": [
+17,
+"East Asian",
+"side parting, neat, clean-shaven."
+],
+"y269": [
+22,
+"white Southern European (Mediterranean)",
+"bleached blond crop, light stubble."
+],
+"y270": [
+18,
+"mixed Black and white",
+"tight curls with high top, thin chin-strap beard."
+],
+"y271": [
+22,
+"mixed Black and white",
+"messy curly mop, faint wispy moustache."
+],
+"y272": [
+22,
+"South Asian",
+"curtain fringe, faint wispy moustache."
+],
+"y273": [
+20,
+"mixed Black and white",
+"spiky gelled hair, small goatee."
+],
+"y274": [
+17,
+"North African / Arab",
+"shoulder-length straight hair, small goatee."
+],
+"y275": [
+19,
+"mixed Black and white",
+"box braids, thin chin-strap beard, prominent jaw."
+],
+"y276": [
+19,
+"white Eastern European",
+"long hair tied in a small bun, clean-shaven."
+],
+"y277": [
+17,
+"Black West African",
+"short twists, patchy stubble, heavy eyelids."
+],
+"y278": [
+20,
+"Black West African",
+"skin fade with textured top, thin chin-strap beard."
+],
+"y279": [
+18,
+"North African / Arab",
+"mohawk fade, thin chin-strap beard, small scar on eyebrow."
+],
+"y280": [
+17,
+"Black West African",
+"shaggy surfer hair, light stubble."
+],
+"y281": [
+19,
+"North African / Arab",
+"side parting, neat, patchy stubble."
+],
+"y282": [
+17,
+"mixed Black and white",
+"French crop with fringe, small goatee."
+],
+"y283": [
+18,
+"white Eastern European",
+"mullet, thin chin-strap beard."
+],
+"y284": [
+18,
+"white Eastern European",
+"buzz cut, thin chin-strap beard."
+],
+"y285": [
+22,
+"white Southern European (Mediterranean)",
+"crew cut, small goatee."
+],
+"y286": [
+18,
+"mixed Black and white",
+"skin fade with textured top, small goatee, round chubby face."
+],
+"y287": [
+22,
+"white Southern European (Mediterranean)",
+"French crop with fringe, thin chin-strap beard."
+],
+"y288": [
+22,
+"white Eastern European",
+"ginger wavy hair, clean-shaven."
+],
+"y289": [
+19,
+"white Northern European",
+"shaggy surfer hair, thin chin-strap beard."
+],
+"y290": [
+22,
+"Black West African",
+"crew cut, small goatee, wide flat nose."
+],
+"y291": [
+21,
+"white Northern European",
+"spiky gelled hair, patchy stubble, prominent jaw."
+],
+"y292": [
+22,
+"South Asian",
+"long hair tied in a small bun, thin chin-strap beard."
+],
+"y293": [
+21,
+"South Asian",
+"side parting, neat, clean-shaven."
+],
+"y294": [
+20,
+"Turkish",
+"buzz cut, patchy stubble."
+],
+"y295": [
+20,
+"Turkish",
+"messy curly mop, clean-shaven."
+],
+"y296": [
+21,
+"Black Caribbean",
+"curtain fringe, patchy stubble, dimples."
+],
+"y297": [
+22,
+"Black Caribbean",
+"mohawk fade, faint wispy moustache."
+],
+"y298": [
+18,
+"Black West African",
+"short afro, patchy stubble."
+],
+"y299": [
+19,
+"Black West African",
+"box braids, thin chin-strap beard, rosy cheeks."
+],
+"y300": [
+17,
+"white Northern European",
+"mullet, patchy stubble, weak chin."
+],
+"y301": [
+17,
+"South Asian",
+"shoulder-length straight hair, clean-shaven."
+],
+"y302": [
+22,
+"Black Caribbean",
+"mohawk fade, thin chin-strap beard."
+],
+"y303": [
+22,
+"South Asian",
+"curtain fringe, small goatee."
+],
+"y304": [
+22,
+"white Northern European",
+"French crop with fringe, patchy stubble."
+],
+"y305": [
+20,
+"Black West African",
+"buzz cut, faint wispy moustache."
+],
+"y306": [
+19,
+"Latin American",
+"long hair tied in a small bun, patchy stubble."
+],
+"y307": [
+19,
+"Black Caribbean",
+"tight curls with high top, clean-shaven."
+],
+"y308": [
+18,
+"white Northern European",
+"spiky gelled hair, thin chin-strap beard."
+],
+"y309": [
+19,
+"North African / Arab",
+"side parting, neat, light stubble, crooked broken nose."
+],
+"y310": [
+20,
+"white Northern European",
+"crew cut, small goatee."
+],
+"y311": [
+20,
+"white Eastern European",
+"shaggy surfer hair, small goatee, big ears."
+],
+"y312": [
+20,
+"Black West African",
+"short twists, small goatee."
+],
+"y313": [
+21,
+"North African / Arab",
+"messy curly mop, faint wispy moustache, crooked broken nose."
+],
+"y314": [
+19,
+"white Eastern European",
+"frosted tips, light stubble."
+],
+"y315": [
+17,
+"Black West African",
+"mullet, small goatee."
+],
+"y316": [
+20,
+"Black Caribbean",
+"box braids, small goatee."
+],
+"y317": [
+19,
+"Black West African",
+"skin fade with textured top, clean-shaven."
+],
+"y318": [
+18,
+"North African / Arab",
+"messy curly mop, clean-shaven."
+],
+"y319": [
+19,
+"white Southern European (Mediterranean)",
+"spiky gelled hair, light stubble."
+],
+"y320": [
+22,
+"Black West African",
+"box braids, light stubble."
+],
+"y321": [
+17,
+"Latin American",
+"buzz cut, small goatee."
+],
+"y322": [
+20,
+"Black Caribbean",
+"crew cut, clean-shaven."
+],
+"y323": [
+22,
+"North African / Arab",
+"shaggy surfer hair, thin chin-strap beard."
+],
+"y324": [
+18,
+"white Southern European (Mediterranean)",
+"skin fade with textured top, light stubble."
+],
+"y325": [
+18,
+"Black West African",
+"French crop with fringe, faint wispy moustache."
+],
+"y326": [
+17,
+"Latin American",
+"mohawk fade, thin chin-strap beard, crooked broken nose."
+],
+"y327": [
+19,
+"white Eastern European",
+"ginger wavy hair, small goatee."
+],
+"y328": [
+20,
+"Latin American",
+"shoulder-length straight hair, thin chin-strap beard."
+],
+"y329": [
+18,
+"East Asian",
+"mullet, light stubble."
+],
+"y330": [
+17,
+"South Asian",
+"curtain fringe, clean-shaven."
+],
+"y331": [
+20,
+"Black West African",
+"tight curls with high top, small goatee, wide-set eyes."
+],
+"y332": [
+22,
+"mixed Black and white",
+"short twists, thin chin-strap beard, cauliflower ear."
+],
+"y333": [
+18,
+"white Northern European",
+"side parting, neat, faint wispy moustache."
+],
+"p0": [
+27,
+"white Southern European (Mediterranean)",
+"skin fade with beard line, clean-shaven."
+],
+"p1": [
+29,
+"Black West African",
+"wavy shoulder-length hair, clean-shaven."
+],
+"p2": [
+28,
+"mixed Black and white",
+"short back and sides, short boxed beard."
+],
+"p3": [
+24,
+"Latin American",
+"slicked back undercut, clean-shaven."
+],
+"p4": [
+29,
+"Turkish",
+"curly top fade, clean-shaven, mole on cheek."
+],
+"p5": [
+26,
+"Latin American",
+"skin fade with beard line, goatee, high cheekbones."
+],
+"p6": [
+26,
+"South Asian",
+"crew cut, long beard."
+],
+"p7": [
+29,
+"North African / Arab",
+"bleached buzz cut, long beard, thick unibrow."
+],
+"p8": [
+23,
+"Turkish",
+"buzz cut, long beard, cauliflower ear."
+],
+"p9": [
+25,
+"South Asian",
+"bleached buzz cut, heavy stubble, freckles."
+],
+"p10": [
+23,
+"white Northern European",
+"wavy shoulder-length hair, long beard."
+],
+"p11": [
+26,
+"Black Caribbean",
+"short back and sides, heavy stubble, tired bags under eyes."
+],
+"p12": [
+27,
+"white Northern European",
+"shaved head, moustache, mole on cheek."
+],
+"p13": [
+26,
+"Black West African",
+"crew cut, moustache, small scar on eyebrow."
+],
+"p14": [
+25,
+"Turkish",
+"long hair with headband, long beard, cauliflower ear."
+],
+"p15": [
+26,
+"Latin American",
+"pompadour, long beard."
+],
+"p16": [
+24,
+"North African / Arab",
+"buzz cut, moustache."
+],
+"p17": [
+29,
+"white Northern European",
+"tight curly short hair, goatee."
+],
+"p18": [
+26,
+"white Eastern European",
+"skin fade with beard line, goatee, cauliflower ear."
+],
+"p19": [
+25,
+"white Eastern European",
+"neat side parting, goatee."
+],
+"p20": [
+26,
+"mixed Black and white",
+"wavy shoulder-length hair, designer stubble."
+],
+"p21": [
+29,
+"Latin American",
+"textured quiff, short boxed beard."
+],
+"p22": [
+24,
+"Black Caribbean",
+"man bun, short boxed beard."
+],
+"p23": [
+23,
+"South Asian",
+"skin fade with beard line, goatee."
+],
+"p24": [
+23,
+"North African / Arab",
+"bleached buzz cut, heavy stubble, mole on cheek."
+],
+"p25": [
+25,
+"South Asian",
+"buzz cut, goatee."
+],
+"p26": [
+27,
+"Black West African",
+"crew cut, short boxed beard, thick unibrow."
+],
+"p27": [
+24,
+"Black West African",
+"high top fade, clean-shaven, thin hooked nose."
+],
+"p28": [
+29,
+"North African / Arab",
+"slicked back undercut, long beard."
+],
+"p29": [
+27,
+"white Southern European (Mediterranean)",
+"curly top fade, heavy stubble."
+],
+"p30": [
+29,
+"white Southern European (Mediterranean)",
+"long hair with headband, short boxed beard."
+],
+"p31": [
+25,
+"white Northern European",
+"short back and sides, goatee."
+],
+"p32": [
+24,
+"white Southern European (Mediterranean)",
+"short back and sides, clean-shaven, crooked broken nose."
+],
+"p33": [
+25,
+"Black Caribbean",
+"crew cut, goatee."
+],
+"p34": [
+27,
+"Black West African",
+"short back and sides, moustache, freckles."
+],
+"p35": [
+28,
+"Black Caribbean",
+"tight curly short hair, full thick beard."
+],
+"p36": [
+25,
+"white Eastern European",
+"tight curly short hair, clean-shaven."
+],
+"p37": [
+25,
+"North African / Arab",
+"wavy shoulder-length hair, heavy stubble."
+],
+"p38": [
+26,
+"Black West African",
+"cornrows, goatee."
+],
+"p39": [
+24,
+"Black Caribbean",
+"messy medium hair, full thick beard."
+],
+"p40": [
+25,
+"white Northern European",
+"neat side parting, designer stubble, wide-set eyes."
+],
+"p41": [
+23,
+"white Northern European",
+"receding, cropped short, heavy stubble, weak chin."
+],
+"p42": [
+25,
+"white Eastern European",
+"buzz cut, long beard."
+],
+"p43": [
+24,
+"white Southern European (Mediterranean)",
+"short back and sides, short boxed beard."
+],
+"p44": [
+24,
+"Turkish",
+"skin fade with beard line, full thick beard."
+],
+"p45": [
+25,
+"Latin American",
+"pompadour, designer stubble."
+],
+"p46": [
+26,
+"mixed Black and white",
+"tight curly short hair, moustache."
+],
+"p47": [
+29,
+"white Eastern European",
+"skin fade with beard line, designer stubble, wide-set eyes."
+],
+"p48": [
+26,
+"white Southern European (Mediterranean)",
+"curly top fade, full thick beard."
+],
+"p49": [
+27,
+"East Asian",
+"skin fade with beard line, heavy stubble."
+],
+"p50": [
+27,
+"white Eastern European",
+"messy medium hair, goatee."
+],
+"p51": [
+28,
+"mixed Black and white",
+"buzz cut, heavy stubble."
+],
+"p52": [
+27,
+"white Eastern European",
+"curly top fade, long beard."
+],
+"p53": [
+25,
+"Black West African",
+"skin fade with beard line, long beard."
+],
+"p54": [
+26,
+"white Southern European (Mediterranean)",
+"shaved head, long beard, thick unibrow."
+],
+"p55": [
+24,
+"Black West African",
+"short dreadlocks, moustache."
+],
+"p56": [
+24,
+"Black West African",
+"cornrows, full thick beard."
+],
+"p57": [
+24,
+"mixed Black and white",
+"receding, cropped short, long beard."
+],
+"p58": [
+27,
+"Black West African",
+"shaved head, moustache."
+],
+"p59": [
+24,
+"Turkish",
+"neat side parting, short boxed beard."
+],
+"p60": [
+28,
+"Turkish",
+"short back and sides, designer stubble."
+],
+"p61": [
+23,
+"white Eastern European",
+"crew cut, short boxed beard."
+],
+"p62": [
+29,
+"white Northern European",
+"pompadour, long beard."
+],
+"p63": [
+24,
+"white Eastern European",
+"tight curly short hair, designer stubble."
+],
+"p64": [
+26,
+"white Northern European",
+"pompadour, designer stubble."
+],
+"p65": [
+23,
+"white Eastern European",
+"tight curly short hair, short boxed beard."
+],
+"p66": [
+25,
+"Black West African",
+"receding, cropped short, heavy stubble."
+],
+"p67": [
+28,
+"North African / Arab",
+"wavy shoulder-length hair, short boxed beard."
+],
+"p68": [
+25,
+"white Southern European (Mediterranean)",
+"pompadour, clean-shaven."
+],
+"p69": [
+24,
+"mixed Black and white",
+"pompadour, clean-shaven, small scar on eyebrow."
+],
+"p70": [
+26,
+"white Northern European",
+"long hair with headband, full thick beard, rosy cheeks."
+],
+"p71": [
+25,
+"white Eastern European",
+"skin fade with beard line, heavy stubble."
+],
+"p72": [
+26,
+"Black Caribbean",
+"crew cut, moustache, rosy cheeks."
+],
+"p73": [
+29,
+"white Southern European (Mediterranean)",
+"receding, cropped short, long beard."
+],
+"p74": [
+29,
+"mixed Black and white",
+"receding, cropped short, heavy stubble."
+],
+"p75": [
+23,
+"North African / Arab",
+"crew cut, moustache."
+],
+"p76": [
+29,
+"white Eastern European",
+"skin fade with beard line, moustache."
+],
+"p77": [
+24,
+"white Eastern European",
+"messy medium hair, clean-shaven, prominent jaw."
+],
+"p78": [
+27,
+"white Southern European (Mediterranean)",
+"messy medium hair, clean-shaven."
+],
+"p79": [
+23,
+"Black Caribbean",
+"receding, cropped short, full thick beard."
+],
+"p80": [
+26,
+"Black West African",
+"shaved head, short boxed beard."
+],
+"p81": [
+25,
+"Black West African",
+"curly top fade, goatee, prominent jaw."
+],
+"p82": [
+27,
+"Black West African",
+"skin fade with beard line, designer stubble."
+],
+"p83": [
+24,
+"white Northern European",
+"neat side parting, long beard, crooked broken nose."
+],
+"p84": [
+24,
+"mixed Black and white",
+"crew cut, designer stubble."
+],
+"p85": [
+24,
+"Latin American",
+"pompadour, clean-shaven."
+],
+"p86": [
+29,
+"Black West African",
+"slicked back undercut, clean-shaven."
+],
+"p87": [
+27,
+"Black Caribbean",
+"short dreadlocks, clean-shaven."
+],
+"p88": [
+24,
+"white Northern European",
+"buzz cut, long beard, small scar on eyebrow."
+],
+"p89": [
+23,
+"North African / Arab",
+"wavy shoulder-length hair, designer stubble, high cheekbones."
+],
+"p90": [
+27,
+"white Eastern European",
+"man bun, goatee, thick unibrow."
+],
+"p91": [
+26,
+"North African / Arab",
+"bleached buzz cut, clean-shaven."
+],
+"p92": [
+29,
+"mixed Black and white",
+"high top fade, moustache."
+],
+"p93": [
+23,
+"white Southern European (Mediterranean)",
+"long hair with headband, designer stubble."
+],
+"p94": [
+27,
+"white Northern European",
+"tight curly short hair, long beard, wide flat nose."
+],
+"p95": [
+23,
+"white Northern European",
+"receding, cropped short, goatee."
+],
+"p96": [
+23,
+"white Southern European (Mediterranean)",
+"messy medium hair, full thick beard."
+],
+"p97": [
+28,
+"Turkish",
+"long hair with headband, clean-shaven, very thin face."
+],
+"p98": [
+27,
+"North African / Arab",
+"buzz cut, heavy stubble, wide flat nose."
+],
+"p99": [
+25,
+"white Southern European (Mediterranean)",
+"crew cut, goatee."
+],
+"p100": [
+23,
+"white Northern European",
+"neat side parting, clean-shaven, thin hooked nose."
+],
+"p101": [
+27,
+"white Northern European",
+"bleached buzz cut, long beard, small scar on eyebrow."
+],
+"p102": [
+29,
+"North African / Arab",
+"receding, cropped short, long beard, rosy cheeks."
+],
+"p103": [
+27,
+"white Southern European (Mediterranean)",
+"shaved head, heavy stubble."
+],
+"p104": [
+25,
+"white Southern European (Mediterranean)",
+"textured quiff, long beard."
+],
+"p105": [
+25,
+"mixed Black and white",
+"curly top fade, short boxed beard."
+],
+"p106": [
+26,
+"white Southern European (Mediterranean)",
+"wavy shoulder-length hair, goatee."
+],
+"p107": [
+29,
+"white Northern European",
+"pompadour, clean-shaven, tired bags under eyes."
+],
+"p108": [
+28,
+"white Northern European",
+"slicked back undercut, goatee."
+],
+"p109": [
+24,
+"mixed Black and white",
+"short dreadlocks, heavy stubble."
+],
+"p110": [
+28,
+"white Northern European",
+"skin fade with beard line, short boxed beard, big ears."
+],
+"p111": [
+29,
+"Black Caribbean",
+"tight curly short hair, long beard."
+],
+"p112": [
+27,
+"white Northern European",
+"wavy shoulder-length hair, clean-shaven, tired bags under eyes."
+],
+"p113": [
+25,
+"North African / Arab",
+"short back and sides, designer stubble."
+],
+"p114": [
+29,
+"South Asian",
+"slicked back undercut, designer stubble."
+],
+"p115": [
+23,
+"mixed Black and white",
+"buzz cut, full thick beard."
+],
+"p116": [
+25,
+"white Southern European (Mediterranean)",
+"neat side parting, clean-shaven, thin hooked nose."
+],
+"p117": [
+28,
+"white Northern European",
+"messy medium hair, heavy stubble, acne marks."
+],
+"p118": [
+28,
+"Black Caribbean",
+"man bun, designer stubble."
+],
+"p119": [
+24,
+"mixed Black and white",
+"receding, cropped short, designer stubble."
+],
+"p120": [
+26,
+"Black Caribbean",
+"cornrows, full thick beard, wide-set eyes."
+],
+"p121": [
+27,
+"white Northern European",
+"skin fade with beard line, moustache, heavy eyelids."
+],
+"p122": [
+23,
+"mixed Black and white",
+"pompadour, designer stubble."
+],
+"p123": [
+27,
+"Latin American",
+"crew cut, heavy stubble."
+],
+"p124": [
+24,
+"white Northern European",
+"tight curly short hair, heavy stubble, deep-set eyes."
+],
+"p125": [
+26,
+"Black Caribbean",
+"high top fade, long beard."
+],
+"p126": [
+29,
+"Turkish",
+"long hair with headband, goatee, tired bags under eyes."
+],
+"p127": [
+28,
+"white Northern European",
+"shaved head, clean-shaven."
+],
+"p128": [
+25,
+"Black Caribbean",
+"receding, cropped short, heavy stubble."
+],
+"p129": [
+26,
+"white Southern European (Mediterranean)",
+"crew cut, long beard."
+],
+"p130": [
+24,
+"mixed Black and white",
+"curly top fade, goatee."
+],
+"p131": [
+25,
+"Black Caribbean",
+"textured quiff, clean-shaven."
+],
+"p132": [
+27,
+"mixed Black and white",
+"shaved head, moustache, crooked broken nose."
+],
+"p133": [
+24,
+"mixed Black and white",
+"skin fade with beard line, designer stubble."
+],
+"p134": [
+23,
+"white Northern European",
+"slicked back undercut, designer stubble."
+],
+"p135": [
+23,
+"Black West African",
+"high top fade, short boxed beard."
+],
+"p136": [
+24,
+"Black West African",
+"bleached buzz cut, heavy stubble."
+],
+"p137": [
+26,
+"white Southern European (Mediterranean)",
+"pompadour, long beard."
+],
+"p138": [
+28,
+"Black West African",
+"neat side parting, full thick beard."
+],
+"p139": [
+23,
+"Turkish",
+"tight curly short hair, clean-shaven."
+],
+"p140": [
+28,
+"Black Caribbean",
+"wavy shoulder-length hair, long beard."
+],
+"p141": [
+26,
+"white Southern European (Mediterranean)",
+"buzz cut, designer stubble, weak chin."
+],
+"p142": [
+26,
+"white Southern European (Mediterranean)",
+"messy medium hair, short boxed beard."
+],
+"p143": [
+27,
+"Black West African",
+"long hair with headband, long beard, round chubby face."
+],
+"p144": [
+23,
+"white Northern European",
+"curly top fade, heavy stubble."
+],
+"p145": [
+28,
+"mixed Black and white",
+"bleached buzz cut, short boxed beard."
+],
+"p146": [
+28,
+"white Northern European",
+"textured quiff, designer stubble."
+],
+"p147": [
+29,
+"Latin American",
+"messy medium hair, clean-shaven."
+],
+"p148": [
+29,
+"North African / Arab",
+"wavy shoulder-length hair, moustache."
+],
+"p149": [
+23,
+"white Eastern European",
+"crew cut, designer stubble."
+],
+"p150": [
+28,
+"white Northern European",
+"man bun, clean-shaven, heavy eyelids."
+],
+"p151": [
+23,
+"Black West African",
+"shaved head, designer stubble."
+],
+"p152": [
+23,
+"white Southern European (Mediterranean)",
+"receding, cropped short, clean-shaven."
+],
+"p153": [
+23,
+"mixed Black and white",
+"tight curly short hair, heavy stubble."
+],
+"p154": [
+23,
+"mixed Black and white",
+"pompadour, short boxed beard, prominent jaw."
+],
+"p155": [
+27,
+"South Asian",
+"neat side parting, designer stubble."
+],
+"p156": [
+25,
+"Black Caribbean",
+"short dreadlocks, goatee, small scar on eyebrow."
+],
+"p157": [
+26,
+"white Southern European (Mediterranean)",
+"slicked back undercut, moustache."
+],
+"p158": [
+27,
+"South Asian",
+"buzz cut, designer stubble."
+],
+"p159": [
+23,
+"North African / Arab",
+"short back and sides, moustache."
+],
+"p160": [
+27,
+"Black Caribbean",
+"crew cut, short boxed beard."
+],
+"p161": [
+29,
+"white Southern European (Mediterranean)",
+"slicked back undercut, goatee."
+],
+"p162": [
+27,
+"white Northern European",
+"textured quiff, short boxed beard."
+],
+"p163": [
+28,
+"white Northern European",
+"wavy shoulder-length hair, heavy stubble, weak chin."
+],
+"p164": [
+27,
+"white Northern European",
+"man bun, heavy stubble."
+],
+"p165": [
+29,
+"white Eastern European",
+"messy medium hair, heavy stubble."
+],
+"p166": [
+23,
+"white Northern European",
+"long hair with headband, heavy stubble."
+],
+"p167": [
+26,
+"white Eastern European",
+"tight curly short hair, goatee."
+],
+"p168": [
+26,
+"Latin American",
+"buzz cut, clean-shaven."
+],
+"p169": [
+25,
+"white Southern European (Mediterranean)",
+"shaved head, short boxed beard, high cheekbones."
+],
+"p170": [
+23,
+"Black Caribbean",
+"high top fade, clean-shaven, cauliflower ear."
+],
+"p171": [
+28,
+"Turkish",
+"curly top fade, moustache."
+],
+"p172": [
+25,
+"Black West African",
+"short dreadlocks, clean-shaven."
+],
+"p173": [
+28,
+"South Asian",
+"bleached buzz cut, moustache, deep-set eyes."
+],
+"p174": [
+23,
+"Turkish",
+"neat side parting, long beard."
+],
+"p175": [
+26,
+"Turkish",
+"short back and sides, moustache, wide-set eyes."
+],
+"p176": [
+26,
+"East Asian",
+"textured quiff, designer stubble."
+],
+"p177": [
+26,
+"East Asian",
+"bleached buzz cut, designer stubble, thick unibrow."
+],
+"p178": [
+28,
+"Turkish",
+"slicked back undercut, designer stubble."
+],
+"p179": [
+23,
+"Turkish",
+"wavy shoulder-length hair, short boxed beard, crooked broken nose."
+],
+"p180": [
+24,
+"North African / Arab",
+"curly top fade, short boxed beard."
+],
+"p181": [
+23,
+"white Northern European",
+"receding, cropped short, moustache."
+],
+"p182": [
+28,
+"white Eastern European",
+"skin fade with beard line, short boxed beard, cauliflower ear."
+],
+"p183": [
+24,
+"white Southern European (Mediterranean)",
+"shaved head, designer stubble."
+],
+"p184": [
+28,
+"white Southern European (Mediterranean)",
+"neat side parting, long beard, prominent jaw."
+],
+"p185": [
+24,
+"South Asian",
+"pompadour, goatee."
+],
+"p186": [
+27,
+"white Northern European",
+"messy medium hair, full thick beard."
+],
+"p187": [
+25,
+"East Asian",
+"crew cut, full thick beard."
+],
+"p188": [
+24,
+"white Eastern European",
+"short back and sides, full thick beard."
+],
+"p189": [
+24,
+"white Northern European",
+"long hair with headband, designer stubble, high cheekbones."
+],
+"p190": [
+27,
+"North African / Arab",
+"buzz cut, short boxed beard."
+],
+"p191": [
+28,
+"Black West African",
+"high top fade, long beard."
+],
+"p192": [
+24,
+"North African / Arab",
+"textured quiff, heavy stubble, high cheekbones."
+],
+"p193": [
+27,
+"mixed Black and white",
+"tight curly short hair, clean-shaven."
+],
+"p194": [
+25,
+"white Southern European (Mediterranean)",
+"skin fade with beard line, goatee, deep-set eyes."
+],
+"p195": [
+25,
+"mixed Black and white",
+"pompadour, full thick beard."
+],
+"p196": [
+24,
+"white Southern European (Mediterranean)",
+"neat side parting, goatee."
+],
+"p197": [
+24,
+"white Northern European",
+"man bun, moustache."
+],
+"p198": [
+28,
+"Black Caribbean",
+"slicked back undercut, moustache."
+],
+"p199": [
+23,
+"Black West African",
+"short dreadlocks, designer stubble."
+],
+"p200": [
+23,
+"Turkish",
+"shaved head, goatee."
+],
+"p201": [
+25,
+"mixed Black and white",
+"buzz cut, long beard."
+],
+"p202": [
+25,
+"mixed Black and white",
+"bleached buzz cut, moustache."
+],
+"p203": [
+29,
+"white Southern European (Mediterranean)",
+"long hair with headband, clean-shaven, tired bags under eyes."
+],
+"p204": [
+25,
+"white Southern European (Mediterranean)",
+"short back and sides, designer stubble, thick unibrow."
+],
+"p205": [
+26,
+"Latin American",
+"curly top fade, goatee, round chubby face."
+],
+"p206": [
+29,
+"Black West African",
+"high top fade, heavy stubble."
+],
+"p207": [
+25,
+"white Eastern European",
+"crew cut, long beard, cauliflower ear."
+],
+"p208": [
+28,
+"white Southern European (Mediterranean)",
+"textured quiff, clean-shaven, high cheekbones."
+],
+"p209": [
+28,
+"Black West African",
+"bleached buzz cut, clean-shaven."
+],
+"p210": [
+26,
+"Black West African",
+"high top fade, moustache."
+],
+"p211": [
+28,
+"Black West African",
+"receding, cropped short, clean-shaven."
+],
+"p212": [
+27,
+"East Asian",
+"long hair with headband, short boxed beard, wide-set eyes."
+],
+"p213": [
+28,
+"North African / Arab",
+"skin fade with beard line, full thick beard, thick unibrow."
+],
+"p214": [
+25,
+"white Southern European (Mediterranean)",
+"curly top fade, short boxed beard."
+],
+"p215": [
+29,
+"Black West African",
+"crew cut, long beard, prominent jaw."
+],
+"p216": [
+25,
+"Turkish",
+"neat side parting, goatee."
+],
+"p217": [
+23,
+"white Southern European (Mediterranean)",
+"man bun, long beard."
+],
+"p218": [
+23,
+"Black Caribbean",
+"shaved head, designer stubble."
+],
+"p219": [
+28,
+"white Southern European (Mediterranean)",
+"messy medium hair, goatee."
+],
+"p220": [
+27,
+"mixed Black and white",
+"wavy shoulder-length hair, long beard."
+],
+"p221": [
+23,
+"mixed Black and white",
+"cornrows, designer stubble, thin hooked nose."
+],
+"p222": [
+29,
+"Black Caribbean",
+"tight curly short hair, clean-shaven."
+],
+"p223": [
+26,
+"mixed Black and white",
+"pompadour, long beard."
+],
+"p224": [
+28,
+"white Northern European",
+"slicked back undercut, full thick beard."
+],
+"p225": [
+27,
+"Turkish",
+"man bun, clean-shaven."
+],
+"p226": [
+25,
+"white Eastern European",
+"bleached buzz cut, goatee."
+],
+"p227": [
+28,
+"white Northern European",
+"buzz cut, heavy stubble, round chubby face."
+],
+"p228": [
+29,
+"Black West African",
+"curly top fade, designer stubble, cauliflower ear."
+],
+"p229": [
+24,
+"Black Caribbean",
+"messy medium hair, short boxed beard."
+],
+"p230": [
+29,
+"mixed Black and white",
+"skin fade with beard line, heavy stubble."
+],
+"p231": [
+28,
+"Black West African",
+"long hair with headband, designer stubble, wide flat nose."
+],
+"p232": [
+29,
+"white Eastern European",
+"pompadour, heavy stubble."
+],
+"p233": [
+24,
+"white Northern European",
+"receding, cropped short, long beard."
+],
+"p234": [
+27,
+"white Northern European",
+"crew cut, goatee, deep-set eyes."
+],
+"p235": [
+26,
+"white Southern European (Mediterranean)",
+"shaved head, goatee."
+],
+"p236": [
+28,
+"white Eastern European",
+"short back and sides, short boxed beard."
+],
+"p237": [
+26,
+"South Asian",
+"textured quiff, short boxed beard."
+],
+"p238": [
+26,
+"white Northern European",
+"tight curly short hair, clean-shaven, big ears."
+],
+"p239": [
+26,
+"white Northern European",
+"neat side parting, full thick beard, dimples."
+],
+"p240": [
+23,
+"Black West African",
+"short back and sides, long beard, tired bags under eyes."
+],
+"p241": [
+27,
+"North African / Arab",
+"receding, cropped short, goatee, rosy cheeks."
+],
+"p242": [
+23,
+"white Eastern European",
+"buzz cut, moustache, high cheekbones."
+],
+"p243": [
+29,
+"white Southern European (Mediterranean)",
+"curly top fade, clean-shaven."
+],
+"p244": [
+24,
+"white Northern European",
+"textured quiff, heavy stubble."
+],
+"p245": [
+25,
+"white Southern European (Mediterranean)",
+"tight curly short hair, heavy stubble, weak chin."
+],
+"p246": [
+23,
+"white Northern European",
+"shaved head, short boxed beard."
+],
+"p247": [
+28,
+"white Northern European",
+"pompadour, heavy stubble."
+],
+"p248": [
+26,
+"North African / Arab",
+"crew cut, heavy stubble."
+],
+"p249": [
+25,
+"Black Caribbean",
+"high top fade, short boxed beard."
+],
+"p250": [
+28,
+"Black Caribbean",
+"long hair with headband, clean-shaven."
+],
+"p251": [
+24,
+"Black West African",
+"neat side parting, goatee."
+],
+"p252": [
+25,
+"white Northern European",
+"man bun, designer stubble."
+],
+"p253": [
+27,
+"Turkish",
+"skin fade with beard line, moustache."
+],
+"p254": [
+26,
+"Black West African",
+"messy medium hair, clean-shaven."
+],
+"p255": [
+26,
+"mixed Black and white",
+"bleached buzz cut, full thick beard."
+],
+"p256": [
+28,
+"mixed Black and white",
+"crew cut, short boxed beard."
+],
+"p257": [
+29,
+"Black Caribbean",
+"cornrows, long beard, very thin face."
+],
+"p258": [
+25,
+"North African / Arab",
+"bleached buzz cut, designer stubble."
+],
+"p259": [
+26,
+"North African / Arab",
+"shaved head, short boxed beard, freckles."
+],
+"p260": [
+25,
+"North African / Arab",
+"tight curly short hair, clean-shaven, small scar on eyebrow."
+],
+"p261": [
+26,
+"mixed Black and white",
+"messy medium hair, full thick beard."
+],
+"p262": [
+25,
+"white Eastern European",
+"man bun, heavy stubble."
+],
+"p263": [
+27,
+"white Northern European",
+"textured quiff, full thick beard, very thin face."
+],
+"p264": [
+25,
+"white Southern European (Mediterranean)",
+"long hair with headband, heavy stubble, tired bags under eyes."
+],
+"p265": [
+29,
+"North African / Arab",
+"slicked back undercut, full thick beard, weak chin."
+],
+"p266": [
+27,
+"South Asian",
+"neat side parting, goatee."
+],
+"p267": [
+23,
+"Turkish",
+"buzz cut, goatee."
+],
+"p268": [
+28,
+"mixed Black and white",
+"high top fade, goatee, weak chin."
+],
+"p269": [
+26,
+"mixed Black and white",
+"receding, cropped short, full thick beard."
+],
+"p270": [
+23,
+"Turkish",
+"skin fade with beard line, clean-shaven, deep-set eyes."
+],
+"p271": [
+23,
+"white Eastern European",
+"wavy shoulder-length hair, designer stubble."
+],
+"p272": [
+26,
+"white Southern European (Mediterranean)",
+"bleached buzz cut, heavy stubble."
+],
+"p273": [
+28,
+"Black Caribbean",
+"pompadour, clean-shaven."
+],
+"p274": [
+26,
+"white Eastern European",
+"long hair with headband, full thick beard."
+],
+"p275": [
+25,
+"East Asian",
+"receding, cropped short, long beard, freckles."
+],
+"p276": [
+25,
+"white Northern European",
+"messy medium hair, clean-shaven."
+],
+"p277": [
+28,
+"white Northern European",
+"textured quiff, long beard, dimples."
+],
+"p278": [
+24,
+"white Southern European (Mediterranean)",
+"slicked back undercut, designer stubble, rosy cheeks."
+],
+"p279": [
+26,
+"Black Caribbean",
+"high top fade, heavy stubble."
+],
+"p280": [
+27,
+"Turkish",
+"curly top fade, long beard."
+],
+"p281": [
+29,
+"white Northern European",
+"crew cut, short boxed beard."
+],
+"p282": [
+29,
+"Black Caribbean",
+"man bun, clean-shaven."
+],
+"p283": [
+24,
+"mixed Black and white",
+"tight curly short hair, long beard."
+],
+"p284": [
+24,
+"Black West African",
+"skin fade with beard line, moustache."
+],
+"p285": [
+23,
+"East Asian",
+"buzz cut, clean-shaven."
+],
+"p286": [
+25,
+"white Southern European (Mediterranean)",
+"short back and sides, goatee."
+],
+"p287": [
+23,
+"white Northern European",
+"wavy shoulder-length hair, goatee."
+],
+"p288": [
+27,
+"Latin American",
+"skin fade with beard line, short boxed beard."
+],
+"p289": [
+29,
+"Latin American",
+"short back and sides, moustache."
+],
+"p290": [
+23,
+"mixed Black and white",
+"buzz cut, clean-shaven."
+],
+"p291": [
+29,
+"South Asian",
+"crew cut, moustache."
+],
+"p292": [
+27,
+"Turkish",
+"slicked back undercut, heavy stubble."
+],
+"p293": [
+27,
+"East Asian",
+"curly top fade, short boxed beard."
+],
+"p294": [
+23,
+"Black West African",
+"pompadour, moustache, dimples."
+],
+"p295": [
+23,
+"Turkish",
+"textured quiff, designer stubble."
+],
+"p296": [
+27,
+"Turkish",
+"receding, cropped short, clean-shaven, very thin face."
+],
+"p297": [
+28,
+"Black West African",
+"high top fade, full thick beard, prominent jaw."
+],
+"p298": [
+24,
+"Black West African",
+"shaved head, heavy stubble."
+],
+"p299": [
+25,
+"white Southern European (Mediterranean)",
+"long hair with headband, long beard."
+],
+"p300": [
+29,
+"white Eastern European",
+"wavy shoulder-length hair, full thick beard."
+],
+"p301": [
+26,
+"white Northern European",
+"bleached buzz cut, goatee, deep-set eyes."
+],
+"p302": [
+25,
+"South Asian",
+"messy medium hair, goatee, thick unibrow."
+],
+"p303": [
+26,
+"mixed Black and white",
+"cornrows, heavy stubble."
+],
+"p304": [
+25,
+"Black Caribbean",
+"short back and sides, designer stubble."
+],
+"p305": [
+28,
+"North African / Arab",
+"long hair with headband, short boxed beard."
+],
+"p306": [
+25,
+"white Northern European",
+"skin fade with beard line, clean-shaven, rosy cheeks."
+],
+"p307": [
+28,
+"Black Caribbean",
+"slicked back undercut, short boxed beard."
+],
+"p308": [
+26,
+"North African / Arab",
+"receding, cropped short, heavy stubble."
+],
+"p309": [
+28,
+"white Northern European",
+"textured quiff, moustache."
+],
+"p310": [
+24,
+"white Southern European (Mediterranean)",
+"curly top fade, designer stubble, small scar on eyebrow."
+],
+"p311": [
+24,
+"Black West African",
+"shaved head, clean-shaven, prominent jaw."
+],
+"p312": [
+23,
+"white Eastern European",
+"neat side parting, moustache."
+],
+"p313": [
+28,
+"mixed Black and white",
+"man bun, heavy stubble."
+],
+"p314": [
+24,
+"white Southern European (Mediterranean)",
+"buzz cut, full thick beard."
+],
+"p315": [
+28,
+"white Eastern European",
+"wavy shoulder-length hair, moustache."
+],
+"p316": [
+25,
+"Latin American",
+"bleached buzz cut, long beard."
+],
+"p317": [
+23,
+"South Asian",
+"crew cut, designer stubble."
+],
+"p318": [
+28,
+"white Northern European",
+"tight curly short hair, full thick beard."
+],
+"p319": [
+26,
+"white Eastern European",
+"pompadour, long beard."
+],
+"p320": [
+29,
+"Black Caribbean",
+"pompadour, designer stubble, deep-set eyes."
+],
+"p321": [
+24,
+"North African / Arab",
+"neat side parting, clean-shaven, round chubby face."
+],
+"p322": [
+23,
+"white Northern European",
+"wavy shoulder-length hair, short boxed beard."
+],
+"p323": [
+27,
+"Latin American",
+"bleached buzz cut, goatee, very thin face."
+],
+"p324": [
+24,
+"Black West African",
+"long hair with headband, clean-shaven."
+],
+"p325": [
+25,
+"South Asian",
+"slicked back undercut, long beard."
+],
+"p326": [
+23,
+"white Southern European (Mediterranean)",
+"shaved head, full thick beard."
+],
+"p327": [
+25,
+"mixed Black and white",
+"textured quiff, heavy stubble, weak chin."
+],
+"p328": [
+27,
+"Turkish",
+"crew cut, designer stubble, dimples."
+],
+"p329": [
+28,
+"North African / Arab",
+"man bun, short boxed beard."
+],
+"p330": [
+29,
+"Latin American",
+"messy medium hair, heavy stubble."
+],
+"p331": [
+23,
+"North African / Arab",
+"short back and sides, heavy stubble."
+],
+"p332": [
+27,
+"Black Caribbean",
+"curly top fade, short boxed beard."
+],
+"p333": [
+24,
+"white Northern European",
+"receding, cropped short, designer stubble, small scar on eyebrow."
+],
+"p334": [
+29,
+"East Asian",
+"tight curly short hair, clean-shaven, wide-set eyes."
+],
+"p335": [
+24,
+"white Northern European",
+"skin fade with beard line, full thick beard, sunburnt cheeks."
+],
+"v0": [
+33,
+"mixed Black and white",
+"shaved head with grey stubble, clean-shaven."
+],
+"v1": [
+33,
+"Black Caribbean",
+"shaved head with grey stubble, heavy stubble."
+],
+"v2": [
+35,
+"North African / Arab",
+"grey at the temples, short, clean-shaven."
+],
+"v3": [
+30,
+"white Northern European",
+"dyed-looking jet black hair, grey stubble, sunburnt cheeks."
+],
+"v4": [
+35,
+"South Asian",
+"salt-and-pepper crew cut, grey stubble."
+],
+"v5": [
+30,
+"mixed Black and white",
+"completely bald, grey stubble."
+],
+"v6": [
+34,
+"white Southern European (Mediterranean)",
+"receding hairline, cropped, some grey, full grey beard, small scar on eyebrow."
+],
+"v7": [
+35,
+"mixed Black and white",
+"receding hairline, cropped, some grey, goatee going grey."
+],
+"v8": [
+36,
+"white Northern European",
+"widow's peak, slicked back, clean-shaven."
+],
+"v9": [
+30,
+"white Northern European",
+"thinning on top, combed over, salt-and-pepper beard."
+],
+"v10": [
+30,
+"white Northern European",
+"grey at the temples, short, goatee going grey, heavy eyelids."
+],
+"v11": [
+33,
+"white Southern European (Mediterranean)",
+"widow's peak, slicked back, some grey, full grey beard."
+],
+"v12": [
+32,
+"mixed Black and white",
+"salt-and-pepper crew cut, grey stubble."
+],
+"v13": [
+31,
+"North African / Arab",
+"receding hairline, cropped, moustache."
+],
+"v14": [
+36,
+"North African / Arab",
+"salt-and-pepper crew cut, some grey, goatee going grey, big ears."
+],
+"v15": [
+34,
+"mixed Black and white",
+"balding with short sides, clean-shaven."
+],
+"v16": [
+34,
+"white Northern European",
+"shaved head with grey stubble, clean-shaven."
+],
+"v17": [
+33,
+"white Southern European (Mediterranean)",
+"grey at the temples, short, moustache."
+],
+"v18": [
+34,
+"Turkish",
+"receding hairline, cropped, some grey, goatee going grey, small scar on eyebrow."
+],
+"v19": [
+32,
+"white Northern European",
+"grey curly hair, goatee going grey."
+],
+"v20": [
+31,
+"white Southern European (Mediterranean)",
+"shaved head with grey stubble, goatee going grey."
+],
+"v21": [
+32,
+"Black West African",
+"widow's peak, slicked back, heavy stubble."
+],
+"v22": [
+31,
+"white Eastern European",
+"balding with short sides, moustache, freckles."
+],
+"v23": [
+33,
+"white Southern European (Mediterranean)",
+"widow's peak, slicked back, clean-shaven."
+],
+"v24": [
+34,
+"mixed Black and white",
+"long grey-streaked hair tied back, grey stubble."
+],
+"v25": [
+36,
+"white Northern European",
+"thinning on top, combed over, goatee going grey."
+],
+"v26": [
+31,
+"white Northern European",
+"receding hairline, cropped, moustache."
+],
+"v27": [
+33,
+"Turkish",
+"grey at the temples, short, goatee going grey."
+],
+"v28": [
+30,
+"North African / Arab",
+"balding with short sides, full grey beard, dimples."
+],
+"v29": [
+34,
+"Black Caribbean",
+"dyed-looking jet black hair, some grey, full grey beard."
+],
+"v30": [
+35,
+"mixed Black and white",
+"balding with short sides, salt-and-pepper beard, wide-set eyes."
+],
+"v31": [
+34,
+"white Eastern European",
+"balding with short sides, some grey, clean-shaven."
+],
+"v32": [
+35,
+"North African / Arab",
+"salt-and-pepper crew cut, salt-and-pepper beard."
+],
+"v33": [
+34,
+"white Southern European (Mediterranean)",
+"salt-and-pepper crew cut, goatee going grey, high cheekbones."
+],
+"v34": [
+33,
+"white Southern European (Mediterranean)",
+"thinning on top, combed over, moustache."
+],
+"v35": [
+31,
+"white Southern European (Mediterranean)",
+"balding with short sides, clean-shaven."
+],
+"v36": [
+33,
+"North African / Arab",
+"completely bald, heavy stubble."
+],
+"v37": [
+32,
+"South Asian",
+"balding with short sides, some grey, clean-shaven, big ears."
+],
+"v38": [
+33,
+"North African / Arab",
+"long grey-streaked hair tied back, grey stubble."
+],
+"v39": [
+36,
+"Black West African",
+"shaved head with grey stubble, grey stubble, weak chin."
+],
+"v40": [
+34,
+"North African / Arab",
+"widow's peak, slicked back, clean-shaven."
+],
+"v41": [
+31,
+"white Southern European (Mediterranean)",
+"salt-and-pepper crew cut, moustache."
+],
+"v42": [
+33,
+"Black Caribbean",
+"thinning on top, combed over, clean-shaven."
+],
+"v43": [
+32,
+"white Northern European",
+"grey curly hair, moustache, weak chin."
+],
+"v44": [
+33,
+"white Northern European",
+"widow's peak, slicked back, some grey, heavy stubble."
+],
+"v45": [
+31,
+"Turkish",
+"shaved head with grey stubble, goatee going grey."
+],
+"v46": [
+36,
+"Black Caribbean",
+"dyed-looking jet black hair, some grey, grey stubble, wide-set eyes."
+],
+"v47": [
+30,
+"mixed Black and white",
+"thinning on top, combed over, clean-shaven, thin hooked nose."
+],
+"v48": [
+30,
+"Latin American",
+"salt-and-pepper crew cut, salt-and-pepper beard."
+],
+"v49": [
+33,
+"white Southern European (Mediterranean)",
+"messy medium hair, some grey, salt-and-pepper beard, deep-set eyes."
+],
+"v50": [
+35,
+"white Northern European",
+"skin fade, greying beard line, grey stubble."
+],
+"v51": [
+30,
+"mixed Black and white",
+"buzz cut, grey stubble."
+],
+"v52": [
+34,
+"white Southern European (Mediterranean)",
+"long grey-streaked hair tied back, salt-and-pepper beard."
+],
+"v53": [
+35,
+"Latin American",
+"short swept-back hair, full grey beard, cauliflower ear."
+],
+"v54": [
+30,
+"Black West African",
+"receding hairline, cropped, salt-and-pepper beard."
+],
+"v55": [
+30,
+"white Southern European (Mediterranean)",
+"shaved head with grey stubble, clean-shaven."
+],
+"v56": [
+30,
+"Black Caribbean",
+"short grey afro, goatee going grey."
+],
+"v57": [
+35,
+"Black Caribbean",
+"grey curly hair, moustache, big ears."
+],
+"v58": [
+33,
+"white Southern European (Mediterranean)",
+"grey at the temples, short, clean-shaven."
+],
+"v59": [
+30,
+"Black West African",
+"short neat side parting, some grey, clean-shaven."
+],
+"v60": [
+30,
+"white Southern European (Mediterranean)",
+"tight short curls, salt-and-pepper beard."
+],
+"v61": [
+34,
+"Latin American",
+"balding with short sides, salt-and-pepper beard."
+],
+"v62": [
+31,
+"mixed Black and white",
+"short dreadlocks with grey, salt-and-pepper beard."
+],
+"v63": [
+31,
+"white Southern European (Mediterranean)",
+"close-cropped with high forehead, full grey beard, weak chin."
+],
+"v64": [
+36,
+"mixed Black and white",
+"salt-and-pepper crew cut, heavy stubble."
+],
+"v65": [
+36,
+"Black Caribbean",
+"completely bald, grey stubble, crooked broken nose."
+],
+"v66": [
+31,
+"Black West African",
+"long grey-streaked hair tied back, grey stubble."
+],
+"v67": [
+36,
+"white Eastern European",
+"grey at the temples, short, heavy stubble."
+],
+"v68": [
+33,
+"East Asian",
+"buzz cut, full grey beard, cauliflower ear."
+],
+"v69": [
+32,
+"Black Caribbean",
+"receding hairline, cropped, clean-shaven."
+],
+"v70": [
+32,
+"South Asian",
+"tight short curls, goatee going grey, dimples."
+],
+"v71": [
+34,
+"white Eastern European",
+"messy medium hair, some grey, salt-and-pepper beard."
+],
+"v72": [
+33,
+"Turkish",
+"short swept-back hair, some grey, heavy stubble."
+],
+"v73": [
+36,
+"Black West African",
+"dyed-looking jet black hair, clean-shaven, acne marks."
+],
+"v74": [
+35,
+"white Southern European (Mediterranean)",
+"close-cropped with high forehead, some grey, moustache, prominent jaw."
+],
+"v75": [
+33,
+"white Eastern European",
+"balding with short sides, grey stubble."
+],
+"v76": [
+35,
+"Turkish",
+"short neat side parting, clean-shaven."
+],
+"v77": [
+30,
+"white Northern European",
+"shaved head with grey stubble, moustache."
+],
+"v78": [
+31,
+"Black West African",
+"thinning on top, combed over, full grey beard."
+],
+"v79": [
+33,
+"white Eastern European",
+"skin fade, greying beard line, grey stubble."
+],
+"v80": [
+32,
+"Turkish",
+"completely bald, some grey, clean-shaven."
+],
+"v81": [
+31,
+"Black Caribbean",
+"short neat side parting, clean-shaven."
+],
+"v82": [
+31,
+"mixed Black and white",
+"skin fade, greying beard line, goatee going grey."
+],
+"v83": [
+36,
+"Black West African",
+"widow's peak, slicked back, moustache."
+],
+"v84": [
+32,
+"white Eastern European",
+"short swept-back hair, clean-shaven."
+],
+"v85": [
+32,
+"white Eastern European",
+"salt-and-pepper crew cut, some grey, salt-and-pepper beard, deep-set eyes."
+],
+"v86": [
+36,
+"North African / Arab",
+"long grey-streaked hair tied back, heavy stubble."
+],
+"v87": [
+31,
+"white Southern European (Mediterranean)",
+"buzz cut, grey stubble, rosy cheeks."
+],
+"v88": [
+33,
+"white Northern European",
+"grey at the temples, short, moustache."
+],
+"v89": [
+33,
+"white Eastern European",
+"receding hairline, cropped, moustache, prominent jaw."
+],
+"v90": [
+34,
+"Black West African",
+"short grey afro, clean-shaven, freckles."
+],
+"v91": [
+34,
+"white Southern European (Mediterranean)",
+"tight short curls, goatee going grey, mole on cheek."
+],
+"v92": [
+36,
+"North African / Arab",
+"thinning on top, combed over, clean-shaven."
+],
+"v93": [
+36,
+"white Northern European",
+"dyed-looking jet black hair, some grey, goatee going grey."
+],
+"v94": [
+36,
+"Turkish",
+"balding with short sides, heavy stubble."
+],
+"v95": [
+35,
+"Black West African",
+"close-cropped with high forehead, moustache."
+],
+"v96": [
+34,
+"white Northern European",
+"close-cropped with high forehead, heavy stubble."
+],
+"v97": [
+36,
+"mixed Black and white",
+"grey at the temples, short, moustache, thick unibrow."
+],
+"v98": [
+33,
+"white Northern European",
+"tight short curls, clean-shaven."
+],
+"v99": [
+36,
+"white Northern European",
+"shaved head with grey stubble, salt-and-pepper beard."
+],
+"v100": [
+36,
+"East Asian",
+"salt-and-pepper crew cut, clean-shaven."
+],
+"v101": [
+34,
+"white Southern European (Mediterranean)",
+"completely bald, clean-shaven."
+],
+"v102": [
+33,
+"white Southern European (Mediterranean)",
+"short neat side parting, goatee going grey, wide-set eyes."
+],
+"v103": [
+30,
+"white Northern European",
+"buzz cut, full grey beard, rosy cheeks."
+],
+"v104": [
+34,
+"white Northern European",
+"skin fade, greying beard line, salt-and-pepper beard, freckles."
+],
+"v105": [
+30,
+"white Eastern European",
+"thinning on top, combed over, clean-shaven."
+],
+"v106": [
+34,
+"white Northern European",
+"widow's peak, slicked back, some grey, goatee going grey, cauliflower ear."
+],
+"v107": [
+34,
+"white Southern European (Mediterranean)",
+"messy medium hair, some grey, goatee going grey."
+],
+"v108": [
+32,
+"North African / Arab",
+"long grey-streaked hair tied back, salt-and-pepper beard, wide-set eyes."
+],
+"v109": [
+31,
+"Black Caribbean",
+"dyed-looking jet black hair, clean-shaven."
+],
+"v110": [
+36,
+"mixed Black and white",
+"short grey afro, clean-shaven, sunburnt cheeks."
+],
+"v111": [
+36,
+"Latin American",
+"grey curly hair, clean-shaven, weak chin."
+],
+"v112": [
+32,
+"South Asian",
+"shaved head with grey stubble, full grey beard."
+],
+"v113": [
+36,
+"East Asian",
+"short neat side parting, goatee going grey."
+],
+"v114": [
+34,
+"mixed Black and white",
+"short grey afro, moustache, small scar on eyebrow."
+],
+"v115": [
+32,
+"white Northern European",
+"completely bald, heavy stubble."
+],
+"v116": [
+30,
+"Black Caribbean",
+"long grey-streaked hair tied back, grey stubble."
+],
+"v117": [
+30,
+"Latin American",
+"close-cropped with high forehead, goatee going grey."
+],
+"v118": [
+33,
+"Turkish",
+"salt-and-pepper crew cut, full grey beard."
+],
+"v119": [
+36,
+"white Eastern European",
+"grey curly hair, goatee going grey."
+],
+"v120": [
+33,
+"white Southern European (Mediterranean)",
+"thinning on top, combed over, full grey beard."
+],
+"v121": [
+33,
+"white Southern European (Mediterranean)",
+"messy medium hair, some grey, heavy stubble, prominent jaw."
+],
+"v122": [
+32,
+"white Eastern European",
+"skin fade, greying beard line, salt-and-pepper beard."
+],
+"v123": [
+30,
+"Black West African",
+"buzz cut, salt-and-pepper beard."
+],
+"v124": [
+33,
+"white Northern European",
+"receding hairline, cropped, some grey, salt-and-pepper beard."
+],
+"v125": [
+32,
+"Turkish",
+"dyed-looking jet black hair, some grey, heavy stubble, thin hooked nose."
+],
+"v126": [
+32,
+"South Asian",
+"grey at the temples, short, moustache, heavy eyelids."
+],
+"v127": [
+30,
+"white Eastern European",
+"short swept-back hair, grey stubble."
+],
+"v128": [
+30,
+"North African / Arab",
+"grey curly hair, full grey beard."
+],
+"v129": [
+35,
+"Turkish",
+"receding hairline, cropped, heavy stubble."
+],
+"v130": [
+31,
+"white Eastern European",
+"salt-and-pepper crew cut, clean-shaven."
+],
+"v131": [
+34,
+"white Northern European",
+"completely bald, some grey, grey stubble."
+],
+"v132": [
+32,
+"white Northern European",
+"short swept-back hair, some grey, heavy stubble."
+],
+"v133": [
+33,
+"Black Caribbean",
+"buzz cut, moustache."
+],
+"v134": [
+32,
+"East Asian",
+"long grey-streaked hair tied back, full grey beard."
+],
+"v135": [
+30,
+"white Eastern European",
+"short neat side parting, goatee going grey, heavy eyelids."
+],
+"v136": [
+31,
+"South Asian",
+"balding with short sides, moustache."
+],
+"v137": [
+32,
+"white Eastern European",
+"close-cropped with high forehead, some grey, heavy stubble."
+],
+"v138": [
+31,
+"white Northern European",
+"tight short curls, salt-and-pepper beard, tired bags under eyes."
+],
+"v139": [
+35,
+"Black West African",
+"shaved head with grey stubble, heavy stubble."
+],
+"v140": [
+33,
+"white Southern European (Mediterranean)",
+"widow's peak, slicked back, some grey, heavy stubble."
+],
+"v141": [
+33,
+"North African / Arab",
+"grey at the temples, short, goatee going grey."
+],
+"v142": [
+36,
+"mixed Black and white",
+"short dreadlocks with grey, grey stubble."
+],
+"v143": [
+32,
+"white Eastern European",
+"skin fade, greying beard line, heavy stubble."
+],
+"v144": [
+33,
+"mixed Black and white",
+"short neat side parting, grey stubble."
+],
+"v145": [
+33,
+"South Asian",
+"buzz cut, grey stubble."
+],
+"v146": [
+33,
+"Black West African",
+"tight short curls, some grey, clean-shaven."
+],
+"v147": [
+36,
+"white Southern European (Mediterranean)",
+"short swept-back hair, grey stubble, thin hooked nose."
+],
+"v148": [
+30,
+"South Asian",
+"grey curly hair, heavy stubble, small scar on eyebrow."
+],
+"v149": [
+31,
+"Turkish",
+"balding with short sides, grey stubble."
+],
+"v150": [
+36,
+"mixed Black and white",
+"long grey-streaked hair tied back, clean-shaven, freckles."
+],
+"v151": [
+35,
+"white Southern European (Mediterranean)",
+"dyed-looking jet black hair, clean-shaven."
+],
+"v152": [
+33,
+"Black West African",
+"close-cropped with high forehead, clean-shaven, prominent jaw."
+],
+"v153": [
+30,
+"Black West African",
+"widow's peak, slicked back, clean-shaven."
+],
+"v154": [
+30,
+"Black Caribbean",
+"receding hairline, cropped, salt-and-pepper beard."
+],
+"v155": [
+34,
+"Black West African",
+"short dreadlocks with grey, goatee going grey."
+],
+"v156": [
+35,
+"white Eastern European",
+"completely bald, heavy stubble."
+],
+"v157": [
+36,
+"Black Caribbean",
+"skin fade, greying beard line, clean-shaven, dimples."
+],
+"v158": [
+33,
+"mixed Black and white",
+"grey at the temples, short, full grey beard, cauliflower ear."
+],
+"v159": [
+30,
+"white Eastern European",
+"messy medium hair, some grey, moustache, weak chin."
+],
+"v160": [
+33,
+"white Southern European (Mediterranean)",
+"dyed-looking jet black hair, some grey, grey stubble."
+],
+"v161": [
+30,
+"Black Caribbean",
+"salt-and-pepper crew cut, some grey, clean-shaven."
+],
+"v162": [
+30,
+"Black West African",
+"short neat side parting, full grey beard, weak chin."
+],
+"v163": [
+35,
+"Black West African",
+"skin fade, greying beard line, salt-and-pepper beard."
+],
+"v164": [
+34,
+"white Southern European (Mediterranean)",
+"grey curly hair, clean-shaven."
+],
+"v165": [
+31,
+"mixed Black and white",
+"receding hairline, cropped, heavy stubble, round chubby face."
+],
+"v166": [
+30,
+"Turkish",
+"widow's peak, slicked back, clean-shaven, heavy eyelids."
+],
+"v167": [
+35,
+"white Eastern European",
+"short swept-back hair, salt-and-pepper beard."
+],
+"v168": [
+34,
+"Latin American",
+"thinning on top, combed over, clean-shaven."
+],
+"v169": [
+33,
+"white Northern European",
+"close-cropped with high forehead, goatee going grey."
+],
+"v170": [
+30,
+"Black Caribbean",
+"grey at the temples, short, full grey beard."
+],
+"v171": [
+31,
+"North African / Arab",
+"tight short curls, some grey, moustache, dimples."
+],
+"v172": [
+34,
+"Black West African",
+"balding with short sides, some grey, heavy stubble."
+],
+"v173": [
+34,
+"Black West African",
+"long grey-streaked hair tied back, goatee going grey."
+],
+"v174": [
+36,
+"Black West African",
+"short grey afro, heavy stubble."
+],
+"v175": [
+34,
+"Black Caribbean",
+"short dreadlocks with grey, moustache, cauliflower ear."
+],
+"v176": [
+30,
+"white Southern European (Mediterranean)",
+"thinning on top, combed over, some grey, salt-and-pepper beard."
+],
+"v177": [
+30,
+"Turkish",
+"long grey-streaked hair tied back, full grey beard."
+],
+"v178": [
+34,
+"white Southern European (Mediterranean)",
+"close-cropped with high forehead, goatee going grey, mole on cheek."
+],
+"v179": [
+34,
+"white Southern European (Mediterranean)",
+"receding hairline, cropped, salt-and-pepper beard."
+],
+"v180": [
+34,
+"South Asian",
+"salt-and-pepper crew cut, clean-shaven, prominent jaw."
+],
+"v181": [
+32,
+"North African / Arab",
+"completely bald, salt-and-pepper beard."
+],
+"v182": [
+30,
+"white Southern European (Mediterranean)",
+"skin fade, greying beard line, goatee going grey."
+],
+"v183": [
+34,
+"Black West African",
+"short swept-back hair, full grey beard, freckles."
+],
+"v184": [
+31,
+"white Southern European (Mediterranean)",
+"grey curly hair, goatee going grey."
+],
+"v185": [
+32,
+"white Southern European (Mediterranean)",
+"balding with short sides, some grey, full grey beard."
+],
+"v186": [
+31,
+"Black West African",
+"buzz cut, heavy stubble."
+],
+"v187": [
+34,
+"white Eastern European",
+"tight short curls, heavy stubble, deep-set eyes."
+],
+"v188": [
+31,
+"white Northern European",
+"shaved head with grey stubble, heavy stubble."
+],
+"v189": [
+34,
+"Black West African",
+"dyed-looking jet black hair, salt-and-pepper beard, deep-set eyes."
+],
+"v190": [
+31,
+"South Asian",
+"widow's peak, slicked back, heavy stubble."
+],
+"v191": [
+34,
+"Turkish",
+"messy medium hair, some grey, grey stubble."
+]
+}
