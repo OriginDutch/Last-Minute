@@ -3,7 +3,7 @@ let errs={};let wins=0,seasonsTot=0,careers=0,deals=0,dead=0,grades={},verd={},w
 const t0=Date.now();
 for(let car=0;car<6;car++){
  const Wd=G.genWorld();G.linkWorld(Wd);
- const opts=Wd.clubs.filter(c=>c.t===5);
+ const opts=Wd.clubs.filter(c=>c.t===9);
  G.newCareer('hustler',opts[0].id,Wd);
  let C=G.C;
  for(let w=0;w<40&&C.phase!=='over';w++){
