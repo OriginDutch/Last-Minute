@@ -1027,7 +1027,9 @@ const CUPK=Object.fromEntries(CUPS.map(c=>[c.k,c]));
 function myCupKey(t){return t<=3?'lc':t<=6?'nt':'rv'}
 function fitXI(id){return xiOf(id,new Set(squad(id).filter(p=>p.out<=-40).map(p=>p.id)))}
 function cupStr(id){const x=fitXI(id);return x.str+formBonus(x)+(id===C.club?(C.mood-50)/25+cohesionBonus():gauss()*.8)}
-function cupGame(h,a,neutral){const df=h.s-a.s;return easeOff([poisson(1.33*Math.exp(df/13)*(neutral?1:1.08)),poisson(1.3*Math.exp(-df/13))])}
+function cupGame(h,a,neutral,raw){const df=h.s-a.s;const sc=[poisson(1.33*Math.exp(df/13)*(neutral?1:1.08)),poisson(1.3*Math.exp(-df/13))];return raw?sc:easeOff(sc)}
+// two legs: ease each leg, but never let that flip (or level) the aggregate; then keep the raw legs
+function easeLegs(r1,r2){const sg=(a,b)=>Math.sign(a[0]+b[1]-a[1]-b[0]);const e1=easeOff(r1.slice()),e2=easeOff(r2.slice());return sg(e1,e2)===sg(r1,r2)?[e1,e2]:[r1,r2]}
 // once a side leads by EASE_LEAD, each further goal only goes in with chance EASE_P (winner unchanged, margin smaller)
 const EASE_LEAD=3,EASE_P=.5;
 function easeOff(sc){for(const i of [0,1]){const d=sc[i]-sc[1-i]-EASE_LEAD;if(d>0){let k=0;for(let j=0;j<d;j++)if(rand()<EASE_P)k++;sc[i]=sc[1-i]+EASE_LEAD+k}}return sc}
@@ -1041,7 +1043,7 @@ function cupRound(cu,ri0){const R=cu.rounds[ri0];const st=C.cups[cu.k];
  const rank=field.map(id=>({id,c:club(id)})).sort((a,b)=>a.c.t-b.c.t||b.c.off-a.c.off);const byes=rank.slice(0,n-2*games).map(x=>x.id);
  const play=shuffle(field.filter(id=>!byes.includes(id)));const ties=[];const S={};const sOf=id=>S[id]||(S[id]={id,s:cupStr(id)});
  for(let i=0;i<play.length;i+=2){const h=sOf(play[i]),a=sOf(play[i+1]);const tie={a:h.id,b:a.id};const L=C.cups.load;
-  if(R.two){const l1=cupGame(h,a),l2=cupGame(a,h);tie.leg1=l1;tie.leg2=l2;let ag=[l1[0]+l2[1],l1[1]+l2[0]];if(ag[0]===ag[1]&&R.et){const e=[l2[1],l2[0]];cupET(e,h,a);tie.et=1;ag=[l1[0]+e[0],l1[1]+e[1]];tie.leg2=[e[1],e[0]]}tie.agg=ag;tie.sc=ag;L[h.id]=(L[h.id]||0)+2;L[a.id]=(L[a.id]||0)+2}
+  if(R.two){const [l1,l2]=easeLegs(cupGame(h,a,0,1),cupGame(a,h,0,1));tie.leg1=l1;tie.leg2=l2;let ag=[l1[0]+l2[1],l1[1]+l2[0]];if(ag[0]===ag[1]&&R.et){const e=[l2[1],l2[0]];cupET(e,h,a);tie.et=1;ag=[l1[0]+e[0],l1[1]+e[1]];tie.leg2=[e[1],e[0]]}tie.agg=ag;tie.sc=ag;L[h.id]=(L[h.id]||0)+2;L[a.id]=(L[a.id]||0)+2}
   else{const sc=cupGame(h,a,R.nt);if(sc[0]===sc[1]&&(cu.et||R.et)){cupET(sc,h,a);tie.et=1}tie.sc=sc;L[h.id]=(L[h.id]||0)+1;L[a.id]=(L[a.id]||0)+1}
   if(R.nt)tie.nt=1;
   const sc=tie.sc;if(sc[0]!==sc[1])tie.win=sc[0]>sc[1]?h.id:a.id;else{tie.pens=1;const w=rand()<.5+(h.s-a.s)/60?h:a;tie.win=w.id;tie.pk=pkScore(w===h)}
@@ -1101,7 +1103,7 @@ function euDraw(teams){for(let tries=0;tries<200;tries++){const opp={},home={};f
  if(ok){euOrient(fx,teams);return fx}}return null}
 function euOrient(fx,teams){const adj={};for(const t of teams)adj[t]=[];fx.forEach((f,i)=>{adj[f.h].push(i);adj[f.a].push(i)});const used=new Set();
  for(const s0 of teams){if(!adj[s0].some(i=>!used.has(i)))continue;const stack=[[s0,-1]];while(stack.length){const [v]=stack[stack.length-1];const i=adj[v].find(j=>!used.has(j));if(i==null){const [,ei]=stack.pop();continue}used.add(i);const f=fx[i];const w=f.h===v?f.a:f.h;f.h=v;f.a=w;stack.push([w,i])}}}
-function euGame(h,a,neutral){return cupGame(h,a,neutral)}
+function euGame(h,a,neutral,raw){return cupGame(h,a,neutral,raw)}
 function euPay(id,amt){if(!amt)return;if(isEu(id))return;if(id===C.club){my().cash+=amt;C.eu.prize=(C.eu.prize||0)+amt}else{const c=club(id);if(c)c.cash+=amt}}
 function euLoad(id,n){if(isEu(id))return;C.cups.load[id]=(C.cups.load[id]||0)+n*EU_FAT}
 function euLeague(ec){const st=C.eu[ec.k];const fx=euDraw(st.teams);if(!fx){st.skip=true;return}
@@ -1109,15 +1111,15 @@ function euLeague(ec){const st=C.eu[ec.k];const fx=euDraw(st.teams);if(!fx){st.s
  const S={};const so=id=>S[id]||(S[id]={id,s:euStrOf(id)});
  for(const f of fx){const h=so(f.h),a=so(f.a);const sc=euGame(h,a);f.sc=sc;const H=st.tb[f.h],A=st.tb[f.a];H.p++;A.p++;H.gf+=sc[0];H.ga+=sc[1];A.gf+=sc[1];A.ga+=sc[0];
   if(sc[0]>sc[1]){H.w++;H.pts+=3;A.l++;euPay(f.h,ec.pr.win)}else if(sc[0]<sc[1]){A.w++;A.pts+=3;H.l++;euPay(f.a,ec.pr.win)}else{H.d++;A.d++;H.pts++;A.pts++;euPay(f.h,ec.pr.draw);euPay(f.a,ec.pr.draw)}
-  euLoad(f.h,1);euLoad(f.a,1);if(f.h===C.club||f.a===C.club)C.eu.mine.push({k:ec.k,lp:1,md:f.md,f,h:1,club:C.club})}
+  euLoad(f.h,1);euLoad(f.a,1);if(f.h===C.club||f.a===C.club){C.eu.mine.push({k:ec.k,lp:1,md:f.md,f,h:1,club:C.club});euVsLp(ec.k,f)}}
  st.fx=fx;st.r=1}
 function euTable(k){const st=C.eu[k];return Object.values(st.tb).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.w-a.w)}
 function euTie(ec,hi,lo,rk,two){const S={};const so=id=>S[id]||(S[id]={id,s:euStrOf(id)});const A=so(lo),B=so(hi);const tie={a:lo,b:hi,rk};
- if(two){const l1=euGame(A,B),l2=euGame(B,A);tie.leg1=l1;tie.leg2=l2;let ag=[l1[0]+l2[1],l1[1]+l2[0]];if(ag[0]===ag[1]){const e=[l2[1],l2[0]];cupET(e,A,B);tie.et=1;ag=[l1[0]+e[0],l1[1]+e[1]];tie.leg2=[e[1],e[0]]}tie.agg=ag;tie.sc=ag;euLoad(lo,2);euLoad(hi,2)}
+ if(two){const [l1,l2]=easeLegs(euGame(A,B,0,1),euGame(B,A,0,1));tie.leg1=l1;tie.leg2=l2;let ag=[l1[0]+l2[1],l1[1]+l2[0]];if(ag[0]===ag[1]){const e=[l2[1],l2[0]];cupET(e,A,B);tie.et=1;ag=[l1[0]+e[0],l1[1]+e[1]];tie.leg2=[e[1],e[0]]}tie.agg=ag;tie.sc=ag;euLoad(lo,2);euLoad(hi,2)}
  else{const sc=euGame(A,B,true);if(sc[0]===sc[1]){cupET(sc,A,B);tie.et=1}tie.sc=sc;tie.nt=1;euLoad(lo,1);euLoad(hi,1)}
  const sc=tie.sc;if(sc[0]!==sc[1])tie.win=sc[0]>sc[1]?lo:hi;else{tie.pens=1;const w=rand()<.5+(B.s-A.s)/60?B:A;tie.win=w.id;tie.pk=pkScore(w===A)}
  return tie}
-function euKO(ec){const st=C.eu[ec.k];if(st.skip)return;const tb=euTable(ec.k).map(r=>r.id);const log=(rk,ties)=>{st.ko.push({rk,ties});for(const t of ties){if(t.a===C.club||t.b===C.club)C.eu.mine.push({k:ec.k,rk,tie:t,h:2,club:C.club})}};
+function euKO(ec){const st=C.eu[ec.k];if(st.skip)return;const tb=euTable(ec.k).map(r=>r.id);const log=(rk,ties)=>{st.ko.push({rk,ties});for(const t of ties){if(t.a===C.club||t.b===C.club){C.eu.mine.push({k:ec.k,rk,tie:t,h:2,club:C.club});euVsTie(ec.k,rk,t)}}};
  // knockout play-off: 9-16 (seeded, home second leg) v 17-24
  const seeded=tb.slice(8,16),uns=shuffle(tb.slice(16,24));const po=seeded.map((h,i)=>euTie(ec,h,uns[i],'po',true));log('po',po);for(const t of po)euPay(t.win,ec.pr.po);
  let alive=shuffle(po.map(t=>t.win));const top=tb.slice(0,8);
@@ -1126,7 +1128,13 @@ function euKO(ec){const st=C.eu[ec.k];if(st.skip)return;const tb=euTable(ec.k).m
  for(const rk of ['qf','sf']){alive=shuffle(ties.map(t=>t.win));const nx=[];for(let i=0;i<alive.length;i+=2){const [x,y]=[alive[i],alive[i+1]];nx.push(euTie(ec,x,y,rk,true))}ties=nx;log(rk,ties);for(const t of ties)euPay(t.win,rk==='qf'?ec.pr.sf:ec.pr.fin)}
  const [x,y]=ties.map(t=>t.win);const fin=euTie(ec,x,y,'fin',false);log('fin',[fin]);euPay(fin.win,ec.pr.champ);st.win=fin.win;st.r=2;
  if(!isEu(fin.win)){const c=club(fin.win);(c.hon=c.hon||[]).push({s:C.season,k:'cup',cup:ec.k,u:fin.win===C.club?1:0})}}
-function runEuroHalf(half){if(half===1){euInit();for(const ec of EUROC)if(C.eu[ec.k].r===0)euLeague(ec)}else{if(!C.eu||C.eu.s!==C.season)return;for(const ec of EUROC)if(C.eu[ec.k].r===1)euKO(ec)}}
+function runEuroHalf(half){if(half===1){euInit();for(const ec of EUROC)if(C.eu[ec.k].r===0)euLeague(ec)}else{if(!C.eu||C.eu.s!==C.season)return;for(const ec of EUROC)if(C.eu[ec.k].r===1)euKO(ec);euRecord()}}
+// European history of every club in the world: W.euh[id] = [[season, comp, level], ...]
+function euRecord(){const W=C.W;W.euh=W.euh||{};if(C.eu.rec)return;C.eu.rec=1;for(const ec of EUROC){const st=C.eu[ec.k];if(!st||!st.teams)continue;for(const id of st.teams){const lv=euReach(ec.k,id);if(lv>=0&&!st.skip)(W.euh[id]=W.euh[id]||[]).push([C.season,ec.k,lv])}}}
+// your own European meetings (per career): {s,k,rk,md?,o,mc,g:[[mine,theirs,venue h/a/n]],r:'W'|'D'|'L'}
+function euVsLp(k,f){const home=f.h===C.club;const g=home?[f.sc[0],f.sc[1],'h']:[f.sc[1],f.sc[0],'a'];(C.euVs=C.euVs||[]).push({s:C.season,k,rk:'lp',md:f.md,o:home?f.a:f.h,mc:C.club,g:[g],r:g[0]>g[1]?'W':g[0]<g[1]?'L':'D'})}
+function euVsTie(k,rk,t){const a=t.a===C.club;let g;if(t.leg1)g=a?[[t.leg1[0],t.leg1[1],'h'],[t.leg2[1],t.leg2[0],'a']]:[[t.leg1[1],t.leg1[0],'a'],[t.leg2[0],t.leg2[1],'h']];else g=[a?[t.sc[0],t.sc[1],'n']:[t.sc[1],t.sc[0],'n']];
+ (C.euVs=C.euVs||[]).push({s:C.season,k,rk,o:a?t.b:t.a,mc:C.club,g,r:t.win===C.club?'W':'L',et:t.et?1:0,pens:t.pens?1:0})}
 function euReach(k,id){const st=C.eu&&C.eu.s===C.season&&C.eu[k];if(!st||!st.teams.includes(id))return -1;if(st.r===0)return 0;const tb=euTable(k);const pos=tb.findIndex(r=>r.id===id)+1;let lv=pos<=24?1:0;if(pos<=8)lv=2;for(const R of st.ko){const t=R.ties.find(t=>t.a===id||t.b===id);if(!t)continue;if(t.win===id)lv=Math.max(lv,{po:2,r16:3,qf:4,sf:5,fin:6}[R.rk])}return lv}
 // levels: 0 league phase out, 1 knockout play-off, 2 round of 16, 3 quarter-final, 4 semi-final, 5 final, 6 winner
 function myEuro(){if(!C.eu||C.eu.s!==C.season)return null;for(const ec of EUROC)if(C.eu[ec.k].teams.includes(C.club))return ec.k;return null}
@@ -1751,4 +1759,4 @@ function startOptions(){
  // three tier-6 clubs to choose from
  return shuffle(C.W.clubs.filter(c=>c.t===BOT)).slice(0,3);
 }
-if(typeof module!=='undefined')module.exports={CUPS,EUROC,euTable,clubName,isEu,histTop,myCupRun,agentClaim,claimCheck,ensureAgents,chairOf,gafOf,CHF,CHM,agtD,STAFFN,FEMI,faceOf,FACEN,ensureProfile,profStory,profSeasonEnd,yrs,skipDay,callDone,releaseQuote,releaseOffer,releaseCheck,relRemaining,storyStats,storyFinal,signScore,SY,migrateTal,toggleWatch,watchNotes,legacyParts,priceRange,rng,agentF,boardPat,loanProspect,canRecall,recallLoan,lateHold,reevaluate,dailyParts,pledged,cashAsk,pxCut,TUT,tutOn,tutMark,seedRand,startDaily,dailyScore,finishDaily,dailyKey,value,pxValue,pxOK,setPx,boardChance,boardMax,MODS,modOn,toggleMod,easyMods,boardAsk,boardNeed,plantRumour,rumourLeft,callFavour,persuade,strikeLimit,canAfford,minWAt,topUpNear,qTier,sheetChance,formBonus,canLodge,lodgeSheet,rush,tal,loanCap,talentCost,toggleTalent,togglePerk,talBase,aiWindow,aiShop,renewPlan,renewAll,cohesion,cohesionBonus,instRoom,preRoom,genObjectives,objCheck,buyOption,sendBack,placeNemesis,ambition,feeScore,renew,extendSame,triggerOption,letGo,signYouth,releaseYouth,yl,ctLabel,renewDemand,interest,happy,canPre,statLine,setYears,contractsEnd,seasonBudget,loanCap,loansIn,willing,canResign,talentCost,fund,setRoom,maxRoom,loanOffer,loanList,roleIn,potRange,wageEst,develop,loanedOut,takeStrike,finishWorld,genOffers,buyTalent,buyStaff,EV,get C(){return C},set C(v){C=v},get D(){return D},set D(v){D=v},META,genWorld,newCareer,linkWorld,startWindow,startDay,dayStep,startBuy,sendOffer,walk,acceptBid,medicalCall,choose,simHalf,verdict,takeJob,resign,afterVerdict,endCareer,marketList,dealKinds,know,squad,xiOf,my,P,club,needs,preScout,preEarly,dayScout,listPlayer,cashAvail,wageRoom,posOf,TIERS,activeDeal};
+if(typeof module!=='undefined')module.exports={euRecord,euBase,euForm,CUPS,EUROC,euTable,clubName,isEu,histTop,myCupRun,agentClaim,claimCheck,ensureAgents,chairOf,gafOf,CHF,CHM,agtD,STAFFN,FEMI,faceOf,FACEN,ensureProfile,profStory,profSeasonEnd,yrs,skipDay,callDone,releaseQuote,releaseOffer,releaseCheck,relRemaining,storyStats,storyFinal,signScore,SY,migrateTal,toggleWatch,watchNotes,legacyParts,priceRange,rng,agentF,boardPat,loanProspect,canRecall,recallLoan,lateHold,reevaluate,dailyParts,pledged,cashAsk,pxCut,TUT,tutOn,tutMark,seedRand,startDaily,dailyScore,finishDaily,dailyKey,value,pxValue,pxOK,setPx,boardChance,boardMax,MODS,modOn,toggleMod,easyMods,boardAsk,boardNeed,plantRumour,rumourLeft,callFavour,persuade,strikeLimit,canAfford,minWAt,topUpNear,qTier,sheetChance,formBonus,canLodge,lodgeSheet,rush,tal,loanCap,talentCost,toggleTalent,togglePerk,talBase,aiWindow,aiShop,renewPlan,renewAll,cohesion,cohesionBonus,instRoom,preRoom,genObjectives,objCheck,buyOption,sendBack,placeNemesis,ambition,feeScore,renew,extendSame,triggerOption,letGo,signYouth,releaseYouth,yl,ctLabel,renewDemand,interest,happy,canPre,statLine,setYears,contractsEnd,seasonBudget,loanCap,loansIn,willing,canResign,talentCost,fund,setRoom,maxRoom,loanOffer,loanList,roleIn,potRange,wageEst,develop,loanedOut,takeStrike,finishWorld,genOffers,buyTalent,buyStaff,EV,get C(){return C},set C(v){C=v},get D(){return D},set D(v){D=v},META,genWorld,newCareer,linkWorld,startWindow,startDay,dayStep,startBuy,sendOffer,walk,acceptBid,medicalCall,choose,simHalf,verdict,takeJob,resign,afterVerdict,endCareer,marketList,dealKinds,know,squad,xiOf,my,P,club,needs,preScout,preEarly,dayScout,listPlayer,cashAvail,wageRoom,posOf,TIERS,activeDeal};
