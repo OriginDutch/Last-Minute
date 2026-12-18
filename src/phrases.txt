@@ -93,3 +93,162 @@ talks = {PLAYER} in advanced talks with {TO}. | HERE WE GO soon: {PLAYER} to {TO
 bid = {BY} preparing a bid for {CLUB}'s {PLAYER}. | {src} {BY} will bid for {PLAYER}. | {BY} are watching {CLUB}'s {PLAYER}. | {PLAYER} on {BY}'s shortlist. | {src} {BY} are lining up an offer for {PLAYER}.
 also = {BY} also chasing {PLAYER}. | {BY} join the race for {PLAYER}. | Competition for {PLAYER}: {BY} are in too. | {src} {BY} want {PLAYER} as well.
 nothing = {CLUB} said to be "working on several targets". Groundbreaking. | {CLUB} "monitoring the market". Riveting stuff. | {src} {CLUB} are "assessing options". Hold the front page.
+
+# =====================================================================
+# CHAT MESSAGES
+# Every sender has its own voice. Extra tags in the chat sections:
+#   agents:  straight, bluffer, proud, ghost, greedy, shark  (the agent's type)
+#   clubs:   bigclub (top two divisions), smallclub (Regional), late (after 22:00)
+#   fee, opt, inst, addon, so, px, af, need, rel, plays, late, rushed, stuck
+#            = optional parts of a message, switched on by the game
+# =====================================================================
+
+[chat.agent]
+hi = | Listen. | Right. | OK.
+hi [bluffer] = Between you and me, | Look, I'll be honest with you, | Strictly off the record:
+hi [ghost] = Sorry, been busy. | Sorry for the slow reply. | Finally got a minute.
+hi [shark] = Clock's ticking. | Quickly: | No time to waste:
+hi [proud] = | | With respect,
+hi [greedy] = | Business, then. | Let's talk money.
+pitch = My client {PLAYER} would love to join you. {POS}, {AGE} years old. Trust me, he's a {CLAIM}. Interested? | Got {POSA} for you: {PLAYER}. A {CLAIM}, easily. Call me. | {PLAYER} is unhappy where he is. He's a {CLAIM}, you won't find better. Make a move. | {hi} {PLAYER} ({POS}, {AGE}). Rated a {CLAIM} by everyone who's seen him. He's yours if you want him.
+pitch [bluffer] = Three clubs are on the phone about {PLAYER}, but I called you first. {POS}, {AGE}, a {CLAIM} at least. | {PLAYER} is the best {POSN} nobody's talking about. A {CLAIM}, maybe more. Don't tell anyone I said that.
+pitch [shark] = {PLAYER}, {POS}, {AGE}. A {CLAIM}. Price goes up every hour, so don't sit on it. | One chance: {PLAYER} ({POS}, {AGE}), a {CLAIM}. Tomorrow he's someone else's.
+pitch [greedy] = I've got {PLAYER} ({POS}, {AGE}). A {CLAIM}. We can make this work for both of us, if you know what I mean.
+pitch [straight] = {PLAYER}, {POS}, {AGE}. I'd call him a {CLAIM}. Have a look, no pressure.
+pitch [ghost] = {hi} {PLAYER} ({POS}, {AGE}) might suit you. A {CLAIM}. Get back to me.
+pitch_free = {hi} My client {PLAYER} ({POS}, {AGE}) is a free agent and wants to join you{needpart}. He's a {CLAIM}, no question. He'd sign for about {WAGE}{relpart}. No fee. | {hi} {PLAYER} ({POS}, {AGE}) is a free agent and he likes the look of your club{needpart}. A {CLAIM}. About {WAGE}{relpart}, no transfer fee.
+needpart [need] = . He'd cover your {POSN} problem | . He solves your {POSN} problem
+needpart [!need] = 
+relpart [rel] = , one season | , on a one-season deal
+relpart [!rel] = 
+tip = Between us: {PLAYER} ({POS}, {AGE}) is available and the price is soft. Thought of you first. | Quiet word: {PLAYER} ({POS}, {AGE}) can be had cheaply today. You're the first I've told. | Heads up: {PLAYER} ({POS}, {AGE}) is for sale and his club won't haggle much.
+terms = Right, terms for {PLAYER}. He wants {WAGE} a week{afpart}. | {hi} For {PLAYER} to sign: {WAGE} a week{afpart}. | {PLAYER}'s terms: {WAGE} a week{afpart}.
+terms [greedy] = {PLAYER} wants {WAGE} a week{afpart}. And yes, I do need to eat too. | Let's keep it simple: {WAGE} a week for {PLAYER}{afpart}.
+terms [proud] = {PLAYER} knows his worth: {WAGE} a week{afpart}. That's not an opening bid.
+afpart [af] = , and my fee is {AF} | , plus {AF} for me | , and {AF} for my trouble
+afpart [!af] = 
+loan_ok = Loan's fine with us. You cover {WAGE} a week of his wages. | We can do a loan. {WAGE} a week of his wages are on you. | No problem with a loan, as long as you cover {WAGE} a week of his wages.
+done = Done. He'll head over for the medical. | Deal. He's on his way for the medical. | We have an agreement. He's getting in the car for his medical now.
+done [proud] = Good. He'll come for his medical. You won't regret it.
+done [greedy] = Pleasure doing business. He's off for his medical.
+done [ghost] = Fine. Medical. He'll be there.
+bluff = Two other clubs are offering more. {WAGE} or we go elsewhere. | I've got better offers on the table. {WAGE} or he signs somewhere else. | Others are offering more. {WAGE}, or we're done here.
+bluff [bluffer] = I've had three calls in the last ten minutes. {WAGE} or I pick up the next one. | Everyone wants him. {WAGE}, or he's gone by tonight.
+notyet = Not there yet. {WAGE} gets it done. | Close, but not close enough. {WAGE} and we shake hands. | Getting warmer. {WAGE} closes it.
+notyet [shark] = Not enough, and the clock isn't your friend. {WAGE}.
+wayoff = Way off. He wants {WAGE}. | Is that a joke? He wants {WAGE}. | Not even close. {WAGE} a week.
+wayoff [proud] = That's insulting. {WAGE}, and think carefully before you lowball him again.
+precontract = {PLAYER}'s contract runs out in the summer. He'd consider a pre-contract with you. | {PLAYER} is out of contract this summer and open to a pre-contract with you. | Free in the summer: {PLAYER} would listen to a pre-contract offer from you.
+matched = {BY} have just matched your offer for {PLAYER}. {WAGE}/wk in the next {MIN} minutes or he signs for them. | {BY} matched you on {PLAYER}. Get to {WAGE}/wk within {MIN} minutes or he's theirs. | Bad news: {BY} matched your offer. {WAGE}/wk in {MIN} minutes, or {PLAYER} goes to them.
+pcoffer = {TO} have offered {PLAYER} a pre-contract from next summer. Unless you improve his deal by {TIME}, he signs. | {TO} want {PLAYER} on a pre-contract. Improve his deal before {TIME} or he signs for them. | Warning: {PLAYER} has a pre-contract offer from {TO}. You have until {TIME} to beat it.
+norenew = Nobody's come in for {PLAYER}. He'd sign a new deal for about {WAGE}/wk now. | No offers for {PLAYER}, so he's softened: about {WAGE}/wk for a new deal. | Quiet day for {PLAYER}. He'd renew for about {WAGE}/wk.
+follow = {PLAYER} wants to follow you to {CLUB}. His club will listen to offers. | {PLAYER} rang me: he wants to join you at {CLUB}. His club will listen. | Your old player {PLAYER} would love to come to {CLUB}. His club are open to offers.
+unsettled = Bigger clubs are calling about {PLAYER}. He wants to know where he stands tonight. | {PLAYER} has had calls from bigger clubs. He wants to hear from you tonight. | The phone keeps ringing for {PLAYER}. He needs to know where he stands, tonight.
+lastmin = Last-minute one: {PLAYER}'s club will take {PRICE} if you move before {TIME}. | Quick one: {PLAYER} can be yours for {PRICE}, but only before {TIME}. | {PLAYER}'s club will accept {PRICE} if it's done by {TIME}.
+owed = {WHY} I owe you one. Call it in whenever. | {WHY} I won't forget that. Call in the favour when you need it.
+favour = Fine. Favour returned: I've talked his wages down. | We're square now: I got his wages down for you.
+tut = Tutorial tip: {PLAYER} ({POS}, {AGE}) is available on loan and you can afford him. Tap his name and ask for a loan.
+
+[chat.club]
+hi = | | Right.
+ask = You're asking about {PLAYER}? We'd want {FEE} for him. | {PLAYER}? {FEE} and we can talk. | For {PLAYER} we'd need {FEE}.
+ask [bigclub] = {PLAYER} isn't for sale. Well, for {FEE} he might be. | {FEE}. That's the price for {PLAYER}, and it's not up for debate.
+ask [smallclub] = {PLAYER}? We'd hate to lose him, but {FEE} would help us a lot.
+asked = {FEE}, as agreed. Send it and he's yours. | {FEE}, like we said. Make it official and he's yours.
+late_starter = This late, selling a starter means no time to replace him. The price reflects that. | It's late and he starts for us. We can't replace him tonight, so the price is higher.
+loan_ask = A loan for {PLAYER}? We'd want {feepart} you covering {SPLIT}% of his wages. {optpart} | {PLAYER} on loan: {feepart} {SPLIT}% of his wages on you. {optpart}
+feepart [fee] = {FEE} and | a {FEE} loan fee and
+feepart [!fee] = 
+optpart [opt] = Option to buy at {OPT} included. | And yes, there's an option to buy at {OPT}.
+optpart [!opt] = 
+clause = You've triggered {PLAYER}'s {FEE} release clause. We can't stop it. Talk to his agent. | {PLAYER}'s {FEE} release clause is met. Nothing we can do. Go and talk to his agent.
+sellon = A {SO}% sell-on? Then it's {FEE} up front. | With a {SO}% sell-on we'd need {FEE} up front.
+accept = Fine. {FEE} it is. | {FEE}. Deal. | Agreed, {FEE}.
+accept [bigclub] = {FEE}. Fine. Don't make a habit of haggling with us.
+accept [smallclub] = {FEE}! Thank you, that helps us a lot.
+final = Too much. Final offer: {FEE}. | We won't go higher than {FEE}. That's final. | {FEE}, and that's our last word.
+fine_paper = Fine, we can do that. Sending the paperwork. | Works for us. Paperwork's on its way. | OK. We'll send the paperwork over.
+meet = Meet us here: {FEE} fee, you cover {KEEP}% of his wages. | Our offer: {FEE} fee, and {KEEP}% of his wages stay with you.
+loan_agreed = Loan agreed. He'll come over for a medical. | Fine, he can come on loan. Medical first. | Loan's done. Send him for his medical.
+loan_low = Not enough. We need {feepart} {SPLIT}% of his wages. | That won't do. We need {feepart} {SPLIT}% of his wages.
+deal_ok = {DEAL} works. You can talk to his agent. | {DEAL}: agreed. Go and sort out his terms with the agent. | We can live with {DEAL}. Talk to his agent.
+low = Not enough. We'd do {FEE}{pxpart}. | That's short. {FEE}{pxpart} and we're done. | Close, but we need {FEE}{pxpart}.
+toolow = Too low. We'd do {FEE}{pxpart}. | Way too low. {FEE}{pxpart}. | That's nowhere near. {FEE}{pxpart}.
+toolow [bigclub] = You must be joking. {FEE}{pxpart}, or don't waste our time.
+pxpart [px] = plus {PX} | , plus {PX} coming our way
+pxpart [!px] = 
+silly = That's not a serious bid. | Come back with a real offer. | We're not even answering that.
+silly [bigclub] = Did you dial the wrong number?
+bid = We'd like to sign {PLAYER}. We're offering {FEE}. | {FEE} for {PLAYER}. Interested? | We want {PLAYER}: {FEE} on the table.
+bid [bigclub] = {FEE} for {PLAYER}. We don't usually ask twice.
+bid [smallclub] = We know it's a stretch, but we'd love {PLAYER}. We can offer {FEE}.
+desperate = Desperate here: {PLAYER} ({POS}, {AGE}) for {PRICE} if it's done by {TIME}. Just get his wages off our books. | We need {PLAYER} ({POS}, {AGE}) off the wage bill. {PRICE} if it's done by {TIME}.
+emergency = Cash emergency here. {PLAYER} ({POS}, {AGE}) is yours for {PRICE} if it's done by {TIME}. No haggling. | We need cash, fast. {PLAYER} ({POS}, {AGE}) for {PRICE}, before {TIME}. No haggling.
+bidwar = Heard {PLAYER} is available. We'll beat that: {FEE}. | We'll top that offer for {PLAYER}: {FEE}. | {FEE} for {PLAYER}. Beat that.
+loanopt = We'd loan you {PLAYER} with an option to buy at {PRICE} next summer. Interested? | {PLAYER} on loan, with an option to buy for {PRICE} next summer. Want him?
+clause_paid = We've paid {PLAYER}'s {FEE} release clause. He's on his way for a medical. | Clause paid: {FEE} for {PLAYER}. He's coming to us for his medical.
+nemesis_hi = {NEM} here. Heard you're after {PLAYER}. So am I. Get him to his medical by {TIME} or he's mine. | {NEM}. You want {PLAYER}? So do I. Medical by {TIME}, or he's mine.
+nemesis_bid = {NEM} again. {FEE} for {PLAYER}. He'd be wasted at your place. | {NEM} here. {FEE} for {PLAYER}. He deserves a bigger stage.
+
+[chat.chair]
+moved_w = I moved {AMT} from transfers into wages (+{WK}/wk) to cover that. If the deal dies, it moves back. | {AMT} of transfer money is now wages (+{WK}/wk). If the deal dies, I'll move it back.
+moved_t = I moved {WK}/wk of wage room into transfers ({AMT}) to cover that. If the deal dies, it moves back. | {WK}/wk of wage room is now transfer money ({AMT}). It moves back if the deal dies.
+paper_late = The paperwork won't make 23:00 at this rate. Pray. | At this pace the paperwork misses 23:00. Start praying. | That paperwork is going to be close. Very close.
+star = Now THAT is a signing. The sponsors are thrilled. | Finally, a name. The sponsors are delighted. | That's the kind of signing I like. The sponsors are over the moon.
+budget = You've got {CASH} to spend and {WR} a week of wage room. Sell and you get it back. Don't embarrass me. | Your budget: {CASH} for fees, {WR} a week for wages. Sell and it comes back. Spend it wisely. | {CASH} for transfers, {WR} a week for wages. Every sale goes back in the pot. Don't make me regret it.
+early = And {PLAYER} is already in. Good early work. | {PLAYER} is already signed. A good start. | And with {PLAYER} done early, you're ahead of the game.
+feud = {A} and {B} can't be in the same dressing room. Sell one of them today. Your choice. | {A} and {B} are at each other's throats. One of them goes today. You pick.
+sheettime = It's 21:00. If a deal is in its medical or paperwork, you can lodge a deal sheet ({MAX} max). It buys time past 23:00, but the medical gets skipped. | 21:00. Deal sheets are open: up to {MAX}, for deals in their medical or paperwork. You get time past 23:00, but no medical.
+bigname_ok = The sponsors wanted a big name today. {PLAYER} counts. Well done. | The sponsors asked for a big name and {PLAYER} is one. Good.
+bigname = The sponsors want a big name today: someone rated {R} or more. Don't let me down. | Today the sponsors want a name: rated {R} or higher. Make it happen.
+threat = We're {POS} and I was promised better. Fix this today or I will. | {POS} in the table. Not good enough. Fix it today, or I'll find someone who can. | We sit {POS}. That was not the plan. Sort it today.
+noraise = A raise? With what wage budget? | Raise his wages? With which money?
+sheet_lodged = Deal sheet lodged for {PLAYER}. If it isn't done by 23:00, the league decides. No promises. | The deal sheet for {PLAYER} is in. After 23:00 it's up to the league.
+feud_kept = You kept both {A} and {B}. Don't come crying when it blows up. | Both {A} and {B} stay? On your head be it.
+feud_ok = Good. The feud is sorted. | Good. That's one fire put out.
+lazy = The manager needed players and you didn't make a real try for any of them. The board's patience is wearing thin. | The manager asked for players and got nothing, not even an attempt. The board is losing patience.
+
+[chat.mgr]
+gk1 = We've got one fit goalkeeper. One knock and I'm putting a defender in goal. Get me a second keeper today. | One keeper. One. If he gets injured I'm playing a centre-back in goal. Second keeper, today.
+gk0 = We have no goalkeeper. None. Sort it out before the deadline. | No goalkeeper. Zero. Get one before the deadline or I'm playing in goal myself.
+thin = The squad's too thin: {N} players{short}. Injuries and cup games will find us out. | {N} players{short}. That's not a squad, that's a five-a-side team. Injuries will kill us. | We're thin: {N} players{short}. One bad week and we're in trouble.
+short [short] = , short at {SHORT} | , light at {SHORT}
+short [!short] = 
+nostart = {PLAYER} won't get in my team. I asked for {POSA} who starts, not cover. | {PLAYER}? He's not starting for me. I wanted {POSA} for the team, not the bench.
+bench = {PLAYER}? He'll sit on the bench. Hope he was cheap. | {PLAYER} is bench material. I hope he came cheap. | Fine, {PLAYER} can sit on the bench. Hope he was cheap.
+nobetter = {PLAYER} will play, fine. But he's no better than what I had. I still need a proper {POSN}. | {PLAYER} plays, but he's not an upgrade. I still want a proper {POSN}.
+allset = That's everything I asked for. From here it's bargains or players who are clearly better than what we've got. | I've got what I wanted. Only bargains or real upgrades from here. | Shopping list done. Don't buy anything unless it's a bargain or a clear upgrade.
+fine = Squad's in good shape. Only bargains or real upgrades from here. Don't do anything stupid. | We're in decent shape. Real upgrades or bargains only. | Happy with the squad. Don't panic-buy.
+rotting = {LIST} {ARE} rotting on loan. Recall {THEM} from the player sheet (Squad, Out on loan) if you want. | {LIST}: barely playing on loan. Recall {THEM} from the player sheet (Squad, Out on loan) if you want.
+noplay = {PLAYER} ({AGE}) won't play for me this season. Loan him out or sell him. Your call. | {PLAYER} ({AGE}) has no future in my team this season. Loan or sell, up to you.
+loanok = Good. Let him play somewhere. | Good, he needs minutes. | Smart. He'll learn more out there.
+funeral = Your funeral. He won't get minutes from me. | Fine, he stays. He still won't play. | Keep him then. He's not getting a game.
+
+brief1 = Morning. Priority one: {N1}. Proper one. Don't come back with nothing. | Morning. I need {N1}. A proper one. Empty-handed is not an option. | One job today: {N1}. A good one.
+brief2 = Morning. Priority one: {N1}. After that {N2} would help, but get me the first one and I'm happy. | Morning. {N1} first. Then {N2} if you can, but the first one matters most. | Shopping list: {N1}, then {N2}. The first one is the one that counts.
+brief3 = Morning. Priority one: {N1}. After that {N2} would help, then {N3}, but get me the first one and I'm happy. | Morning. {N1} first, then {N2}, then {N3}. Get me the first one and I'll live. | Busy day: {N1}, {N2} and {N3}, in that order. The first one is non-negotiable.
+brief0 = Squad's in decent shape. Look for bargains, or players clearly better than ours. And don't sell my starters. | We're in good shape. Bargains or clear upgrades only. Hands off my starters. | Nothing urgent today. Bargains, real upgrades, and keep your hands off my starters.
+check_soft = It's 20:00. {N1} would still be nice, if there's one going. | 20:00. If {N1} turns up, I'd take him. | It's 20:00. {N1} would be a bonus, if you see one.
+check_hard = It's 20:00. Still no {POSN}. I'm not joking. | 20:00 and I still have no {POSN}. This is not a drill. | It's 20:00. Where's my {POSN}?
+
+[chat.scout]
+gem = Found one while you were out watching games: {PLAYER} ({POS}, {AGE}{WHERE}). Rated {LO}–{HI} now, but there's a lot more in him. Added to your watchlist. | While you were out: {PLAYER} ({POS}, {AGE}{WHERE}) caught my eye. {LO}–{HI} today, and plenty of room to grow. He's on your watchlist.
+panic = 22:00. Clubs dig in now: starters cost about a quarter more, and nobody sells their best two or three players this late. Deals already on the table are fine. | It's 22:00. From now on starters cost about a quarter more, and nobody sells their best two or three players. Deals already on the table are fine.
+calldone = Good. With you out watching games too, we'll get through reports quicker and sharper. Anything we learn today stays on file for next window. | Good call. Two of us watching means quicker, sharper reports. Whatever we learn stays on file for next window.
+
+[chat.med]
+booked = {PLAYER} booked in for his medical. Expect it done around {TIME}.{latepart}{stuckpart} | Medical arranged for {PLAYER}. Should be done around {TIME}.{latepart}{stuckpart}
+latepart [late] = It'll be a rushed one. | It'll be rushed.
+latepart [!late] = 
+stuckpart [stuck] = He's stuck on the motorway. | He's in traffic on the motorway.
+stuckpart [!stuck] = 
+knee = Problem. The scans on {PLAYER} show a knee issue. Your call: push it through or pull out? | The scans on {PLAYER} aren't clean: there's a knee issue. Push it through or pull out?
+passed = {PLAYER} passed his medical. Paperwork next. | Medical done: {PLAYER} is fit. On to the paperwork. | All clear on {PLAYER}. Paperwork next.
+sheet = Deal sheet is in for {PLAYER}, so we're pushing it through. Your risk. | With the deal sheet in for {PLAYER}, we skip ahead. Your risk.
+
+[chat.any]
+hurry = Need an answer on {PLAYER} in the next {MIN} minutes. | {MIN} minutes to decide on {PLAYER}. | Clock's running on {PLAYER}: {MIN} minutes.
+unhappy = No raise? He's not happy. | No raise, then. He won't like that.
+happy = That works. He's staying and he's happy. | Good. He stays, and he's smiling.
+grumpy = He'll stay. He won't be smiling about it. | He stays, but he's sulking.
+respect = Fair enough. He respects that. | Fine. He accepts it.
