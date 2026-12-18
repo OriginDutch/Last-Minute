@@ -24,7 +24,7 @@ const TIERS=[
  {n:'Regional 1',avg:52,bud:25e3,minW:180,rep:14},
  {n:'Regional 2',avg:49,bud:12e3,minW:130,rep:9},
  {n:'Regional 3',avg:46,bud:7e3,minW:100,rep:4},
- {n:'Regional 4',avg:44,bud:4e3,minW:80,rep:0},
+ {n:'Regional 4',avg:42.5,bud:4e3,minW:80,rep:0},
 ];
 const NT=TIERS.length,BOT=NT-1,TSIZE=[20,24,24,24,24,24,22,22,20,20],NUP=2,NDOWN=3,PO_FROM=2,PO_TO=5;
 const theDiv=t=>/^Regional/.test(TIERS[t].n)?TIERS[t].n:'the '+TIERS[t].n;
@@ -158,6 +158,9 @@ function xiOf(cid,excl){
  return {str:+(0.9*avg+0.1*Math.min(b,avg)).toFixed(1),xi,ids,avg};
 }
 function colHue(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 220;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return Math.round((h*60+360)%360)}
+function topTitles(reg){const h=HIST[reg]&&HIST[reg][1];if(!h)return 0;const m=h.split('|').find(x=>x.startsWith('0:'));return m?m.slice(2).split(',').filter(Boolean).length:0}
+function plOff(reg,i,nL){if(topTitles(reg)>=8)return PL_GIANT+gauss()*.6;return PL_TOP-(PL_TOP-PL_BOT)*i/(nL-1)+gauss()*.6}
+const PL_GIANT=6.8,PL_TOP=3.8,PL_BOT=0.3;
 function genWorld(){
  NAMES=new Set();
  const Wd={uid:0,clubs:[],players:{},agents:[],tables:{}};linkWorld(Wd);
@@ -167,7 +170,7 @@ function genWorld(){
  const byReg={};
  for(let t=0;t<NT;t++){const L=pickT(t),nL=L.length;for(let i=0;i<nL;i++){
   const R=L[i];
-  const c={id:++Wd.uid,n:R[0],t,hue:colHue(R[3]),off:+(((nL-1)/2-i)*0.55*11/(nL-1)+gauss()*1.4).toFixed(2),cash:0,wcap:0,cr:R[7],town:R[1],nick:R[2],col:[R[3],R[4]],std:R[5],est:R[6],reg:R[7]};
+  const c={id:++Wd.uid,n:R[0],t,hue:colHue(R[3]),off:+(t===0?plOff(R[7],i,nL):((nL-1)/2-i)*0.55*11/(nL-1)+gauss()*1.4).toFixed(2),cash:0,wcap:0,cr:R[7],town:R[1],nick:R[2],col:[R[3],R[4]],std:R[5],est:R[6],reg:R[7]};
   byReg[R[7]]=c;
   c.cash=nice(TIERS[t].bud*rf(.6,1.4)*(1+c.off/20));
   Wd.clubs.push(c);
@@ -176,6 +179,11 @@ function genWorld(){
  for(const c of Wd.clubs)c.rv=(CLUBREG[c.reg][11]||[]).map(r=>byReg[r]&&byReg[r].id).filter(Boolean);
  return Wd;
 }
+function aiInc(c){const W=C.W;if(!W.tw0||!W.tw0.b){W.tw0={a:{},b:{}};for(let t=0;t<NT;t++){const cs=leagueOf(t).filter(x=>x.id!==C.club);const xs=cs.map(x=>x.off),ys=cs.map(x=>wageBill(x.id));const n=Math.max(1,xs.length),mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;for(let k=0;k<n;k++){sxy+=(xs[k]-mx)*(ys[k]-my);sxx+=(xs[k]-mx)**2}const b=sxx?Math.max(0,sxy/sxx):0;W.tw0.a[t]=my-b*mx;W.tw0.b[t]=b}}const wk=Math.max((W.tw0.a[c.t]||0)+(W.tw0.b[c.t]||0)*c.off,TIERS[c.t].minW*16);return Math.round(52*wk*AI_WS+52*TIERS[c.t].minW*AI_MW+TIERS[c.t].bud*(1+c.off/20)*AI_K)}
+function aiCut(c){const x=xiOf(c.id);let sq=squad(c.id).filter(p=>!x.ids.has(p.id)&&!p.loan&&!p.yi).sort((a,b)=>b.w/b.r-a.w/a.r);let k=0;while(c.cash<0&&squad(c.id).length>18&&sq.length&&k<3){const q=sq.shift();q.fav=false;c.cash+=Math.round(q.w*52*.5);q.club=null;q.ct=null;q.rc=0;q.w=nice(q.w*.6);k++}}
+function aiWage(p,c){const fair=nice(Math.max(TIERS[c.t].minW,value(p)*.004));if(!p.club)return nice(Math.max(TIERS[c.t].minW,Math.min(p.w,fair*1.3)));const from=club(p.club).t;return from<c.t?nice(Math.min(p.w,Math.max(fair,p.w*.7))):nice(Math.max(p.w,fair))}
+function aiRich(c){return c.cash>AI_RICH*TIERS[c.t].bud*(1+c.off/20)}
+const AI_K=.1,AI_WS=1.03,AI_MW=2,AI_RICH=2,AI_SQ=21;
 function finishWorld(){
  for(const c of C.W.clubs){const sq=squad(c.id);if(!sq.some(p=>p.fav))pick(sq).fav=true;c.wcap=nice(wageBill(c.id)*(c.id===C.club?1.15:1.08)+TIERS[c.t].minW*(c.id===C.club?3:2))}
  refreshFree();
@@ -640,15 +648,15 @@ function hijack(d,slow){
 // ---- AI club business: every club shops for its weakest spot and sells when broke
 function aiTarget(c){return TIERS[c.t].avg+c.off}
 function aiShop(c,n,taken){
- const out=[];const sq=squad(c.id);if(!sq.length)return out;
+ const out=[];const sq=squad(c.id);if(!sq.length)return out;let addW=0;const rich=aiRich(c)||c.boost===C.season;const bought=new Set();
  for(let k=0;k<n;k++){
   const x=xiOf(c.id);let worst=null;
-  for(const pos of POS){const ps=x.xi[pos];if(!ps.length){worst={pos,r:0};break}const lo=ps.reduce((a,p)=>p.r<a.r?p:a,ps[0]);const gap=aiTarget(c)+2-lo.r;if(!worst||gap>worst.gap)worst={pos,r:lo.r,gap}}
-  if(!worst||(worst.gap!=null&&worst.gap<-2&&rand()<.6))break;
-  const budget=Math.max(0,c.cash)*.85;const wRoom=Math.max(TIERS[c.t].minW*1.5,(c.wcap||0)-wageBill(c.id));
-  const pool=Object.values(C.W.players).filter(p=>p.pos===worst.pos&&!taken.has(p.id)&&p.club!==C.club&&p.club!==c.id&&!p.loan&&!p.lo&&!p.pc&&!p.yi&&p.r>=worst.r+2&&p.a<=33&&(!p.club||club(p.club).t>=c.t)&&(!p.lo||true));
-  const cand=pool.map(p=>({p,fee:p.club?nice(value(p)*rf(.95,1.2)):0,w:nice(Math.max(p.w,TIERS[c.t].minW))})).filter(o=>o.fee<=budget&&o.w<=wRoom*1.6).sort((a,b)=>b.p.r-a.p.r).slice(0,6);
-  if(!cand.length)break;const o=pick(cand);taken.add(o.p.id);out.push({pid:o.p.id,to:c.id,fee:o.fee,w:o.w});c.cash-=o.fee;
+  for(const pos of POS){if(bought.has(pos))continue;const ps=x.xi[pos];if(!ps.length){worst={pos,r:0};break}const lo=ps.reduce((a,p)=>p.r<a.r?p:a,ps[0]);const gap=aiTarget(c)+2-lo.r;if(!worst||gap>worst.gap)worst={pos,r:lo.r,gap}}
+  if(!worst||(worst.gap!=null&&worst.gap<(rich?-3:0)))break;
+  const budget=Math.max(0,c.cash)*.85;const net=c.cash+aiInc(c)-52*(wageBill(c.id)+addW);
+  const pool=Object.values(C.W.players).filter(p=>p.pos===worst.pos&&!taken.has(p.id)&&p.club!==C.club&&p.club!==c.id&&!p.loan&&!p.lo&&!p.pc&&!p.yi&&p.r>=worst.r+2&&p.a<=33&&(!p.club||club(p.club).t>=c.t-(rich?1:0))&&(!p.lo||true));
+  const cand=pool.map(p=>({p,fee:p.club?nice(value(p)*rf(.95,1.2)):0,w:aiWage(p,c)})).filter(o=>o.fee<=budget&&o.fee+52*o.w<=net).sort((a,b)=>b.p.r-a.p.r).slice(0,6);
+  if(!cand.length)break;const o=pick(cand);taken.add(o.p.id);out.push({pid:o.p.id,to:c.id,fee:o.fee,w:o.w});c.cash-=o.fee;addW+=o.w;bought.add(worst.pos);
  }
  for(const o of out)c.cash+=o.fee;
  // broke clubs sell their most valuable player to a richer club
@@ -657,12 +665,12 @@ function aiShop(c,n,taken){
 }
 function aiExec(mv){const p=P(mv.pid);const to=club(mv.to);if(!p||!to||p.club===to.id||p.club===C.club||p.pc||p.lo)return false;if(D&&activeDeal(p.id))return false;const was=p.club;
  if(was)moveTo(p,to,mv.fee);else{p.club=to.id;p.ct=SEASON()+ri(1,3);p.rc=0}
- if(mv.w)p.w=Math.max(p.w,mv.w);to.wcap=Math.max(to.wcap||0,wageBill(to.id));
- const sq=squad(to.id).sort((a,b)=>a.r-b.r);if(sq.length>24){const q=sq[0];q.club=null;q.ct=null;q.rc=0;q.w=nice(q.w*.6)}
+ if(mv.w)p.w=mv.w;to.wcap=Math.max(to.wcap||0,wageBill(to.id));
+ const sq=squad(to.id).sort((a,b)=>a.r-b.r);if(sq.length>AI_SQ){const q=sq.find(x=>x!==p&&!x.loan&&!x.yi&&!x.lo&&!x.pc&&!(D&&!D.end&&activeDeal(x.id)));if(q){q.club=null;q.ct=null;q.rc=0;q.fav=false;q.w=nice(q.w*.6)}}
  return true}
 function aiWindow(){
  const m=my();const taken=new Set();const near=[];const n=C.win==='summer'?2:1;
- for(const c of C.W.clubs){if(c.id===C.club)continue;const mv=aiShop(c,(rand()<.75?n:n-1)+(c.boost===C.season?2:0),taken);
+ for(const c of C.W.clubs){if(c.id===C.club)continue;const mv=aiShop(c,(rand()<.75?n:n-1)+(c.boost===C.season?2:0)+(aiRich(c)?1:0),taken);
   for(const x of mv){if(Math.abs(c.t-m.t)<=1)near.push(x);else aiExec(x)}}
  return shuffle(near);
 }
@@ -1125,15 +1133,15 @@ function seasonEnd(){
   if((p.a>=35&&rand()<.6)||p.a>=37){const cid=p.club;if(cid===C.club)C.snews.push(`${p.n} (${p.a}) retired.`);ixRem(Wd,k),delete Wd.players[k];if(cid&&cid!==C.club){const c=club(cid);const np=mkPlayer(Wd,p.pos,TIERS[c.t].avg+c.off-(cid===C.club?8:7)+gauss()*3,cid,c.t,ri(17,19));np.w=nice(TIERS[c.t].minW*.4);if(cid===C.club)C.snews.push(`Youth intake: ${np.n} (${np.a}, ${np.pos}) joins from the academy.`)}}
  }
  // pyramid-wide deflation: keeps the whole scale anchored without pulling individual clubs
- {let ex=0,n=0;for(const c of Wd.clubs){if(c.id===C.club)continue;ex+=xiOf(c.id).avg-(TIERS[c.t].avg+1);n++}ex/=Math.max(1,n);if(ex>0){const sh=ex*.4;for(const k in Wd.players){const p=Wd.players[k];if(rand()<sh-Math.floor(sh))p.r--;p.r-=Math.floor(sh);p.pot=Math.max(p.pot-sh,p.r)}}}
+ {let ex=0,n=0;for(const c of Wd.clubs){if(c.id===C.club)continue;ex+=xiOf(c.id).avg-(TIERS[c.t].avg+1+(c.t===0?c.off:0));n++}ex/=Math.max(1,n);if(ex>0){const sh=ex*.4;for(const k in Wd.players){const p=Wd.players[k];if(rand()<sh-Math.floor(sh))p.r--;p.r-=Math.floor(sh);p.pot=Math.max(p.pot-sh,p.r)}}}
  // AI clubs drift to their tier, refresh cash, keep squads sane
  for(const c of Wd.clubs){
   if(c.id!==C.club){let sq=squad(c.id);
    for(const pos of POS){const n=sq.filter(p=>p.pos===pos).length;for(let i=n;i<SQ[pos];i++)mkPlayer(Wd,pos,TIERS[c.t].avg+c.off-6+gauss()*3,c.id,c.t,ri(17,21))}
-   sq=squad(c.id).sort((a,b)=>a.r-b.r);while(sq.length>24){const p=sq.shift();p.club=null;p.w=nice(p.w*.6)}}
+   sq=squad(c.id).sort((a,b)=>a.r-b.r);while(sq.length>AI_SQ+2){const p=sq.shift();p.club=null;p.fav=false;p.ct=null;p.w=nice(p.w*.6)}}
   if(c.id===C.club){const sq=squad(c.id);for(const pos of POS){const n=sq.filter(p=>p.pos===pos).length;for(let i=n;i<XI[pos]+1;i++){const np=mkPlayer(Wd,pos,TIERS[c.t].avg-8+gauss()*3,c.id,c.t,ri(17,19));np.w=nice(TIERS[c.t].minW*.4);np.ct=SEASON()+2;np.acad=true;C.snews.push(`Short of ${POSN[pos]}s, the club promoted ${np.n} (${np.a}) from the academy on a youth wage.`)}}}
   if(c.id!==C.club){c.wcap=nice(Math.max(c.wcap,wageBill(c.id)*1.05))}
-  if(c.id!==C.club)c.cash=Math.round((c.cash<0?c.cash:nice(c.cash*.3))+TIERS[c.t].bud*rf(.6,1.4)*(1+c.off/20));
+  if(c.id!==C.club){c.cash=Math.round(c.cash+aiInc(c)-52*wageBill(c.id));if(c.cash<0)aiCut(c)}
   const sq=squad(c.id);if(sq.length&&!sq.some(p=>p.fav))pick(sq).fav=true;
  }
  refreshFree();
@@ -1300,7 +1308,7 @@ function contractsEnd(){
   if(p.club===C.club&&C.budgetClub!==C.club&&!p.letgo){p.ct=s+1;continue}
   if(p.club===C.club){C.snews.push(`${p.n}'s contract ran out. He leaves on a free.`);(C.soldIds=C.soldIds||[]).push(p.id);p.club=null;p.fav=false;p.ct=null;p.rc=0;continue}
   if(p.opt&&rand()<.5){p.opt=false;p.ct+=1;continue}
-  if(rand()<.8){p.ct=s+ri(1,3);continue}
+  if(rand()<(xiOf(p.club).ids.has(p.id)?.92:.75)){p.ct=s+ri(1,3);continue}
   p.club=null;p.ct=null;p.fav=false;p.rc=0;
  }
 }
