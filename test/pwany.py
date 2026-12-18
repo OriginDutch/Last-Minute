@@ -1,0 +1,31 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[]
+    pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.goto('http://localhost:8765/b2test.html')
+    await pg.evaluate("__lm.ev(\"META.lp=100;save()\")")
+    await pg.evaluate("__lm.ev(\"go('legacy')\")");await pg.wait_for_timeout(600)
+    await pg.screenshot(path='/home/claude/shots/any_leg0.png',full_page=True)
+    await pg.click('[data-a=perk][data-x=any]');await pg.wait_for_timeout(500)
+    await pg.click('[data-a=perk][data-x=name]');await pg.wait_for_timeout(500)
+    print(await pg.evaluate("__lm.ev('JSON.stringify(META.perks)+\" lp \"+META.lp')"))
+    await pg.evaluate("__lm.ev(\"go('title')\")");await pg.wait_for_timeout(500)
+    await pg.click('[data-a=newc]');await pg.wait_for_timeout(500)
+    await pg.click('[data-a=nstyle][data-x=hustler]');await pg.wait_for_timeout(800)
+    await pg.screenshot(path='/home/claude/shots/any_pick.png',full_page=True)
+    await pg.click('[data-a=nany]');await pg.wait_for_timeout(600)
+    await pg.screenshot(path='/home/claude/shots/any_list.png')
+    before=await pg.evaluate("__lm.ev('JSON.stringify(TIERS.map((x,t)=>U.nWorld.clubs.filter(c=>c.t===t).length))')")
+    cid=await pg.evaluate("__lm.ev('U.nWorld.clubs.find(c=>c.n===\"Liverpool City\").id')")
+    await pg.click(f'[data-a=nclub][data-x="{cid}"]');await pg.wait_for_timeout(900)
+    await pg.evaluate("__lm.ev(\"C.tut=null;U.hubTab='club'\");__lm.render()");await pg.wait_for_timeout(800)
+    await pg.screenshot(path='/home/claude/shots/any_hub.png',full_page=True)
+    info=await pg.evaluate("""__lm.ev('JSON.stringify({sizes:TIERS.map((x,t)=>leagueOf(t).length),me:my().n,t:my().t,str:xiOf(C.club).str.toFixed(1),rank:C.expRaw,exp:C.exp,big:C.big,fans:C.fans,cash:my().cash,news:C.newsLog[0],avgR:(squad(C.club).reduce((a,p)=>a+p.r,0)/squad(C.club).length).toFixed(1),ch:leagueOf(0).map(c=>c.n).slice(-1)+"|"+leagueOf(1).sort((a,b)=>a.off-b.off).map(c=>c.n)[0],tbl:Object.keys(C.W.tables).map(t=>C.W.tables[t].length)})')""")
+    print(before);print(info)
+    await pg.evaluate("__lm.ev('for(let k=0;k<4;k++){startWindow();startDay();while(!D.end)dayStep(1);simHalf();verdict();if(C.verdict.pending)takeStrike();if(C.verdict.over)break;afterVerdict()}')")
+    print(await pg.evaluate("__lm.ev('my().n+\" \"+TIERS[my().t].n+\" s\"+C.season')"))
+    print(errs or 'no errors');await b.close()
+asyncio.run(main())

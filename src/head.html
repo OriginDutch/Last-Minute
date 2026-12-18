@@ -124,7 +124,7 @@ td:nth-child(2),th:nth-child(2){text-align:left}
 th{color:var(--mute);font-weight:600;font-size:12px}
 tr.me td{background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:700}
 tr.up td:first-child{box-shadow:inset 3px 0 var(--g)}tr.dn td:first-child{box-shadow:inset 3px 0 var(--r)}
-tr.po td:first-child{box-shadow:inset 3px 0 var(--y)}
+tr.po td:first-child{box-shadow:inset 3px 0 var(--y)}.potick{animation:potk 1s ease-in-out infinite}@keyframes potk{50%{opacity:.25}}
 .toast{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100% - 20px));z-index:30;background:var(--ink);color:var(--bg);border:0;border-left:4px solid var(--acc);border-radius:var(--rad);padding:10px 14px;display:flex;gap:10px;align-items:center;animation:drop .2s ease-out;text-align:left;box-shadow:0 8px 30px #0003}
 .toast.err{border-left-color:var(--r)!important}
 @keyframes drop{from{transform:translate(-50%,12px);opacity:0}}

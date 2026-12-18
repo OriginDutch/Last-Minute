@@ -73,7 +73,7 @@ function helpCard(){return `<div class="pad" id="help"><div class="card">
 VIEWS.legacy=()=>{
  return `<div class="top row"><button class="x" data-a="view" data-x="title" aria-label="Back">‹</button><h2 style="font-size:28px">Legacy</h2><span class="sp"></span><span class="chip y">${META.lp} points</span></div>
  <div class="sec">Director styles</div><div class="pad" style="display:grid;gap:8px;padding-top:0">${STYLES.map(s=>{const own=META.styles.includes(s.id);return `<div class="card row"><div class="sp"><b>${esc(s.n)}</b><div class="sm mute">${esc(s.d)}</div></div>${own?'<span class="chip g">Unlocked</span>':`<button class="btn sm2" data-a="style" data-x="${s.id}" ${META.lp<s.cost?'disabled':''}>${s.cost} pts</button>`}</div>`}).join('')}</div>
- ${(()=>{const row=p=>{const l=META.perks[p.id]||0;const on=!(META.poff&&META.poff[p.id]);return `<div class="card row" style="${on?'':'opacity:.6'}"><div class="sp"><b>${esc(p.n)}</b> <span class="mute sm">level ${l}/${p.max}</span><div class="sm mute">${esc(p.d)}</div></div>${l?`<button class="sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="${on?'On':'Off'}" data-a="perkoff" data-x="${p.id}"><i></i></button>`:''}${l>=p.max?'<span class="chip g">Maxed</span>':`<button class="btn sm2" data-a="perk" data-x="${p.id}" ${META.lp<p.cost(l)?'disabled':''}>${p.cost(l)} pts</button>`}</div>`};return `<div class="sec">Perks for every new career</div><div class="pad sm mute" style="padding-top:0">Switch anything off for a harder game. Levels stay bought.</div><div class="pad" style="display:grid;gap:8px;padding-top:0">${PERKS.filter(p=>!p.base).map(row).join('')}</div><div class="sec">Talent bases</div><div class="pad sm mute" style="padding-top:0">Every career starts with this rank of the talent. Career talents only count above it; they don't stack.</div><div class="pad" style="display:grid;gap:8px;padding-top:0">${PERKS.filter(p=>p.base).map(row).join('')}</div>`})()}
+ ${(()=>{const row=p=>{const l=META.perks[p.id]||0;const on=!(META.poff&&META.poff[p.id]);return `<div class="card row" style="${on?'':'opacity:.6'}"><div class="sp"><b>${esc(p.n)}</b> <span class="mute sm">level ${l}/${p.max}</span><div class="sm mute">${esc(p.d)}${p.req&&!META.perks[p.req]?` <span style="color:var(--y)">Needs ${esc(PERKS.find(q=>q.id===p.req).n)} first.</span>`:''}</div></div>${l?`<button class="sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="${on?'On':'Off'}" data-a="perkoff" data-x="${p.id}"><i></i></button>`:''}${l>=p.max?'<span class="chip g">Maxed</span>':`<button class="btn sm2" data-a="perk" data-x="${p.id}" ${META.lp<p.cost(l)||(p.req&&!META.perks[p.req])?'disabled':''}>${p.cost(l)} pts</button>`}</div>`};return `<div class="sec">Perks for every new career</div><div class="pad sm mute" style="padding-top:0">Switch anything off for a harder game. Levels stay bought.</div><div class="pad" style="display:grid;gap:8px;padding-top:0">${PERKS.filter(p=>!p.base).map(row).join('')}</div><div class="sec">Talent bases</div><div class="pad sm mute" style="padding-top:0">Every career starts with this rank of the talent. Career talents only count above it; they don't stack.</div><div class="pad" style="display:grid;gap:8px;padding-top:0">${PERKS.filter(p=>p.base).map(row).join('')}</div>`})()}
  <p class="pad sm mute" style="padding-top:0">Every finished career also adds one starting credit to the next, up to six.</p>
  <div class="sec">Past careers</div>${META.hist.length?`<div class="list">${META.hist.map(h=>`<div class="li"><div class="sp"><div class="nm">${esc(h.club)}</div><div class="sm mute">${h.seasons} seasons · best: ${esc(TIERS[h.best].n)} · ${h.promos} promotions</div></div><span class="chip y">+${h.lp}</span></div>`).join('')}</div>`:'<div class="empty">No finished careers yet.</div>'}`;
 };
@@ -82,11 +82,16 @@ function startRank(c){const Wd=U.nWorld;const str=id=>{const ps=Object.values(Wd
 VIEWS.new=()=>{
  if(!U.nStyle)return `<div class="top row"><button class="x" data-a="view" data-x="title" aria-label="Back">‹</button><h2 style="font-size:28px">Pick your style</h2></div>
  <div class="pad" style="display:grid;gap:8px;padding-top:4px">${STYLES.map(s=>{const own=META.styles.includes(s.id);return `<button class="card li" style="padding:14px;border-radius:16px" ${own?`data-a="nstyle" data-x="${s.id}"`:'disabled'}><div class="sp"><b style="font-size:18px">${esc(s.n)}</b><div class="sm mute">${esc(s.d)}</div></div>${own?'<span class="btn sm2">Pick</span>':`<span class="chip">Locked · ${s.cost} pts</span>`}</button>`}).join('')}</div>`;
+ if(U.nAny&&pk0('any')){const t=U.nAnyT??0;const L=U.nWorld.clubs.filter(c=>c.t===t).sort((a,b)=>b.off-a.off);const big=pk0('name');
+  return `<div class="top row"><button class="x" data-a="nanyx" aria-label="Back">‹</button><h2 style="font-size:28px">Any club</h2></div>
+ <p class="pad mute" style="padding-top:0">Whoever you pick drops to the bottom of ${esc(theDiv(BOT))}. Their squad is rebuilt to match; crest, colours and history stay. Every club below them moves up a spot.${big?' <span style="color:var(--g)">Big name: the higher their old division, the bigger the edge.</span>':''}</p>
+ <div class="pad row" style="gap:6px;flex-wrap:wrap;padding-top:0">${TIERS.map((x,i)=>i<BOT?`<button class="chip${i===t?' y':''}" data-a="nanyt" data-x="${i}" style="min-height:36px">${TSHORT[i]}</button>`:'').join('')}</div>
+ <div class="pad" style="display:grid;gap:8px;padding-top:0;padding-bottom:24px">${L.map(c=>`<button class="card li" style="padding:12px;border-radius:16px" data-a="nclub" data-x="${c.id}">${badge(c,40)}<div class="sp"><b style="font-size:17px">${esc(c.n)}</b><div class="sm mute">${esc(c.nick||'')}${(()=>{const h=HIST[c.reg]&&HIST[c.reg][1];const n=h?h.split('|').reduce((a,x)=>a+x.split(':')[1].split(',').filter(Boolean).length,0):0;return n?` · ${n} title${n>1?'s':''}`:''})()}${big?` · edge +${(BOT-t)*4}% budget`:''}</div></div><span class="btn sm2">Sign</span></button>`).join('')}</div>`}
  const pool=U.nWorld.clubs.filter(c=>c.t===BOT);if(!U.nOpts)nPick(pool);const cs=U.nAll?pool:U.nOpts;
  return `<div class="top row"><button class="x" data-a="nback" aria-label="Back">‹</button><h2 style="font-size:28px">Your first job</h2></div>
  <p class="pad mute" style="padding-top:0">${U.nAll?`All ${pool.length}`:'Three'} ${esc(TIERS[BOT].n)} clubs want a director of football. None of them have any money.</p><label class="pad row sm" style="min-height:44px;gap:10px;padding-top:0"><input type="checkbox" data-a="ntut" ${(U.nTut??(!META.tutDone&&!META.careers))?'checked':''} style="width:22px;height:22px;accent-color:var(--acc)"> <span><b>Tutorial season</b> <span class="mute">Your first season is on guard rails: you can\'t be sacked, and you\'re walked through every kind of deal once.</span></span></label><label class="pad row sm" style="min-height:44px;gap:10px;padding-top:0"><input type="checkbox" data-a="nnem" ${U.nNem?'checked':''} style="width:22px;height:22px;accent-color:var(--acc)"> <span><b>Nemesis</b> <span class="mute">A rival director follows your career. He hijacks deals, bids for your best players and gloats in the papers.</span></span></label>
  <div class="pad" style="display:grid;gap:10px;padding-top:0">${cs.map(c=>`<button class="card li" style="padding:14px;border-radius:16px" data-a="nclub" data-x="${c.id}">${badge(c,48)}<div class="sp"><b style="font-size:19px">${esc(c.n)}</b><div class="sm mute">${c.off>2?'Ambitious board, decent squad':c.off<-2?'Struggling squad, low expectations':'Mid-table club, mid-table dreams'}</div><div class="sm">Budget about <b>${money(startBudget(c))}</b> · board expects about <b>${ordinal(startRank(c))}</b></div></div><span class="btn sm2">Sign</span></button>`).join('')}</div>
- <div class="pad row" style="gap:10px;padding-top:4px;padding-bottom:24px">${U.nAll?'':'<button class="btn" style="flex:1" data-a="nreroll">↻ Other clubs</button>'}<button class="btn" style="flex:1" data-a="nall">${U.nAll?'Show three':`Show all ${pool.length}`}</button></div>`;
+ <div class="pad row" style="gap:10px;padding-top:4px;padding-bottom:24px">${U.nAll?'':'<button class="btn" style="flex:1" data-a="nreroll">↻ Other clubs</button>'}<button class="btn" style="flex:1" data-a="nall">${U.nAll?'Show three':`Show all ${pool.length}`}</button></div>${pk0('any')?'<div class="pad" style="padding-top:0;padding-bottom:24px"><button class="btn gh blk" data-a="nany">Any club in the pyramid ›</button></div>':''}`;
 };
 function nPick(pool){U.nSeen=U.nSeen||[];let fresh=shuffle(pool.filter(c=>!U.nSeen.includes(c.id)));if(fresh.length<3){U.nSeen=[];fresh=shuffle(pool.filter(c=>!(U.nOpts||[]).includes(c)))}U.nOpts=fresh.slice(0,3);U.nSeen.push(...U.nOpts.map(c=>c.id))}
 
@@ -486,7 +491,7 @@ function clubHistory(c){
  const yours=c.id===C.club&&rec&&rec.x!==c?`<p class="sm mute" style="margin:6px 0 0">The record: ${esc(rec.x.n)}, ${rec.n} league titles. ${mine?`You have ${mine}.`:'Your club has none yet.'}</p>`:'';
  const KK={champ:'Champions',up:'Promoted',down:'Relegated'};
  const wl=(c.hon||[]).slice().reverse();
- const world=wl.length?`<div class="sec" style="padding-left:0">Since season 1</div><div class="card" style="padding:4px 0">${wl.slice(0,15).map(x=>`<div class="li" style="padding:8px 14px"><span class="sm mute" style="width:70px;flex:none">Season ${x.s}</span><span class="sp">${KK[x.k]}${x.k==='champ'?`, ${esc(HDIV[x.t])}`:x.k==='up'?` to the ${esc(HDIV[x.t])}`:` to the ${esc(HDIV[x.t])}`}</span>${x.u?'<span class="chip">You</span>':''}</div>`).join('')}</div>`:'';
+ const world=wl.length?`<div class="sec" style="padding-left:0">Since season 1</div><div class="card" style="padding:4px 0">${wl.slice(0,15).map(x=>`<div class="li" style="padding:8px 14px"><span class="sm mute" style="width:70px;flex:none">Season ${x.s}</span><span class="sp">${KK[x.k]}${x.k==='champ'?`, ${esc(HDIV[x.t])}`:x.k==='up'?` to ${esc(theDiv(x.t))}`:` to ${esc(theDiv(x.t))}`}</span>${x.u?'<span class="chip">You</span>':''}</div>`).join('')}</div>`:'';
  return `<div class="sec" style="padding-left:0">History</div><div class="card"><p style="margin:0 0 10px">${esc(H[0])}</p>${lines?`<div class="hon">${lines}</div>`:`<p class="sm mute" style="margin:0">No league titles. Yet.</p>`}${tag}${yours}<div class="row sm" style="margin-top:12px;gap:6px"><span class="mute">Club legend</span><span class="sp"></span><b>${esc(H[2])}</b></div><div class="sm mute" style="text-align:right">${esc(H[3])} · ${esc(H[4])}</div></div>${world}`;
 }
 const SHEETS={
@@ -632,6 +637,7 @@ VIEWS.results=()=>{
  ${C.daily?`<div class="pad"><div class="card" style="border-color:var(--y)"><b>Daily deadline score</b><div class="amt" style="color:var(--y)">${dailyScore()}</div><div class="sm mute">${(()=>{const x=dailyParts();return `Grade ${r.grade}: ${x.g} · squad strength: ${x.st>=0?'+':''}${x.st} · the day itself: ${x.day>=0?'+':''}${x.day}`})()}. ${META.daily&&META.daily[C.daily.key]?'Your best today: '+META.daily[C.daily.key].best+'.':''}</div></div></div><div class="cta"><button class="btn gh blk" data-a="dailyshare" style="margin-bottom:8px">${U.shared?'Copied ✓':'Copy result to share'}</button><button class="btn blk" data-a="dailydone">Save score and go back</button></div>`:`<div class="cta"><button class="btn blk" data-a="sim">Play the ${C.win==='summer'?'first':'second'} half of the season</button></div>`}`;
 };
 VIEWS.season=()=>{
+ if(U.po&&U.po.on&&U.po.key===C.id+':'+C.season&&inPO(C.half))return VIEWS.playoff();
  if(C.tut&&C.tut.pendHead){C.tut.pendHead=false;setTimeout(()=>{tutMark('headline');save()},0)}
  const h=C.half,m=my();const M=h.matches||[];const key=C.season+':'+h.half;
  if(U.revKey!==key){U.revKey=key;U.rev=M.length?0:999}
@@ -648,9 +654,32 @@ VIEWS.season=()=>{
  ${(h.fans||[]).length?`<div class="card">${h.fans.map(f=>`<div class="sm" style="padding:4px 0"><b style="color:var(--b)">${esc(f.h)}</b> ${esc(f.text)}</div>`).join('')}</div>`:''}
  ${stats.length?`<div class="card"><div class="row"><b class="sp">Your players this season</b>${nr<stats.length?'<button class="btn sm2 gh" data-a="srevskip">Show all</button>':''}</div><table><thead><tr><th style="text-align:left">#</th><th>Player</th><th>Ap</th><th>G</th><th>A</th><th>CS</th><th>Rt</th></tr></thead><tbody>${stats.slice(0,nr).map((o,i)=>`<tr><td style="text-align:left">${i+1}</td><td><span class="nm" style="display:block;max-width:130px">${esc(o.p.n)}</span><span class="sm mute">${o.p.pos}${o.p.lo?' · loaned out':o.p.loan?' · loan':''}</span></td><td>${o.s.ap}</td><td>${o.s.g}</td><td>${o.s.as}</td><td>${o.s.cs}</td><td><b style="color:${o.s.avg>=7.2?'var(--g)':o.s.avg<6.3?'var(--r)':'inherit'}">${o.s.avg.toFixed(1)}</b></td></tr>`).join('')}</tbody></table></div>`:''}
  ${h.dev&&h.dev.some(x=>x.fm!=null)?`<div class="card"><b>Form and value</b><div class="sm mute" style="margin-bottom:4px">Regulars' market value moves with how they played this season.</div>${h.dev.filter(x=>x.fm!=null).sort((a,b)=>b.fm-a.fm).map(x=>`<div class="kv"><span>${esc(x.n)} <span class="sm mute">${x.pos} · ${x.a}</span></span><b style="color:${x.fm>=0?'var(--g)':'var(--r)'}">value ${x.fm>=0?'+':''}${x.fm}%</b></div>`).join('')}</div>`:''}${h.dev&&h.dev.some(x=>x.fm==null)?`<div class="card"><b>Development</b><div class="sm mute" style="margin-bottom:4px">Young players grow faster when they play.</div>${h.dev.filter(x=>x.fm==null).sort((a,b)=>b.d-a.d).slice(0,14).map(x=>`<div class="kv"><span>${esc(x.n)} <span class="sm mute">${x.pos} · ${x.a} · ${x.lo?'on loan, ':''}${x.role==='start'?'starting':x.role==='rotation'?'rotation':x.role==='bench'?'bench':'barely played'}</span></span><b style="color:${x.fm!=null?(x.fm>=0?'var(--g)':'var(--r)'):x.d>0?'var(--g)':x.d<0?'var(--r)':'var(--mute)'}">${x.fm!=null?`value ${x.fm>=0?'+':''}${x.fm}% (form)`:`${x.d>0?'+':''}${x.d} → ${x.r}`}</b></div>`).join('')}</div>`:''}
- <div class="card">${leagueTable(h.t)}</div>`:''}</div>
- <div class="cta"><button class="btn blk" data-a="${done?'verdict':'revskip'}">${done?'The board\'s verdict':'Skip to the end'}</button></div>`;
+ ${h.half===2?poRoundup(inPO(h)?h.t:-1):''}<div class="card">${leagueTable(h.t)}</div>`:''}</div>
+ <div class="cta"><button class="btn blk" data-a="${done?(inPO(h)?'poview':'verdict'):'revskip'}">${done?(inPO(h)?'The play-offs ›':'The board\'s verdict'):'Skip to the end'}</button></div>`;
 };
+function inPO(h){return !!(h&&h.half===2&&h.po&&h.po.seeds&&h.po.seeds.includes(C.club))}
+function poRoundup(skip){if(!C.po)return '';const L=[];for(let t=1;t<NT;t++){const x=C.po[t];if(!x||t===skip)continue;const f=x.final;L.push(`<div class="li" style="padding:8px 14px;gap:8px"><span class="sm mute" style="width:52px;flex:none">${TSHORT[t]}</span><span class="sp sm"><span class="${f.win===f.a?'':'mute'}">${f.win===f.a?'<b>':''}${esc(club(f.a).n)}${f.win===f.a?'</b>':''}</span> ${f.score[0]}–${f.score[1]} <span class="${f.win===f.b?'':'mute'}">${f.win===f.b?'<b>':''}${esc(club(f.b).n)}${f.win===f.b?'</b>':''}</span>${f.pens?` <span class="mute">(${f.pk?'pens '+f.pk[0]+'–'+f.pk[1]:'on pens'})</span>`:''}</span></div>`)}
+ return L.length?`<div class="paper" style="padding:10px 0"><div style="font-size:12px;letter-spacing:.08em;padding:0 14px 4px">THE EVENING GAZETTE · PLAY-OFF FINALS</div>${L.join('')}</div>`:''}
+const PO_STAGES=['The play-offs','Semi-finals, first leg','Semi-finals, second leg','The final'];
+function poRow(home,away,sc,shown,mine,extra){const nm=(id,b)=>`<span class="nm" style="${id===C.club?'color:var(--y);font-weight:700':''}">${esc(club(id).n)}</span>`;
+ return `<div class="card" style="${mine?'border-color:var(--y)':''}"><div class="row" style="gap:8px"><span class="sp" style="text-align:right">${nm(home)}</span><b class="${shown?'':'potick'}" style="font-family:var(--hd);font-size:30px;min-width:74px;text-align:center">${shown?sc[0]+'–'+sc[1]:'–'}</b><span class="sp">${nm(away)}</span></div>${shown&&extra?`<div class="sm mute" style="text-align:center;margin-top:2px">${extra}</div>`:''}</div>`}
+VIEWS.playoff=()=>{const h=C.half,m=my();const x=h.po;if(!x){U.po=null;return VIEWS.season()}
+ const st=U.po.st,n=U.po.n;
+ const mi=x.semis.findIndex(s=>s.a===m.id||s.b===m.id);const S=[x.semis[1-mi],x.semis[mi]];
+ const pos=id=>ordinal(x.seeds.indexOf(id)+3);
+ const pkT=(pk,w)=>`${esc(club(w).n)} win ${pk?Math.max(...pk)+'–'+Math.min(...pk)+' ':''}on penalties`;
+ const aggT=s=>{const lo=s.agg[0],hi=s.agg[1];return lo===hi?`${hi}–${lo} on aggregate. `+pkT(s.pk,s.win):`${esc(club(s.win).n)} go through ${Math.max(hi,lo)}–${Math.min(hi,lo)} on aggregate`};
+ const out=[];
+ if(st===0)out.push(`<div class="card"><div class="sm mute" style="margin-bottom:6px">Third to sixth play for one more promotion place. Two legs in the semis, the lower seed at home first. Then a one-off final at the National Stadium.</div>${S.map(s=>`<div class="kv"><span>${esc(club(s.a).n)} <span class="mute">${pos(s.a)}</span></span><b>v</b><span style="text-align:right">${esc(club(s.b).n)} <span class="mute">${pos(s.b)}</span></span></div>`).join('')}</div>`);
+ if(st>=1)out.push(`<div class="sec" style="padding-left:2px">First leg</div>`+S.map((s,i)=>poRow(s.a,s.b,s.leg1,st>1||n>i,i===1)).join(''));
+ if(st>=2)out.push(`<div class="sec" style="padding-left:2px">Second leg</div>`+S.map((s,i)=>poRow(s.b,s.a,s.leg2,st>2||n>i,i===1,aggT(s))).join(''));
+ const myOut=x.semis[mi].win!==m.id;
+ if(st>=3){const f=x.final;out.push(`<div class="sec" style="padding-left:2px">The final${myOut?'':' · National Stadium'}</div>`+poRow(f.a,f.b,f.score,n>0,!myOut,f.pens?pkT(f.pk,f.win):'')) }
+ const total=[1,2,2,1][st];const done=st===0||n>=total;
+ const fin=st===3&&done;const won=x.win===m.id;
+ if(fin||(st===2&&done&&myOut))out.push(`<div class="paper"><div style="font-size:12px;letter-spacing:.08em">THE EVENING GAZETTE</div><b style="font-family:var(--hd);font-size:28px;line-height:1.05;text-transform:uppercase;color:${won?'#0c5a2c':'#8a1010'}">${won?`PROMOTED! ${esc(m.n)} go up to ${esc(theDiv(h.t-1))} through the play-offs.`:myOut?`Out in the semis. ${esc(m.n)} stay in ${esc(theDiv(h.t))}.`:`Heartbreak at the National Stadium. ${esc(m.n)} stay in ${esc(theDiv(h.t))}.`}</b></div>`);
+ let cta;if(!done)cta=`<button class="btn gh blk" data-a="poskip">Skip ›</button>`;else if(st===0)cta=`<button class="btn blk" data-a="ponext">Kick off: first legs</button>`;else if(st===1)cta=`<button class="btn blk" data-a="ponext">Second legs ›</button>`;else if(st===2&&!myOut)cta=`<button class="btn blk" data-a="ponext">The final ›</button>`;else if(st===2&&myOut)cta=`<button class="btn gh blk" data-a="ponext" style="margin-bottom:8px">Watch the final</button><button class="btn blk" data-a="verdict">The board's verdict</button>`;else cta=`<button class="btn blk" data-a="verdict">The board's verdict</button>`;
+ return `<div class="top"><div class="sm mute">Season ${C.season} · ${esc(TIERS[h.t].n)} · ${esc(m.n)}</div><h2 style="font-size:30px">${PO_STAGES[st]}</h2></div><div class="pad" style="padding-top:0;display:grid;gap:10px;padding-bottom:150px">${out.join('')}</div><div class="cta">${cta}</div>`};
 VIEWS.verdict=()=>{
  const v=C.verdict,m=my();
  const col=v.type==='strike'?'var(--r)':v.type==='bonus'?'var(--g)':'var(--mute)';
@@ -704,6 +733,9 @@ function curDeal(){return U.sheet&&U.sheet.t==='deal'?D.deals.find(x=>x.id===U.s
 const A={
  view(x){U.help=false;go(x)},
  revskip(){U.rev=999;U.srev=999;render()},
+ poview(){U.po={key:C.id+':'+C.season,st:0,n:0,on:true};U.lockUntil=performance.now()+350;window.scrollTo(0,0);render()},
+ ponext(){if(!U.po)return;U.po.st=Math.min(3,U.po.st+1);U.po.n=0;U.poT=performance.now();U.lockUntil=performance.now()+600;render();window.scrollTo(0,document.body.scrollHeight)},
+ poskip(){if(U.po)U.po.n=9;render()},
  srevskip(){U.srev=999;render()},
  renew(x){U.back=U.sheet&&U.sheet.t!=='renew'?U.sheet:null;U.rn=null;U.sheet={t:'renew',pid:+x};render()},
  rnyr(x){U.rn.years=+x;U.rn.wage=0;render()},
@@ -737,11 +769,14 @@ const A={
  help(){U.help=!U.help;render();if(U.help)setTimeout(()=>{const h=document.getElementById('help');if(h)h.scrollIntoView({behavior:'smooth'})},50)},
  cont(){U.view=C.phase;U.tab='chats';try{render()}catch(e){try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+'.broken',raw)}catch(e2){}U.loadFailed=true;C=null;D=null;U.view='title';render()}},
  newc(){if(C&&!U.confirmNew){U.confirmNew=true;U.lockUntil=performance.now()+400;render();return}U.confirmNew=false;U.nStyle=null;U.nWorld=null;go('new')},
- nstyle(x){U.nStyle=x;U.nWorld=genWorld();U.nOpts=null;U.nSeen=null;U.nAll=false;render()},
+ nstyle(x){U.nStyle=x;U.nAny=false;U.nWorld=genWorld();U.nOpts=null;U.nSeen=null;U.nAll=false;render()},
  nreroll(){nPick(U.nWorld.clubs.filter(c=>c.t===BOT));render()},
  nall(){U.nAll=!U.nAll;render()},
+ nany(){U.nAny=true;U.nAnyT=U.nAnyT??0;window.scrollTo(0,0);render()},
+ nanyx(){U.nAny=false;render()},
+ nanyt(x){U.nAnyT=+x;render()},
  nback(){U.nStyle=null;render()},
- nclub(x){const Wd=U.nWorld;C=null;newCareer(U.nStyle,+x,Wd,{nem:!!U.nNem,tut:(U.nTut??(!META.tutDone&&!META.careers))});U.nNem=false;U.nTut=undefined;D=null;U.hubTab='club';save();go('hub')},
+ nclub(x){const Wd=U.nWorld;C=null;const dr=U.nAny&&pk0('any')?dropToBottom(Wd,+x):null;U.nAny=false;newCareer(U.nStyle,+x,Wd,{drop:dr,nem:!!U.nNem,tut:(U.nTut??(!META.tutDone&&!META.careers))});U.nNem=false;U.nTut=undefined;D=null;U.hubTab='club';save();go('hub')},
  style(x){if(buyStyle(x)){save();render()}},
  perk(x){if(buyPerk(x)){save();render()}},
  hubtab(x){U.hubTab=x;U.confirmRet=false;U.noKeep=true;render()},
@@ -826,7 +861,7 @@ const A={
  list(x){listPlayer(+x,!D.listed[+x]);render()},
  choice(x){choose('unsettled',x);render()},
  sim(){simHalf();U.revKey=null;U.srev=0;save();go('season')},
- verdict(){verdict();save();go('verdict')},
+ verdict(){U.po=null;verdict();save();go('verdict')},
  job(x){const o=C.offers[+x];takeJob(o);afterVerdict();save();U.hubTab='club';go('hub')},
  stay(){C.offers=null;afterVerdict();save();U.hubTab='club';go('hub')},
  resign(){if(!C.verdict.pending&&!U.confirmRes){U.confirmRes=true;U.lockUntil=performance.now()+400;render();return}U.confirmRes=false;resign();save();render();window.scrollTo(0,document.body.scrollHeight)},
@@ -886,6 +921,7 @@ document.addEventListener('keydown',e=>{if(!WIDE()&&!e.key)return;const tg=e.tar
   const dir={ArrowLeft:-1,ArrowRight:1,ArrowDown:-1,ArrowUp:1}[e.key];if(dir){const bs=[...document.querySelectorAll('#ov [data-a=adj]')];const gs={};for(const b of bs)(gs[b.dataset.y||'']=gs[b.dataset.y||'']||[]).push(b);const ks=Object.keys(gs);if(!ks.length)return;const vert=e.key==='ArrowUp'||e.key==='ArrowDown';let g;if(ks.length>1){g=vert?(gs.fee||gs[ks[0]]):gs[ks.find(k=>k!=='fee')]}else g=gs[ks[0]];const pick=g.filter(b=>Math.sign(+b.dataset.x)===dir).sort((a,b)=>Math.abs(+a.dataset.x)-Math.abs(+b.dataset.x));const b=ks.length>1?pick[0]:(vert?pick[pick.length-1]:pick[0]);if(b&&!b.disabled){b.click();e.preventDefault()}return}return}
  if(C&&C.phase==='day'&&D&&!D.end&&U.view==='day'){const sp={'1':1,'2':2,'3':4,'4':8}[e.key];if(sp){click(`[data-a=spd][data-x="${sp}"]`)}}
 });
+setInterval(()=>{if(U.view!=='season'||!U.po||!U.po.on||U.hold||document.hidden)return;const tot=[0,2,2,1][U.po.st];if(U.po.n<tot&&performance.now()-(U.poT||0)>(U.po.n===tot-1?2600:1500)){const atB=window.innerHeight+window.scrollY>=document.body.scrollHeight-260;U.po.n++;U.poT=performance.now();if(U.po.n>=tot)U.lockUntil=performance.now()+600;render();if(atB)window.scrollTo(0,document.body.scrollHeight)}},200);
 setInterval(()=>{if(U.view!=='season'||!C||!C.half||U.hold)return;const M=C.half.matches||[];if(U.rev<M.length){U.rev++;render();if(U.rev>=M.length)U.srev=0}else if(U.srev!=null&&U.srev<99){const n=squad(C.club).length+12;if(U.srev<n){U.srev++;render()}}},420);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();lastReal=performance.now()});
 window.addEventListener('pagehide',()=>{try{save()}catch(e){}});
