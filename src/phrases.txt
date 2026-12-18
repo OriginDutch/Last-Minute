@@ -1,0 +1,95 @@
+# Last Minute: phrase file
+#
+# Every message in the game is built from the lines in this file. You can add
+# variants freely; run the build and they're in the game.
+#
+# HOW IT WORKS
+#   [news]                    a section; the names below belong to it
+#   sign = text | text | text one message or slot with variants; the game picks one at random
+#                             (never the same one twice in a row)
+#   {opener}                  another slot: the game picks one of ITS variants
+#   {PLAYER}                  UPPERCASE: filled in by the game (player, club, fee, ...)
+#   text [big]                this variant only when the situation has tag "big"
+#   text [!big]               this variant only when it does NOT have "big"
+#   text [big,young]          needs both tags
+#   slot [late] = a | b       a tag in front of the "=" counts for every variant on that line
+#   a |  | b                  an empty variant is allowed (e.g. "no closing remark")
+#   # ...                     a comment
+#
+# Variants with a tag that fits are picked 3x as often as untagged ones, so
+# the situation shows through without every message being the same.
+# "a"/"an", double spaces and loose full stops are fixed automatically.
+#
+# TAGS used by the news section
+#   big / huge    big / huge fee for the buying club's division
+#   free / loan   free transfer / loan
+#   young / vet   player 21 or under / 32 or over
+#   late          after 22:00 on deadline day
+#   rival         the other club is in your division
+#   mine          it's your deal
+
+[news]
+# ----- shared pieces
+done = Done deal: | Confirmed: | It's official: | Signed, sealed, delivered:
+done [big] = BLOCKBUSTER: | Big money move:
+done [late] = Late drama: | Just in:
+herewego = HERE WE GO: | HERE WE GO! | Breaking:
+for_fee [!free] = for {FEE} | in a {FEE} deal | for a reported {FEE}
+for_fee [free] = on a free | for nothing | without a fee
+leaves = leaves {FROM} for {TO} | swaps {FROM} for {TO} | moves from {FROM} to {TO} | completes his move from {FROM} to {TO}
+
+# ----- your own deals
+signed [!loan] = {herewego} {PLAYER} joins {CLUB} {for_fee}. | {herewego} {CLUB} complete the signing of {PLAYER} {for_fee}. | {done} {PLAYER} is a {CLUB} player, {for_fee}. | {CLUB} land {PLAYER} {for_fee}.
+signed [loan] = {herewego} {PLAYER} joins {CLUB} on loan. | {done} {PLAYER} arrives at {CLUB} on loan. | Loan deal: {PLAYER} to {CLUB} until the summer.
+signed [young,!loan] = {herewego} {CLUB} snap up highly rated {PLAYER} {for_fee}. | {CLUB} bet on youth: {PLAYER} signs {for_fee}. | One for the future: {PLAYER} joins {CLUB} {for_fee}.
+signed [vet,!loan] = {herewego} experienced {PLAYER} joins {CLUB} {for_fee}. | {CLUB} add some grey hair: {PLAYER} signs {for_fee}. | Old head, new shirt: {PLAYER} joins {CLUB} {for_fee}.
+signed [huge,!loan] = {herewego} {CLUB} break the bank for {PLAYER}: {FEE}. | Statement signing: {PLAYER} to {CLUB} for {FEE}.
+sold [huge] = {done} {CLUB} bank {FEE} as {PLAYER} joins {TO}. | Huge money: {PLAYER} leaves {CLUB} for {TO}, {FEE}. | {TO} pay {FEE} to prise {PLAYER} away from {CLUB}.
+sold [young] = {done} {CLUB} sell young {PLAYER} to {TO}, {FEE}. | {PLAYER}, one of {CLUB}'s brightest, joins {TO} for {FEE}.
+sold = {done} {PLAYER} leaves {CLUB} for {TO}, {FEE}. | {done} {TO} sign {PLAYER} from {CLUB} {for_fee}. | {PLAYER} is off to {TO}: {FEE} to {CLUB}. | {CLUB} cash in: {PLAYER} joins {TO} for {FEE}.
+loanout = Loan: {PLAYER} joins {TO} until the end of the season. | {PLAYER} heads to {TO} on loan until the end of the season. | Out on loan: {PLAYER} to {TO} for the rest of the season.
+pre = Pre-contract: {PLAYER} will join {CLUB} next summer. | Agreed: {PLAYER} joins {CLUB} on a free next summer. | {PLAYER} signs a pre-contract with {CLUB}. He arrives in the summer.
+partex = Part-exchange: {PLAYER} goes the other way to {TO}. | {PLAYER} moves to {TO} as part of the deal. | Part of the deal: {PLAYER} heads to {TO}.
+sellon_out = Sell-on: {FEE} of that goes to his old club. | His old club take {FEE} of that through a sell-on clause.
+sellon_in = Sell-on clause: {FEE} for you from {PLAYER}'s move. | Kerching: {FEE} lands from {PLAYER}'s sell-on clause. | {PLAYER}'s move pays out: {FEE} sell-on for you.
+boardsig = {PLAYER} was the board's signing. Selling him settles it: nothing owed. | The board's signing {PLAYER} is gone, and with him the debt: nothing owed.
+hijack = {herewego} {PLAYER} hijacked by {TO}. | Hijack! {TO} swoop for {PLAYER}. | {TO} steal {PLAYER} from under your nose.
+collapse = Deal collapses: {PLAYER} paperwork rejected at {TIME}. | Paperwork fail: the {PLAYER} deal is dead at {TIME}. | {TIME}: the forms for {PLAYER} bounced. Deal off.
+bidwar = Bidding war for {PLAYER}: {TO} go to {FEE}. | {TO} raise the stakes: {FEE} for {PLAYER}. | It's an auction: {TO} offer {FEE} for {PLAYER}.
+lostpre = {PLAYER} agrees a pre-contract with {TO}. He leaves for free in the summer. | Gone for nothing: {PLAYER} signs a pre-contract with {TO} and leaves in the summer. | {TO} pick up {PLAYER} on a pre-contract. Free in the summer.
+clause = Release clause triggered: {TO} pay {FEE} for {PLAYER}. | {TO} meet {PLAYER}'s {FEE} release clause. Nothing to be done. | Clause activated: {PLAYER} to {TO}, {FEE}.
+sheet_ok = Deal sheet accepted: {PLAYER} is yours. | The league signs it off: {PLAYER} is yours. | Deal sheet approved. {PLAYER} is officially yours.
+sheet_ok_med = Deal sheet accepted: {PLAYER} is yours. The medical was skipped. Fingers crossed. | Approved: {PLAYER} is yours, no medical. Let's hope the knees hold.
+sheet_no = Deal sheet rejected: {PLAYER} deal is off. | The league says no: the {PLAYER} deal is off. | Rejected at the last: no {PLAYER}.
+deadline_dead = 23:00. {PLAYER} deal dies at the deadline. | The clock wins: the {PLAYER} deal dies at 23:00. | 23:00 and the {PLAYER} paperwork is still on the desk. Dead.
+target_gone = {herewego} {PLAYER} to {TO}. A target gone. | {TO} beat you to {PLAYER}. Target gone. | {PLAYER} signs for {TO}. Scratch one off the list.
+scout_lie = {PLAYER} turns out to be a {R}. {AGENT} sold him as a {CLAIM}. | {AGENT} promised a {CLAIM}. {PLAYER} is a {R}. | Sold a dream: {PLAYER} is a {R}, not the {CLAIM} {AGENT} talked about.
+exposed_mine = Exposed: the {PLAYER} injury rumour came from your club. Reputation takes a hit. | Caught out: the {PLAYER} injury story is traced back to you. Reputation takes a hit.
+exposed_theirs = Exposed: the rumours about {PLAYER} were planted by his own club. Reputation takes a hit. | The {PLAYER} rumours were a plant by his own club, and you fell for it. Reputation takes a hit.
+exposed_late = After the deadline: the {PLAYER} rumour was traced back to you. Reputation takes a hit. | The morning after: the {PLAYER} rumour leads back to your office. Reputation takes a hit.
+
+# ----- the rest of the market
+ai_move = {done} {PLAYER} {leaves}, {FEE}. | {done} {TO} sign {PLAYER} from {FROM} {for_fee}. | {PLAYER} {leaves} in a {FEE} deal.
+ai_move [big] = {done} {TO} splash {FEE} on {PLAYER}. | {done} {PLAYER} {leaves} for a whopping {FEE}.
+ai_free = {TO} snap up free agent {PLAYER}. | Free agent {PLAYER} signs for {TO}. | {TO} hand free agent {PLAYER} a deal.
+ai_sale = Cash crisis at {FROM}: {PLAYER} sold to {TO} for {FEE}. | Fire sale at {FROM}: {PLAYER} goes to {TO} for {FEE}. | {FROM} need the money: {PLAYER} to {TO}, {FEE}.
+ai_join = {done} {PLAYER} joins {TO} {for_fee}. | {TO} complete the signing of {PLAYER} {for_fee}. | {PLAYER} is a {TO} player, {for_fee}.
+ai_join_target = ⚠ Your target: {PLAYER} joins {TO} {for_fee}. | ⚠ Your target {PLAYER} has joined {TO} {for_fee}. | ⚠ Too late: your target {PLAYER} signs for {TO}.
+flush = {FROM} have {FEE} burning a hole in their pocket. Expect them to bid. | {FROM} just banked {FEE}. They'll want to spend it. | Money to burn: {FROM} are {FEE} richer and shopping.
+surplus = {TO} sign {PLAYER}: {OUT} ({POS}) has just lost his place. He could come cheap. | {OUT} ({POS}) is surplus at {TO} after the {PLAYER} signing. Could come cheap. | With {PLAYER} in, {TO} have no room for {OUT} ({POS}). A bargain waiting.
+rivals = Rivals {TO} strengthen with {PLAYER}. | {TO}, in your division, add {PLAYER}. | Your rivals {TO} sign {PLAYER}. Noted.
+nemesis = {NEM} strikes again: {PLAYER} to {TO}. | {NEM} again! {PLAYER} goes to {TO}. | Of course it's {NEM}: {PLAYER} to {TO}.
+released = Released: {PLAYER} ({POS}, {AGE}) by {FROM}. He'll take a cheap one-season deal. | {FROM} let {PLAYER} ({POS}, {AGE}) go. He'll take a cheap one-season deal. | Free agent: {PLAYER} ({POS}, {AGE}) is out at {FROM}. He'll sign a cheap one-season deal.
+
+# ----- the day itself
+rush = 20:00 rush hour: everything goes twice as fast. | 20:00. Rush hour: the phones ring twice as fast now. | Rush hour (20:00): everything moves at double speed.
+panic = 22:00 panic: deals in minutes, rushed checks. | 22:00. Panic stations: deals in minutes, checks rushed. | 22:00 and the panic is on: deals go in minutes, checks get rushed.
+final = ONE HOUR LEFT. Fax machines warming up across the country. | ONE HOUR LEFT. Every club in the country is on the phone. | ONE HOUR LEFT. Somewhere a fax machine is already jammed.
+calldone = You called it a day on buying. You're out scouting. | Shop's shut: you're done buying and out scouting. | No more buying today. You head out to watch games.
+
+[rumour]
+src = Sources say | Word is | Reports suggest | We hear | Understood:
+talks = {PLAYER} in advanced talks with {TO}. | HERE WE GO soon: {PLAYER} to {TO}. | {TO} have opened talks for {PLAYER}. | {src} {TO} want {PLAYER}. | {TO} are ready to move for {PLAYER}. | {src} {PLAYER} has agreed terms with {TO}.
+bid = {BY} preparing a bid for {CLUB}'s {PLAYER}. | {src} {BY} will bid for {PLAYER}. | {BY} are watching {CLUB}'s {PLAYER}. | {PLAYER} on {BY}'s shortlist. | {src} {BY} are lining up an offer for {PLAYER}.
+also = {BY} also chasing {PLAYER}. | {BY} join the race for {PLAYER}. | Competition for {PLAYER}: {BY} are in too. | {src} {BY} want {PLAYER} as well.
+nothing = {CLUB} said to be "working on several targets". Groundbreaking. | {CLUB} "monitoring the market". Riveting stuff. | {src} {CLUB} are "assessing options". Hold the front page.
