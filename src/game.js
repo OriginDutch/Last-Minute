@@ -1027,7 +1027,10 @@ const CUPK=Object.fromEntries(CUPS.map(c=>[c.k,c]));
 function myCupKey(t){return t<=3?'lc':t<=6?'nt':'rv'}
 function fitXI(id){return xiOf(id,new Set(squad(id).filter(p=>p.out<=-40).map(p=>p.id)))}
 function cupStr(id){const x=fitXI(id);return x.str+formBonus(x)+(id===C.club?(C.mood-50)/25+cohesionBonus():gauss()*.8)}
-function cupGame(h,a,neutral){const df=h.s-a.s;return [poisson(1.33*Math.exp(df/13)*(neutral?1:1.08)),poisson(1.3*Math.exp(-df/13))]}
+function cupGame(h,a,neutral){const df=h.s-a.s;return easeOff([poisson(1.33*Math.exp(df/13)*(neutral?1:1.08)),poisson(1.3*Math.exp(-df/13))])}
+// once a side leads by EASE_LEAD, each further goal only goes in with chance EASE_P (winner unchanged, margin smaller)
+const EASE_LEAD=3,EASE_P=.5;
+function easeOff(sc){for(const i of [0,1]){const d=sc[i]-sc[1-i]-EASE_LEAD;if(d>0){let k=0;for(let j=0;j<d;j++)if(rand()<EASE_P)k++;sc[i]=sc[1-i]+EASE_LEAD+k}}return sc}
 function cupET(sc,h,a){const df=h.s-a.s;sc[0]+=poisson(.3*Math.exp(df/13));sc[1]+=poisson(.28*Math.exp(-df/13))}
 function cupInit(){if(C.cups&&C.cups.s===C.season)return;C.cups={s:C.season,load:{},mine:[]};for(const cu of CUPS)C.cups[cu.k]={r:0,alive:[],log:[],win:null}}
 function cupRound(cu,ri0){const R=cu.rounds[ri0];const st=C.cups[cu.k];
