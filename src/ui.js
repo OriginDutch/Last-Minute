@@ -664,7 +664,7 @@ VIEWS.season=()=>{
 const FLAG={ENG:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',ESP:'🇪🇸',GER:'🇩🇪',ITA:'🇮🇹',FRA:'🇫🇷',POR:'🇵🇹',NED:'🇳🇱',BEL:'🇧🇪',TUR:'🇹🇷',SCO:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',AUT:'🇦🇹',GRE:'🇬🇷',CZE:'🇨🇿',DEN:'🇩🇰',SUI:'🇨🇭',CRO:'🇭🇷',SRB:'🇷🇸',UKR:'🇺🇦',NOR:'🇳🇴',POL:'🇵🇱',SWE:'🇸🇪',ISR:'🇮🇱',CYP:'🇨🇾',HUN:'🇭🇺',ROU:'🇷🇴',BUL:'🇧🇬',SVK:'🇸🇰',SVN:'🇸🇮',AZE:'🇦🇿',KAZ:'🇰🇿',MDA:'🇲🇩'};
 function euBadge(id,sz){sz=sz||28;if(!isEu(id))return badge(club(id),sz);const c=euClub(id);const cr=EUCR[id-EU_ID];if(cr!=null){const col=cr%8,row=Math.floor(cr/8);return `<span class="crest" style="width:${sz}px;height:${sz}px;background-image:url(faces/crestE.webp);background-size:800% ${EU_CR_ROWS*100}%;background-position:${col/7*100}% ${EU_CR_ROWS>1?row/(EU_CR_ROWS-1)*100:0}%" title="${esc(c.n)}"></span>`}const ini=c.n.split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
  return `<div style="width:${sz}px;height:${sz}px;flex:none;border-radius:50% 50% 46% 46%;background:linear-gradient(135deg,${c.col[0]} 50%,${c.col[1]} 50%);border:2px solid rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:700 ${Math.round(sz*.36)}px var(--hd);color:#fff;text-shadow:0 1px 2px #000">${esc(ini)}</div>`}
-const EU_CR_ROWS=2;
+const EU_CR_ROWS=19;
 function euNm(id){const c=anyClub(id);return `<div style="display:inline-flex;margin-bottom:2px">${euBadge(id,30)}</div><span class="nm" style="${id===C.club?'color:var(--y);font-weight:700':''}">${esc(c?c.n:'?')}</span><span class="sm mute" style="display:block">${FLAG[ccOf(id)]||''} ${isEu(id)?esc(ECC[ccOf(id)][0]):TSHORT[club(id).t]}</span>`}
 function euRow(x,shown){const ec=EUROK[x.k];
  if(x.lp){const f=x.f;const won=shown&&((f.h===C.club&&f.sc[0]>f.sc[1])||(f.a===C.club&&f.sc[1]>f.sc[0]));const lost=shown&&f.sc[0]!==f.sc[1]&&!won;

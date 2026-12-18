@@ -2,13 +2,14 @@ import sys
 from PIL import Image
 import numpy as np
 from scipy import ndimage
-def slice_grid(path,n=4,size=304,fill=0.74):
+def slice_grid(path,n=4,size=304,fill=0.74,rows=None):
+    cols=n;rows=rows or n
     im=np.asarray(Image.open(path).convert('RGB')).astype(int);H,W=im.shape[:2]
     d=np.abs(im[...,0]-255)+im[...,1]+np.abs(im[...,2]-255)
     alpha=np.clip((d-60)*3,0,255).astype(np.uint8);rgba=np.dstack([im.astype(np.uint8),alpha]);out=[]
-    for r in range(n):
-        for c in range(n):
-            y0,y1=round(r*H/n),round((r+1)*H/n);x0,x1=round(c*W/n),round((c+1)*W/n)
+    for r in range(rows):
+        for c in range(cols):
+            y0,y1=round(r*H/rows),round((r+1)*H/rows);x0,x1=round(c*W/cols),round((c+1)*W/cols)
             a=alpha[y0:y1,x0:x1];lab,k=ndimage.label(a>40);sizes=ndimage.sum(np.ones_like(lab),lab,range(1,k+1))
             big=max(sizes);keep=[i+1 for i in range(k) if sizes[i]>=big*0.02]
             # drop slivers of neighbours: components touching the cell edge that are small
