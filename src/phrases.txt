@@ -331,6 +331,24 @@ good = Best football I have seen in years. Ride the wave. | Way better than anyo
 ok = Decent half. Could be better, could be worse. | Solid. Not spectacular. Solid. | We're where we should be. Fine.
 low = Below where we should be. Sort it out. | Meh. Expected more, if I'm honest. | Not good enough. Not terrible either. Just not good enough.
 awful = Embarrassing. Every single week. | Sack everyone. Start with the director of football. | I've seen better football in the park on a Sunday. | This is painful to watch.
+# table position + recent form (last 6 league games): hot = flying lately, cold = poor lately
+top_hot = Top of the league and winning every week. Dream season. | Top and flying. Nobody's stopping us now. | First place and in form. Book the parade.
+top_cold = Still top, but the last few weeks have been nervy. Wake up. | Top of the league, but the form's gone. Don't throw it away. | We're top, somehow. That run is a worry.
+up_hot = Promotion places and on fire. This is happening. | In the top two and winning everything. Hold your nerve. | Flying, and up there. Don't you dare bottle it now.
+up_cold = Promotion places, but we're limping. Sort it out. | Second, but the form says otherwise. Nerves are kicking in. | Still in the top two. Just about. That form, though.
+good_hot = Way above expectations and we can't stop winning. Ride the wave. | Better than anyone thought, and getting better every week. | Best run I can remember. Fair play to everyone.
+good_cold = Good half overall, but the last few weeks have been grim. | Above where we expected, but we've hit a wall lately. | Started brilliantly, faded badly. Still ahead of schedule.
+ok_hot = Where we should be, and the form is great. Push on. | Lovely run lately. Time to look up the table. | Decent position, brilliant form. Bigger things possible.
+ok_cold = Where we should be, but the last few results are worrying. | Fine on paper. The recent form isn't. | Mid-table and going nowhere fast lately.
+low_hot = Still below where we should be, but this run is something else. Keep it going. | Bad start, great recovery. Keep this up. | We're climbing. Finally. More of this, please.
+low_cold = Below expectations and getting worse. Sort it out. | Poor all season and the last few weeks were the worst. | Below par and sinking. Something has to change.
+awful_hot = Still embarrassing, but at least we're winning lately. Long way to go. | Horrible season, decent run. Too little, too late? | Rock bottom of our expectations, but there's life. Just.
+awful_cold = Embarrassing. Every single week, and getting worse. | Sack everyone. I mean it this time. | Worst football I've ever paid to watch. And it's getting worse.
+# reactions to what happened this half
+ev_flying = {N} wins in a row. I'm not sleeping, I'm singing. | {N} straight wins! Who are we?! | {N} on the bounce. Don't wake me up.
+ev_crisis = {N} defeats on the trot. Somebody do something. | {N} losses in a row. I've seen enough. | {N} straight defeats. That is unacceptable. Changes needed.
+ev_thrash = {SC} against {OPP}. I'm getting that scoreline tattooed. | We beat {OPP} {SC}. Framed it. On the wall. | That {SC} win over {OPP}. Best afternoon in years.
+ev_hammered = {SC} against {OPP}. I want my money back. | Lost {SC} to {OPP}. I've deleted the highlights. | Still not over that {SC} against {OPP}. Embarrassing.
 star = {PLAYER}. That's the tweet. | Give {PLAYER} whatever he wants. | {PLAYER} is on another level. | {PLAYER} deserves a statue.
 lonely = {PLAYER} is the only one earning his wages right now. | Without {PLAYER} we'd be bottom. | {PLAYER} is carrying this team on his own.
 
