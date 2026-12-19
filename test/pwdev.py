@@ -1,0 +1,47 @@
+import asyncio,json
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.goto('http://localhost:8765/b2test.html');ev=lambda js:pg.evaluate("__lm.ev("+json.dumps(js)+")");R=lambda:pg.evaluate("__lm.render()")
+    await ev("SET().debug=true;const Wd=genWorld();linkWorld(Wd);newCareer('hustler',Wd.clubs.filter(c=>c.t===3)[0].id,Wd,{});C.tut=null;go('hub')");await R();await pg.wait_for_timeout(300)
+    print('dev button visible:',await pg.is_visible('#devbtn'))
+    await pg.click('#devbtn');await pg.wait_for_timeout(400);await pg.screenshot(path='/home/claude/shots/dev_0.png')
+    cash0=await ev('my().cash');print('cheat buttons active before accepting the warning:',await pg.locator('[data-a=devmoney]').count())
+    await pg.click('[data-a=devok]');await pg.wait_for_timeout(300)
+    await pg.click('[data-a=devmoney][data-x="1000000"]');await pg.wait_for_timeout(300);print('cash +1m:',await ev('my().cash')-cash0,'| C.dev',await ev('C.dev'))
+    w0=await ev('my().wcap');await pg.click('[data-a=devwage][data-x="10000"]');await pg.wait_for_timeout(300);print('wcap +10k:',await ev('my().wcap')-w0)
+    await pg.screenshot(path='/home/claude/shots/dev_money.png')
+    await pg.click('[data-a=devtab][data-x=squad]');await pg.wait_for_timeout(300)
+    await pg.click('[data-a=devscout]');await pg.wait_for_timeout(300);print('scout:',await ev('C.devScout'))
+    pid=await ev('squad(C.club)[0].id');await pg.click(f'[data-a=devp][data-x="{pid}"]');await pg.wait_for_timeout(300)
+    await pg.fill('.devin[data-dv=r]','90');await pg.press('.devin[data-dv=r]','Enter');await pg.wait_for_timeout(300);print('rating set to 90:',await ev(f'P({pid}).r'),'pot',await ev(f'P({pid}).pot'))
+    await pg.fill('.devin[data-dv=a]','19');await pg.press('.devin[data-dv=a]','Enter');await pg.wait_for_timeout(300);print('age 19:',await ev(f'P({pid}).a'))
+    nm=await ev("Object.values(C.W.players).filter(p=>p.club&&p.club!==C.club&&p.r>80)[0].n");q=nm.split(' ')[-1]
+    await pg.fill('.devin[data-dv=q]',q);await pg.press('.devin[data-dv=q]','Enter');await pg.wait_for_timeout(400)
+    await pg.screenshot(path='/home/claude/shots/dev_squad.png',full_page=False)
+    tgt=await pg.evaluate("+document.querySelector('[data-a=devsign]').dataset.x");await pg.click('[data-a=devsign]');await pg.wait_for_timeout(300)
+    print('signed:',await ev(f'P({tgt}).club===C.club'),await ev(f'P({tgt}).n'))
+    await pg.click('[data-a=devtab][data-x=sit]');await pg.wait_for_timeout(300);await pg.screenshot(path='/home/claude/shots/dev_sit.png')
+    await pg.click('[data-a=devstr][data-x="15"]');await pg.wait_for_timeout(200)
+    t0=await ev('my().t');await pg.click('[data-a=devdiv][data-x="0"]');await pg.wait_for_timeout(300);print('division',t0,'->',await ev('my().t'),'| tier sizes ok:',await ev("[0,1,2,3].every(t=>C.W.tables[t].length===C.W.clubs.filter(c=>c.t===t).length)&&C.W.tables[0].some(r=>r.id===C.club)"))
+    await pg.click('[data-a=devtab][data-x=squad]');await pg.wait_for_timeout(200);await pg.click(f'[data-a=devp][data-x="{pid}"]');await pg.wait_for_timeout(200)
+    await pg.fill('.devin[data-dv=r]','abc');await pg.press('.devin[data-dv=r]','Enter');await pg.wait_for_timeout(500);print('typing abc keeps rating:',await ev(f'P({pid}).r'))
+    await pg.click('[data-a=devtab][data-x=sit]');await pg.wait_for_timeout(300)
+    await pg.fill('.devin[data-dv=rep]','77');await pg.press('.devin[data-dv=rep]','Enter');await pg.wait_for_timeout(300);print('rep:',await ev('C.rep'))
+    # events on deadline day
+    await ev("U.sheet=null;startWindow();startDay();for(let i=0;i<20;i++)dayStep(1);go('day')");await R()
+    for k in ['bid','unsettled','feud','nemesis','clause','emergency']:
+      n0=await ev("D.deals.length+'/'+Object.values(D.threads).reduce((a,t)=>a+t.msgs.length,0)")
+      r=await ev(f"DEV.ev('{k}')");n1=await ev("D.deals.length+'/'+Object.values(D.threads).reduce((a,t)=>a+t.msgs.length,0)")
+      print(f'  event {k:10} result={r!r:30} deals/msgs {n0} -> {n1}')
+    # unbeatable: play the half
+    await ev("while(!D.end)dayStep(1);simHalf()");print('devStr',await ev('C.devStr'),'| unbeatable half (FL2 squad in the PL): pos',await ev('posOf(C.club)'),'W-D-L',await ev("(()=>{const r=C.W.tables[my().t].find(x=>x.id===C.club);return r.w+'-'+r.d+'-'+r.l})()"))
+    await ev("C.strikes=0;verdict();if(C.verdict.pending)takeStrike();afterVerdict()")
+    hof0=await ev("(META.hof&&META.hof.careers||[]).length");lp0=await ev('META.lp')
+    await ev("endCareer()");print('legacy for dev career:',await ev('META.lp')-lp0,'| hall of fame entries added:',await ev("(META.hof&&META.hof.careers||[]).length")-hof0)
+    await ev("U.sheet=null;C=null;const Wd=genWorld();linkWorld(Wd);newCareer('hustler',Wd.clubs.filter(c=>c.t===3)[0].id,Wd,{});C.tut=null;C.daily={pos:'DEF',gone:[]};go('hub')");await R();await pg.wait_for_timeout(300)
+    print('dev button in a daily run:',await pg.is_visible('#devbtn'),'| DEV.money in daily:',await ev('DEV.money(1e6)'))
+    await ev("C.daily=null;U.sheet={t:'dev'}");await R();await pg.wait_for_timeout(300);print('new career needs the warning again:',await pg.locator('[data-a=devok]').count()==1)
+    print('page errors:',errs or 'none');await b.close()
+asyncio.run(main())

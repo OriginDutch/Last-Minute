@@ -28,6 +28,7 @@ const WIDE=()=>window.innerWidth>=1000;
 function scrollKey(el,root){const p=[];while(el&&el!==root){let i=0,s=el;while((s=s.previousElementSibling))i++;p.push(el.tagName+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+i);el=el.parentElement}return p.reverse().join('>')}
 function saveScroll(root){const out=[];for(const el of root.querySelectorAll('.pane,.list,.tabs,.utabs,nav,main,aside,[data-keepscroll]'))if(el.scrollTop||el.scrollLeft)out.push([scrollKey(el,root),el.scrollTop,el.scrollLeft]);return out}
 function restoreScroll(root,sv){if(!sv.length)return;const m=new Map(sv.map(x=>[x[0],x]));for(const el of root.querySelectorAll('.pane,.list,.tabs,.utabs,nav,main,aside,[data-keepscroll]')){const x=m.get(scrollKey(el,root));if(x){el.scrollTop=x[1];el.scrollLeft=x[2]}}}
+function devButton(){let b=document.getElementById('devbtn');const on=!!(C&&!C.daily&&SET().debug&&C.phase!=='over'&&U.view!=='title'&&U.view!=='new');if(!b){if(!on)return;b=document.createElement('button');b.id='devbtn';b.textContent='DEV';b.dataset.a='devopen';b.style.cssText='position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));right:10px;z-index:60;box-shadow:0 2px 8px #0003;padding:4px 9px;border-radius:8px;border:2px solid var(--r);background:var(--card);color:var(--r);font:700 12px var(--ui);letter-spacing:.06em;opacity:.85';document.body.appendChild(b)}b.style.display=on&&!$ov.querySelector('.sheet')?'':'none'}
 function render(){
  document.body.classList.toggle('wide',WIDE());document.body.dataset.view=U.view||'';
  if(C&&C.phase&&U.view!=='title'&&U.view!=='legacy'&&U.view!=='new'&&U.view!=='settings'&&U.view!=='hof')U.view=C.phase;
@@ -35,7 +36,7 @@ function render(){
  const f=VIEWS[U.view]||VIEWS.title;
  if(C&&C.tutToast){C.tutToast=false;setTimeout(()=>flash('Tutorial complete: +1 talent point. Spend it in the Talents tab.',true),400)}
  const keep=$ov.querySelector('.sh-b');const st=keep?keep.scrollTop:0;const stickBottom=keep&&keep.scrollHeight-keep.scrollTop-keep.clientHeight<30;const oldKey=U.sheetKey;
- XC={};renderSheet();
+ XC={};renderSheet();devButton();
  const cp0=document.getElementById('chatpane');const cpBottom=cp0&&cp0.querySelector('.inpane')&&cp0.scrollHeight-cp0.scrollTop-cp0.clientHeight<40;
  const html=f();if(html!==U.lastApp){const sv=saveScroll($app);$app.innerHTML=html;U.lastApp=html;if(!U.noKeep)restoreScroll($app,sv);U.noKeep=false}
  {const cp=document.getElementById('chatpane');if(cp&&cp.querySelector('.inpane')&&U.sheet){const ts=U.sheet.t==='thread'?U.sheet:(U.back&&U.back.t==='thread'?U.back:null);if(ts&&(ts.fresh||cpBottom)){cp.scrollTop=cp.scrollHeight;if(U.sheet.t==='thread')ts.fresh=false}}}
@@ -335,7 +336,7 @@ VIEWS.settings=()=>{const S=SET();const row=(k,t,d)=>`<button class="li" style="
  <div class="li" style="display:block"><b>Theme</b><div class="sm mute">Follow phone switches with your phone's dark mode.</div><div class="spd" style="margin-top:8px;display:inline-flex">${[['system','Follow phone'],['light','Light'],['dark','Dark']].map(([k,t])=>`<button class="${S.theme===k?'on':''}" style="padding:0 12px" data-a="setThm" data-x="${k}">${t}</button>`).join('')}</div></div>
  <div class="li dsk" style="display:block"><b>Face size</b><div class="sm mute">On a big screen: how large the face in a player sheet is.</div><div class="spd" style="margin-top:8px;display:inline-flex">${[['a','Medium'],['b','Large'],['c','In profile']].map(([k,t])=>`<button class="${(S.fsz||'a')===k?'on':''}" style="padding:0 12px" data-a="setFsz" data-x="${k}">${t}</button>`).join('')}</div></div>
  ${row('hap','Vibration','Buzz on done deals and when a club bids for your player (phones only).')}
- ${row('debug','Debug tools','Shows a "revive" button on collapsed deals during deadline day. For testing.')}
+ ${row('debug','Debug tools','Shows a DEV button with cheats (money, players, events, results) and a "revive" button on collapsed deals. Using a cheat marks that career: no legacy, no Hall of Fame.')}
  ${row('pauseBid','Pause on bids','The clock stops when a club bids for one of your players.')}
  ${row('big','Larger text','Scales the whole game up a bit.')}
  ${row('nomo','Reduce motion','No animations or celebrations.')}
@@ -497,6 +498,7 @@ function clubHistory(c){
  return `<div class="sec" style="padding-left:0">History</div><div class="card"><p style="margin:0 0 10px">${esc(H[0])}</p>${lines?'':`<p class="sm mute" style="margin:0 0 6px">No league titles. Yet.</p>`}${lines||cupL?`<div class="hon">${lines}${cupL}</div>`:''}${tag}${yours}<div class="row sm" style="margin-top:12px;gap:6px"><span class="mute">Club legend</span><span class="sp"></span><b>${esc(H[2])}</b></div><div class="sm mute" style="text-align:right">${esc(H[3])} · ${esc(H[4])}</div></div>${world}`;
 }
 const SHEETS={
+ dev(){return devSheet()},
  club(s){
   if(isEu(s.id))return euClubSheet(s.id);
   const c=club(s.id);if(!c)return '';const R=CLUBREG[c.reg]||[];const nick=R[2]||c.nick,town=R[1]||c.town,std=R[5]||c.std,est=c.est||R[6],col=c.col||(R[3]?[R[3],R[4]]:null);
@@ -744,6 +746,33 @@ function tieReport(x,eu){if(x.rep)return x.rep;const t=x.tie;if(!t)return '';con
  return x.rep}
 function tieReports(L,eu){const rs=L.filter(x=>x.tie&&!x.lp&&(x.club==null||x.club===C.club)).map(x=>tieReport(x,eu)).filter(Boolean);
  return rs.map((r,i)=>`<div style="font-family:var(--hd);font-size:${i?17:21}px;line-height:1.1;text-transform:uppercase;padding:4px 0">${esc(r)}</div>`).join('')}
+
+// ---------- dev panel (Settings > Debug tools)
+function devSheet(){if(!C)return '';const m=my();if(U.devC!==C.id){U.devC=C.id;U.devOk=false;U.devP=null;U.devQ=''}const ok=C.dev||U.devOk;const tab=U.devTab||'money';
+ const B=(a,x,t,on)=>ok?`<button class="btn sm2 ${on?'':'gh'}" data-a="${a}" data-x="${x}">${t}</button>`:`<button class="btn sm2 gh" style="opacity:.4">${t}</button>`;
+ const warn=ok?(C.dev?'<p class="sm" style="color:var(--r);margin:0 0 8px">This career is marked as a dev career: no legacy, no Hall of Fame.</p>':''):`<div class="card" style="border-color:var(--r)"><b>Heads up</b><p class="sm" style="margin:4px 0 8px">Using any cheat marks this career as a dev career: it earns no legacy and stays out of the Hall of Fame. That can't be undone.</p><button class="btn sm2" data-a="devok">I understand</button></div>`;
+ const tabs=`<div class="tabs" style="padding:0 0 8px">${[['money','Money'],['squad','Squad'],['sit','Situations']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-a="devtab" data-x="${k}">${n}</button>`).join('')}</div>`;
+ let body='';
+ if(tab==='money'){body=`<div class="card"><div class="row"><span class="sp">Cash</span><b>${money(m.cash)}</b></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${[1e5,1e6,1e7,1e8].map(v=>B('devmoney',v,'+'+money(v))).join('')}</div></div>
+  <div class="card"><div class="row"><span class="sp">Wage room</span><b>${money(Math.max(0,m.wcap-wageBill(C.club)))}/wk</b></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${[1e3,1e4,1e5].map(v=>B('devwage',v,'+'+money(v)+'/wk')).join('')}</div></div>`}
+ if(tab==='squad'){const p=U.devP&&P(U.devP);
+  const ed=p?`<div class="card" style="border-color:var(--y)"><div class="row"><b class="sp nm">${esc(p.n)}</b><span class="sm mute">${p.pos}${p.club?' · '+esc(clubName(p.club)):''}</span></div>
+   <div class="row" style="gap:8px;margin-top:8px">${[['r','Rating',p.r],['pot','Potential',Math.round(p.pot)],['a','Age',p.a]].map(([k,n,v])=>`<label class="sm" style="flex:1">${n}<input class="numin devin" data-dv="${k}" type="text" inputmode="numeric" value="${v}" ${ok?'':'disabled'} style="width:100%"></label>`).join('')}</div>
+   <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${B('devinj',p.inj?0:1,p.inj?'Injury-prone: on':'Injury-prone: off',p.inj)}${p.out<0?B('devfit','','Fit now'):''}${p.club!==C.club?B('devsign',p.id,'Sign him'):''}<button class="btn sm2 gh" data-a="devp" data-x="">Close</button></div><p class="sm mute" style="margin:6px 0 0">Type a number and press Enter (or tap outside the box).</p></div>`:'';
+  const sq=squad(C.club).slice().sort((a,b)=>POS.indexOf(a.pos)-POS.indexOf(b.pos)||b.r-a.r);
+  const q=(U.devQ||'').trim().toLowerCase();const hits=q.length>=2?Object.values(C.W.players).filter(x=>x.club!==C.club&&!x.yi&&x.n.toLowerCase().includes(q)).sort((a,b)=>b.r-a.r).slice(0,12):[];
+  body=`<div class="card"><div class="row"><span class="sp">Full scouting<div class="sm mute">See every player's real rating.</div></span>${B('devscout',C.devScout?0:1,C.devScout?'On':'Off',C.devScout)}</div></div>${ed}
+  <div class="sec" style="padding-left:0">Sign any player</div><div class="card"><input class="numin devin" data-dv="q" type="text" placeholder="Name (2+ letters), then Enter" value="${esc(U.devQ||'')}" style="width:100%" ${ok?'':'disabled'}>
+   ${hits.map(x=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line);margin-top:6px"><span class="sp"><span class="nm">${esc(x.n)}</span><span class="sm mute" style="display:block">${x.pos} · ${x.a} · ${x.club?esc(clubName(x.club)):'free agent'}</span></span><b style="margin-right:8px">${x.r}</b>${B('devp',x.id,'Edit')}${B('devsign',x.id,'Sign')}</div>`).join('')}${q.length>=2&&!hits.length?'<p class="sm mute" style="margin:6px 0 0">Nobody found.</p>':''}</div>
+  <div class="sec" style="padding-left:0">Your squad (tap to edit)</div><div class="card" style="padding:4px 0">${sq.map(x=>`<button class="li" ${ok?`data-a="devp" data-x="${x.id}"`:''} style="padding:7px 14px"><span class="sm mute" style="width:34px;flex:none">${x.pos}</span><span class="sp nm">${esc(x.n)}</span><span class="sm mute" style="margin-right:8px">${x.a}${x.inj?' · inj':''}</span><b>${x.r}<span class="sm mute">/${Math.round(x.pot)}</span></b></button>`).join('')}</div>`}
+ if(tab==='sit'){const day=C.phase==='day'&&D&&!D.end;const sv=C.devStr||0;
+  body=`<div class="card"><b>Results</b><div class="sm mute" style="margin:2px 0 8px">+15 or −15 on your team strength in league, cup, European and play-off games, until you switch it back. Enough to win or lose your own division; a weak squad moved up still struggles.</div><div class="row" style="gap:6px;flex-wrap:wrap">${B('devstr',0,'Normal',sv===0)}${B('devstr',DEV_STR,'Unbeatable',sv>0)}${B('devstr',-DEV_STR,'Hopeless',sv<0)}</div></div>
+  <div class="card"><b>Division</b><div class="sm mute" style="margin:2px 0 8px">Swap places with a random club in another division. Only between windows. Budget and board expectations follow at the next season.</div><div class="row" style="gap:6px;flex-wrap:wrap">${TIERS.map((T,t)=>B('devdiv',t,TSHORT[t],t===m.t)).join('')}</div></div>
+  <div class="card"><div class="row"><span class="sp"><b>Reputation</b><div class="sm mute">0 to 100. Now ${Math.round(C.rep)}.</div></span><input class="numin devin" data-dv="rep" type="text" inputmode="numeric" value="${Math.round(C.rep)}" style="width:70px" ${ok?'':'disabled'}></div></div>
+  <div class="card"><b>Events</b><div class="sm mute" style="margin:2px 0 8px">${day?'Happens right now, on deadline day.':'Only on deadline day.'}</div><div class="row" style="gap:6px;flex-wrap:wrap">${[['bid','Bid for a player'],['unsettled','Unhappy star'],['feud','Dressing-room feud'],['nemesis','Nemesis bid'],['clause','Release clause'],['emergency','Cash emergency']].map(([k,n])=>day?B('devev',k,n):`<button class="btn sm2 gh" style="opacity:.4">${n}</button>`).join('')}</div></div>`}
+ return sheet('<h3 style="font-size:24px">Dev tools</h3>',warn+tabs+`<div style="display:grid;gap:10px">${body}</div><div style="height:12px"></div>`)}
+const DEV_STR=15;
+function devDo(f){const r=f();if(r)flash(r);save();render()}
 function cupRoundup(){if(!C.cups||C.cups.s!==C.season)return '';const L=CUPS.map(cu=>{const st=C.cups[cu.k];const f=st.log.find(r=>r.ri===cu.rounds.length-1);if(!f||!f.ties[0])return '';const t=f.ties[0];return `<div class="li" style="padding:8px 14px;gap:8px"><span class="sm mute" style="width:70px;flex:none">${esc(cu.sh)}</span><span class="sp sm">${t.win===t.a?'<b>':''}${esc(club(t.a).n)}${t.win===t.a?'</b>':''} ${t.leg1?t.agg[0]+'–'+t.agg[1]:t.sc[0]+'–'+t.sc[1]} ${t.win===t.b?'<b>':''}${esc(club(t.b).n)}${t.win===t.b?'</b>':''}${t.pens?` <span class="mute">(pens ${t.pk[0]}–${t.pk[1]})</span>`:t.et?' <span class="mute">(aet)</span>':''}</span></div>`}).filter(Boolean);return L.length?`<div class="paper" style="padding:10px 0"><div style="font-size:12px;letter-spacing:.08em;padding:0 14px 4px">THE EVENING GAZETTE · CUP FINALS</div>${L.join('')}</div>`:''}
 function inPO(h){return !!(h&&h.half===2&&h.po&&h.po.seeds&&h.po.seeds.includes(C.club))}
 function poRoundup(skip){if(!C.po)return '';const L=[];for(let t=1;t<NT;t++){const x=C.po[t];if(!x||t===skip)continue;const f=x.final;L.push(`<div class="li" style="padding:8px 14px;gap:8px"><span class="sm mute" style="width:52px;flex:none">${TSHORT[t]}</span><span class="sp sm"><span class="${f.win===f.a?'':'mute'}">${f.win===f.a?'<b>':''}${esc(club(f.a).n)}${f.win===f.a?'</b>':''}</span> ${f.score[0]}–${f.score[1]} <span class="${f.win===f.b?'':'mute'}">${f.win===f.b?'<b>':''}${esc(club(f.b).n)}${f.win===f.b?'</b>':''}</span>${f.pens?` <span class="mute">(${f.pk?'pens '+f.pk[0]+'–'+f.pk[1]:'on pens'})</span>`:''}</span></div>`)}
@@ -820,6 +849,19 @@ function celebrate(c){if(SET().nomo)return;const el=document.createElement('div'
 function flash(text,ok,low){const el=document.createElement('div');el.className='toast err';el.style.borderLeftColor=ok?'var(--g)':ok===false&&low?'var(--acc)':'var(--r)';document.querySelectorAll('.toast').forEach(x=>x.remove());if(!low){el.style.top='10px';el.style.bottom='auto'}el.style.zIndex=31;el.innerHTML=`<span>${esc(text)}</span>`;document.querySelectorAll('.toast.err').forEach(x=>x.remove());document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
 function curDeal(){return U.sheet&&U.sheet.t==='deal'?D.deals.find(x=>x.id===U.sheet.id):null}
 const A={
+ devopen(){U.sheet={t:'dev'};render()},
+ devtab(x){U.devTab=x;render()},
+ devok(){U.devOk=true;render()},
+ devmoney(x){devDo(()=>DEV.money(+x))},
+ devwage(x){devDo(()=>DEV.wage(+x))},
+ devscout(x){devDo(()=>DEV.scout(x==='1'))},
+ devp(x){U.devP=x?+x:null;render()},
+ devinj(x){devDo(()=>DEV.edit(U.devP,{inj:x==='1'}))},
+ devfit(){devDo(()=>DEV.edit(U.devP,{fit:true}))},
+ devsign(x){const p=P(+x);devDo(()=>DEV.sign(+x)||(flash(`${p.n} signed.`,true),null))},
+ devstr(x){devDo(()=>DEV.str(+x))},
+ devdiv(x){devDo(()=>DEV.division(+x)||(flash(`Now in ${TIERS[+x].n}.`,true),null))},
+ devev(x){devDo(()=>DEV.ev(x))},
  view(x){U.help=false;go(x)},
  revskip(){U.rev=999;U.srev=999;render()},
  euview(){U.cv=null;U.ev={key:cupKey(),n:0,on:true};U.evT=performance.now();U.lockUntil=performance.now()+350;window.scrollTo(0,0);render()},
@@ -1003,7 +1045,7 @@ function loop(){
   if(performance.now()-(U.savedAt||0)>1500||D.t<saveAt){saveAt=D.t;U.savedAt=performance.now();save()}
  }
 }
-document.addEventListener('change',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('numin')){if(t.dataset.mf)A.setMF(t.dataset.mf,t.value);else A.setNum(t.dataset.numin,t.value)}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('devin')){const k=t.dataset.dv,v=t.value;if(k==='q'){U.devQ=v;setTimeout(render,320);return}if(!(C.dev||U.devOk))return;const c=String(v).replace(/[^0-9.-]/g,'');const n=+c;if(c===''||!isFinite(n)){flash('That is not a number.');return}const r=k==='rep'?DEV.rep(n):DEV.edit(U.devP,{[k]:n});if(r)flash(r);save();setTimeout(render,320);return}if(t&&t.classList&&t.classList.contains('numin')){if(t.dataset.mf)A.setMF(t.dataset.mf,t.value);else A.setNum(t.dataset.numin,t.value)}});
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&t.classList&&t.classList.contains('numin')){e.preventDefault();t.blur()}});
 setInterval(loop,100);
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{U.lastApp='';render()},150)});
