@@ -252,9 +252,11 @@ function markDealRead(d){for(const k of ['c'+d.club,'a'+d.ag,'med'])if(D.threads
 function timeLeft(){const l=Math.max(0,1380-Math.floor(D.t));return `<b style="color:${l<=60?'var(--r)':'var(--y)'}">${Math.floor(l/60)}h ${String(l%60).padStart(2,'0')}m left</b>${D.t>=1320?' <span class="chip r">PANIC · minutes, rushed checks</span>':D.t>=1200?' <span class="chip y">RUSH · 2x speed</span>':''}`}
 function doneIn(){return D&&D.t>=1320?'a few minutes':D&&D.t>=1200?'about 1 to 1.5 hours':'about 2 to 3 hours'}
 function tooLate(d){const need={fee:120,terms:90,medical:40,flag:40,paper:10}[d.stage]||0;return D.t+need>1380&&!OUT(d.kind)}
+const HOLDWHY={bigger:'He\'s holding out for a bigger club. If none comes in by then, he\'s likely to say yes. Others can still come for him meanwhile.',offers:'He\'s waiting for other offers. Another club could come in with a better wage.',family:'He\'s talking it over with his family.',renewal:'He wants to see if his own club offers him a new contract.',playtime:'He\'s worried about playing time with you.',replace:'They only sell once they\'ve found a replacement.',bids:'They\'re waiting to see if other bids come in.',manager:'Their manager has to approve it.'};
 function dealStatus(d){
  if(d.stage==='done')return '<span class="chip g">Done</span>';
  if(d.stage==='dead')return '<span class="chip r">Dead</span>';
+ if(d.turn==='hold'&&d.hold)return `<span class="chip y">On hold · until ${hhmm(d.hold.until)}</span>`;
  if(d.turn==='you'){const left=Math.max(0,Math.round(d.due-D.t));return `${tooLate(d)?'<span class="chip r">Can\'t finish by 23:00</span> ':''}<span class="chip ${left<=15?'r':'y'}">Your move · <span data-due="${d.due}">${left}</span>m</span>`}
  return `${tooLate(d)?'<span class="chip r">Tight</span> ':''}<span class="chip">Waiting · ~${hhmm(d.due)}</span>`;
 }
@@ -312,7 +314,7 @@ function playerBlock(p){
  ${(()=>{const pr=potRange(p);return `<div class="kv"><span>Potential</span><b>${pr.lo===pr.hi?pr.lo:pr.lo+' to '+pr.hi}${pr.st?' <span class="chip y">Super talent</span>':''}</b></div>`})()}
  <div class="kv"><span>Agent</span><b style="display:flex;gap:8px;align-items:center;justify-content:flex-end;text-align:right"><span>${esc(agent(p.ag).n)}${agent(p.ag).met?'<div class="mute sm" style="font-weight:400">'+esc(AGT[agent(p.ag).type].n)+': '+esc(agtD(agent(p.ag)))+'</div>':''}</span>${agentImg(agent(p.ag),32)}</b></div>${!self?`<div class="kv"><span>He'd settle for</span><b>${rng(priceRange(p,dealKinds(p).includes('loan')&&!dealKinds(p).includes('buy')&&!dealKinds(p).includes('free')?'free':'free').wage,'/wk')}${agent(p.ag).type==='greedy'&&agent(p.ag).met?' + agent fee':''}</b></div>`:''}
  ${!self&&dealKinds(p).length?totalRow(p):''}
- ${!self?(()=>{const col=w=>({'Yes':'var(--g)','Open to it':'var(--g)','Unsure':'var(--y)','Unlikely':'var(--r)','No chance':'var(--r)'})[w];const k=dealKinds(p);const w1=willing(p),w2=willingLoan(p);return (k.includes('buy')||k.includes('free')?`<div class="kv"><span>Would he join you?</span><b style="color:${col(w1)}">${w1}</b></div>`:'')+(k.includes('loan')?`<div class="kv"><span>Would he come on loan?</span><b style="color:${col(w2)}">${w2}</b></div>`:'')})():''}
+ ${!self?(()=>{const col=w=>({'Yes':'var(--g)','Open to it':'var(--g)','Unsure':'var(--y)','Holding out':'var(--y)','Unlikely':'var(--r)','No chance':'var(--r)'})[w];const k=dealKinds(p);const w1=willing(p),w2=willingLoan(p);return (k.includes('buy')||k.includes('free')?`<div class="kv"><span>Would he join you?</span><b style="color:${col(w1)}">${w1}</b></div>`:'')+(k.includes('loan')?`<div class="kv"><span>Would he come on loan?</span><b style="color:${col(w2)}">${w2}</b></div>`:'')})():''}
  ${c?`<div class="kv"><span>Contract</span><b>${ctLabel(p)}${p.opt?' <span class="mute sm">+1 club option</span>':''}</b></div>`:''}${p.rc?`<div class="kv"><span>Release clause</span><b>${money(p.rc)}</b></div>`:''}${p.pc?`<div class="kv"><span>Pre-contract</span><b>Joins ${esc(club(p.pc).n)} in summer</b></div>`:''}
  <div class="kv"><span>${c?'Current wage':'Wants'}</span><b>${c?money(p.w)+'/wk':rng(priceRange(p,'free').wage,'/wk')}</b></div>${p.lo?`<div class="kv"><span>On loan at</span><b>${esc(club(p.club).n)}</b></div>`:''}</div>${p.lo&&p.lo.from===C.club?'':compareBlock(p)}`;
 }
@@ -563,6 +565,10 @@ const SHEETS={
   if(!fin&&!OUT(d.kind)&&d.turn==='you'&&d.stage==='terms'&&agent(d.ag)&&agent(d.ag).iou>0)body+=`<button class="btn gh blk" style="margin:6px 0" data-a="favour">Call in ${esc(agent(d.ag).n)}'s favour: −10% wages</button>`;
   if(!fin&&!OUT(d.kind)&&['fee','terms'].includes(d.stage)&&C.bfWin!==C.winN&&!canAfford(P(d.pid))&&boardNeed(P(d.pid))>0&&boardNeed(P(d.pid))<=boardMax())body+=`<button class="btn gh blk" style="margin:6px 0" data-a="bask" data-x="${d.pid}">Ask the board for ~${money(nice(boardNeed(P(d.pid))*1.1))} more (~${Math.round(boardChance(nice(boardNeed(P(d.pid))*1.1))*100)}% chance)</button>`;
   if(!fin&&(D.sheet||[]).includes(d.id))body+=`<p class="sm" style="color:var(--y)">Deal sheet lodged. If it isn't done by 23:00, the league decides (about ${Math.round(sheetChance()*100)}% chance). Late paperwork can't fail on it.</p>`;else if(!fin&&canLodge(d))body+=`<button class="btn blk" style="margin:6px 0" data-a="lodge">Lodge a deal sheet</button><p class="sm mute">Buys time past 23:00 (about ${Math.round(sheetChance()*100)}% chance) and protects it from late paperwork failures. If the medical isn't done by 23:00, it's skipped. ${sheetMax()-(D.sheet||[]).length} left today.</p>`;
+  if(!fin&&d.turn==='hold'&&d.hold){const h=d.hold;const left=Math.max(0,Math.round(h.until-D.t));const fee=d.offer.inst?d.offer.fee/2:d.offer.fee;
+   body+=`<div class="card" style="border-color:var(--y);padding:10px 12px;margin:6px 0"><b>${h.who==='club'?'The club':'He'} wants time until ${hhmm(h.until)}</b> <span class="sm mute">(<span data-due="${h.until}">${left}</span> min)</span><p class="sm" style="margin:4px 0 8px">${HOLDWHY[h.why]||''}</p>
+    ${fee>0?`<div class="row"><span class="sp sm">${h.reserve?`<b>${money(fee)} kept aside</b> for this deal.`:`<b style="color:var(--r)">Money not kept aside.</b> If ${h.who==='club'?'they say':'he says'} yes and it's spent, the deal dies.`}</span><button class="btn sm2 gh" data-a="holdres">${h.reserve?'Release it':'Keep it aside'}</button></div>`:''}</div>`;
+   foot=`<div class="grid2"><button class="btn gh" data-a="walk">Walk away</button><button class="btn" data-a="holdpush">Push for an answer</button></div><p class="sm mute" style="margin:6px 0 0">Pushing forces a decision now: it can get it done, but a yes is less likely than if you wait.</p>`}
   if(!fin&&d.turn==='them')body+=`<p class="mute">${d.stage==='medical'?'Medical in progress':d.stage==='paper'?'Paperwork with the league':'Waiting for their answer'}. Expected around ${hhmm(d.due)}.</p>`;
   if(!fin&&d.turn==='you'){
    const left=Math.max(0,Math.round(d.due-D.t));
@@ -993,6 +999,8 @@ const A={
  dailydone(){const r=finishDaily();U.dailyRes=r;const dl=JSON.parse(JSON.stringify(META.daily));C=null;D=null;load();META.daily=dl;try{localStorage.setItem(MKEY,JSON.stringify(META))}catch(e){}go('title');flash(`Daily deadline: ${r.sc} points${r.sc>=r.best&&!r.first?' · new best!':''}`,true)},
  lodge(){const d=curDeal();if(!d)return;const e=lodgeSheet(d.id);if(e)flash(e);else flash('Deal sheet lodged.',true);render()},
  walk(){const d=curDeal();if(!d)return;d.lastStage=d.stage;walk(d);render()},
+ holdpush(){const d=curDeal();const e=pushHold(d);if(e)flash(e);render()},
+ holdres(){const d=curDeal();const e=holdReserve(d);if(e)flash(e);render()},
  med(x){const d=curDeal();if(!d)return;medicalCall(d,x==='1');render()},
  list(x){listPlayer(+x,!D.listed[+x]);render()},
  choice(x){choose('unsettled',x);render()},

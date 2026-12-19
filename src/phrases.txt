@@ -81,6 +81,10 @@ rivals = Rivals {TO} strengthen with {PLAYER}. | {TO}, in your division, add {PL
 nemesis = {NEM} strikes again: {PLAYER} to {TO}. | {NEM} again! {PLAYER} goes to {TO}. | Of course it's {NEM}: {PLAYER} to {TO}.
 released = Released: {PLAYER} ({POS}, {AGE}) by {FROM}. He'll take a cheap one-season deal. | {FROM} let {PLAYER} ({POS}, {AGE}) go. He'll take a cheap one-season deal. | Free agent: {PLAYER} ({POS}, {AGE}) is out at {FROM}. He'll sign a cheap one-season deal.
 
+ai_stall = {PLAYER} keeps {TO} waiting: decision on their offer by {TIME}. | Stalling: {PLAYER} hasn't answered {TO} yet. Decision by {TIME}. | {TO} want {PLAYER}, but he's playing hard to get until {TIME}.
+you_hijack = HIJACK! {CLUB} snatch {PLAYER} from under {TO}'s nose. | {CLUB} steal {PLAYER}: {TO} left empty-handed. | {TO} waited too long: {PLAYER} goes to {CLUB} instead.
+cantpay = Embarrassing: {CLUB} agree a deal for {PLAYER} and then can't pay. | {PLAYER} said yes, {CLUB} couldn't pay. Deal dead. | Red faces at {CLUB}: no money left for {PLAYER}.
+
 # ----- the day itself
 rush = 20:00 rush hour: everything goes twice as fast. | 20:00. Rush hour: the phones ring twice as fast now. | Rush hour (20:00): everything moves at double speed.
 panic = 22:00 panic: deals in minutes, rushed checks. | 22:00. Panic stations: deals in minutes, checks rushed. | 22:00 and the panic is on: deals go in minutes, checks get rushed.
@@ -147,6 +151,21 @@ unsettled = Bigger clubs are calling about {PLAYER}. He wants to know where he s
 lastmin = Last-minute one: {PLAYER}'s club will take {PRICE} if you move before {TIME}. | Quick one: {PLAYER} can be yours for {PRICE}, but only before {TIME}. | {PLAYER}'s club will accept {PRICE} if it's done by {TIME}.
 owed = {WHY} I owe you one. Call it in whenever. | {WHY} I won't forget that. Call in the favour when you need it.
 favour = Fine. Favour returned: I've talked his wages down. | We're square now: I got his wages down for you.
+drop = He won't drop {N} levels to join you. Not for any money. | {N} levels down? No chance. He won't even discuss it. | Dropping {N} divisions isn't happening. Not for any money.
+hold_bigger = Honestly? He's holding out for a bigger club. Nothing personal. If nobody better calls by {TIME}, he'll talk to you. | He thinks he's too good for your level and is waiting for a bigger club. Give it until {TIME}. | He wants to see if a bigger club comes in first. If not by {TIME}, we talk.
+hold_bigger [bluffer] = Between us, two bigger clubs are sniffing around. He'll wait until {TIME}. Then maybe you.
+hold_offers = He's waiting to see what else comes in. I'll get back to you by {TIME}. | Other clubs are interested and he wants to hear them out. Give me until {TIME}. | He's weighing his options. Answer by {TIME}.
+hold_offers [shark] = Everyone wants him. Wait your turn: {TIME}.
+hold_family = He wants to talk it over with his family first. You'll hear from me by {TIME}. | Big decision for him. He's discussing it at home. By {TIME}, promise. | He needs a few hours with his family. I'll call you by {TIME}.
+hold_renewal = He's waiting to see if his own club offers him a new contract. Give it until {TIME}. | His club might still offer him a new deal. He wants to know first. By {TIME}. | He'd like to hear his club out on a new contract first. Back to you by {TIME}.
+hold_playtime = He's worried about playing time. Would he even start for you? He's thinking it over until {TIME}. | He doesn't want to sit on a bench. He's mulling it over. By {TIME}. | Minutes matter to him. He wants to think about where he'd fit in. Give him until {TIME}.
+hold_more = He needs a bit longer. Until {TIME}, then you get an answer. | Not yet. Give him until {TIME}. | Still thinking. {TIME}, final answer.
+hold_yes = Good news: he's in. Let's talk terms. | He's made up his mind: he wants to join you. Terms, then. | He'll do it. Let's sort out the terms.
+hold_no = Sorry. He's decided against it. | It's a no. He's staying put for now. | He's thought it over and the answer is no.
+cantpay = He said yes, but the money isn't there any more. He's furious and so am I. | He agreed, and now you can't pay? Don't call me for a while. | You let him wait, he says yes, and the money's gone. That's not how this works.
+went_bigger = {TO} came in for {PLAYER}. That's the bigger club he wanted. He's gone. | Sorry: {TO} called, and {PLAYER} said yes straight away. | {PLAYER} signs for {TO}. That was the call he was waiting for.
+went_rival = {PLAYER} has chosen {TO}. Their offer was better. | {TO} beat your offer. {PLAYER} is going there. | Too late: {PLAYER} signs for {TO}.
+aiheld = Heads up: {TO} have offered {PLAYER} {WAGE}/wk and he's thinking it over until {TIME}. Beat it and he's yours. | {PLAYER} has a {WAGE}/wk offer from {TO} on the table, decision by {TIME}. Make yours better. | You're not alone: {TO} offered {PLAYER} {WAGE}/wk. He decides by {TIME}.
 tut = Tutorial tip: {PLAYER} ({POS}, {AGE}) is available on loan and you can afford him. Tap his name and ask for a loan.
 
 [chat.club]
@@ -177,6 +196,12 @@ toolow = Too low. We'd do {FEE}{pxpart}. | Way too low. {FEE}{pxpart}. | That's 
 toolow [bigclub] = You must be joking. {FEE}{pxpart}, or don't waste our time.
 pxpart [px] = plus {PX} | , plus {PX} coming our way
 pxpart [!px] = 
+hold_replace = We'll accept, but only once we've found a replacement. Give us until {TIME}. | We need to sign a replacement first. If we do by {TIME}, he's yours. | Fine in principle. Let us find cover first: {TIME}.
+hold_bids = We're waiting on other bids. You'll have our answer by {TIME}. | There's other interest in {PLAYER}. We'll decide by {TIME}. | Let's see what else comes in. Answer by {TIME}.
+hold_manager = The manager has to sign off on this. Answer by {TIME}. | Our manager wants to sleep on it. Well, until {TIME}. | We need the manager's OK. By {TIME}.
+hold_more = We need a little longer. Until {TIME}. | Still working on it. {TIME}. | Give us until {TIME}.
+hold_yes = Right, it's a deal: {FEE}. Talk to his agent. | We've sorted our end. {FEE} it is. Go and talk to his agent. | Done on our side: {FEE}. Over to his agent.
+hold_no = We've decided to keep {PLAYER}. Sorry. | No deal. {PLAYER} stays with us. | We've had a better offer. {PLAYER} isn't for sale to you.
 silly = That's not a serious bid. | Come back with a real offer. | We're not even answering that.
 silly [bigclub] = Did you dial the wrong number?
 bid = We'd like to sign {PLAYER}. We're offering {FEE}. | {FEE} for {PLAYER}. Interested? | We want {PLAYER}: {FEE} on the table.
