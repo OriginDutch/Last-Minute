@@ -23,7 +23,8 @@ async def main():
     print('eu cta',await pg.evaluate("document.querySelector('.cta button').dataset.a"))
     await pg.click('.cta button');await pg.wait_for_timeout(700)
     await pg.evaluate("__lm.ev('if(C.verdict&&C.verdict.pending)takeStrike();afterVerdict();startWindow();startDay();while(!D.end)dayStep(1);simHalf()')")
-    print('half2 eu',await pg.evaluate("__lm.ev('C.half.eu.length')"))
+    n2=await pg.evaluate("__lm.ev('C.half.eu.length')");print('half2 eu',n2)
+    if not n2:print('(out of Europe after the league phase: no European screen in half 2)');print(errs or 'no errors');await b.close();return
     await pg.evaluate("__lm.ev(\"U.revKey=null;U.srev=0;go('season')\")");await pg.wait_for_timeout(700)
     await pg.evaluate("__lm.ev('U.rev=999;U.srev=999');__lm.render()");await pg.wait_for_timeout(500)
     a=await pg.evaluate("document.querySelector('.cta button').dataset.a");print('season cta',a)

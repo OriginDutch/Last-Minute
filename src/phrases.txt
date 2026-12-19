@@ -252,3 +252,109 @@ unhappy = No raise? He's not happy. | No raise, then. He won't like that.
 happy = That works. He's staying and he's happy. | Good. He stays, and he's smiling.
 grumpy = He'll stay. He won't be smiling about it. | He stays, but he's sulking.
 respect = Fair enough. He respects that. | Fine. He accepts it.
+
+# =====================================================================
+# SEASON: Gazette headlines during the season, deadline-day review, season-start news
+# =====================================================================
+[gazette]
+playoffs = PLAY-OFFS! {CLUB} finish {POS} and go into the play-offs. | {CLUB} finish {POS}: it's the PLAY-OFFS! | PLAY-OFF PLACE! {POS} for {CLUB}, and a shot at going up.
+champions_div = CHAMPIONS! {CLUB} win {DIV}. | CHAMPIONS! {CLUB} are the kings of {DIV}. | TITLE! {CLUB} lift the {DIVN} trophy.
+promoted = PROMOTED! {CLUB} go up to {DIV}. | PROMOTED! {CLUB} are off to {DIV}. | UP! {CLUB} will play in {DIV} next season.
+champions_top = CHAMPIONS! {CLUB} are the best in the land. | CHAMPIONS OF ENGLAND! {CLUB} win the Premier League. | THE TITLE IS THEIRS! {CLUB} are champions.
+relegated = RELEGATED. {CLUB} drop to {DIV}. | RELEGATED. It's {DIV} for {CLUB} next season. | DOWN. {CLUB} go down to {DIV}.
+pots = Player of the season: {PLAYER} ({AVG} average). | {PLAYER} is the fans' player of the season ({AVG} average). | Season's best: {PLAYER}, with a {AVG} average.
+topscorer = Top scorer: {PLAYER} with {G} goals. | {G} goals: {PLAYER} is the club's top scorer. | {PLAYER} ends the season on {G} goals, the most at the club.
+youngpots = Young player of the season: {PLAYER} ({AGE}). | Best youngster: {PLAYER} ({AGE}). | Breakthrough of the season: {PLAYER} ({AGE}).
+flying = {CLUB} are flying: {N} wins in a row. | {N} wins on the bounce for {CLUB}. | Unstoppable: {CLUB} make it {N} straight wins.
+crisis = Crisis at {CLUB}: four straight defeats. | Four defeats in a row. It's crisis time at {CLUB}. | {CLUB} in freefall: four straight losses.
+thrash = {CLUB} thrash {OPP} {SC}. | Rout! {CLUB} hammer {OPP} {SC}. | {OPP} swept aside: {CLUB} win {SC}.
+humiliation = Humiliation: {CLUB} lose {SC} to {OPP}. | Nightmare: {OPP} put {CLUB} to the sword, {SC}. | {CLUB} crushed {SC} by {OPP}. Ouch.
+loan_star = {PLAYER}'s loan is paying off. Fans want him kept. | {PLAYER} on loan has been a hit. Keep him, say the fans. | Loan masterstroke: {PLAYER} is running games.
+signing_star = {PLAYER} is the signing of the season at {CLUB}. | Bargain of the window? {PLAYER} is running the show. | What a buy: {PLAYER} has transformed {CLUB}.
+signing_flop = {PLAYER} fails to shine at {CLUB}. | Was {PLAYER} worth it? Fans are not convinced. | {PLAYER} is struggling to justify his move.
+kid_goals = {AGE}-year-old {PLAYER} has {G} goals already. Who is this kid? | {G} goals at {AGE}: {PLAYER} is the name on every scout's lips.
+goals_hot = {PLAYER} can't stop scoring: {G} goals. | {PLAYER} is on fire: {G} goals. | {G} goals and counting for {PLAYER}.
+goals = {PLAYER} is finding the net: {G} goals. | {G} goals so far for {PLAYER}. | Goals from {PLAYER}: {G} of them.
+academy = Academy kid {PLAYER} ({AGE}) is turning heads. | {PLAYER} ({AGE}), straight from the academy, is a revelation. | Home-grown and good: {PLAYER} ({AGE}).
+teen = Teenager {PLAYER} ({AGE}) is turning heads. | {PLAYER} ({AGE}) plays like a veteran. | At {AGE}, {PLAYER} is already a regular.
+loan_thrive = {PLAYER} is thriving on loan at {TO}. | Good reports from {TO}: {PLAYER} is flying on loan. | {PLAYER} is a star on loan at {TO}.
+got_away = The one that got away: {PLAYER} stars for {TO}. | {PLAYER} is starring for {TO}. Remember when you sold him? | Regret? {PLAYER} is brilliant at {TO}.
+nem_title = {NEM}'s {NCLUB} win the league. He sends you a signed photo. | {NEM} lifts the title with {NCLUB}. Your inbox: one smug email. | Champions: {NEM}'s {NCLUB}. He'll never let you forget it.
+nem_up = {NEM} takes {NCLUB} up. He's already gloating. | {NEM}'s {NCLUB} are promoted. The gloating has started. | Up go {NCLUB}, and {NEM} is insufferable about it.
+nem_above = {NEM}'s {NCLUB} sit above {CLUB}. He's enjoying it. | {NCLUB} above {CLUB} in the table. {NEM} is loving every minute. | {NEM} has {NCLUB} ahead of you. Expect a text.
+nem_below = {CLUB} ahead of {NEM}'s {NCLUB}. For now. | {CLUB} above {NEM}'s {NCLUB}. Enjoy it while it lasts. | One up on {NEM}: {CLUB} sit above {NCLUB}.
+wants_out = {PLAYER} wants out, but he's still the best thing about {CLUB}. | Unsettled, but brilliant: {PLAYER} is still {CLUB}'s best player.
+loan_back = {TO} send {PLAYER} back early: "no use for him". He's back in your squad, on his full wage. | Returned to sender: {TO} have no use for {PLAYER}. He's back, on his full wage.
+loan_bench = {PLAYER} has barely played at {TO}: {N} games. You can recall him before or during the winter window. | Only {N} games for {PLAYER} at {TO}. A recall is possible before or during the winter window.
+
+[review]
+grade_a = Masterclass at {CLUB} | {CLUB} win deadline day | Perfect day for {CLUB} | {CLUB} nail it
+grade_b = {CLUB} do smart business | Busy and tidy at {CLUB} | Good day's work at {CLUB} | {CLUB} strengthen nicely
+grade_c = Quiet day at {CLUB} | {CLUB} keep their powder dry | Steady as she goes at {CLUB} | No fireworks at {CLUB}
+grade_d = Questions asked at {CLUB} | {CLUB} fans left wanting | Underwhelming day at {CLUB} | {CLUB} miss the boat
+grade_f = Clown show at {CLUB} | Deadline day disaster for {CLUB} | Chaos at {CLUB} | {CLUB} make a mess of it
+
+[snews]
+promoted = Promoted! {CLUB} start the new season in {DIV}. | {CLUB} begin life in {DIV}. Promoted! | A new season in {DIV} for {CLUB}.
+loan_over = {PLAYER}'s loan is over. He heads back to {TO}. | Loan finished: {PLAYER} returns to {TO}. | {PLAYER} goes back to {TO} at the end of his loan.
+loan_back = {PLAYER} is back from his loan. | {PLAYER} returns from his loan. | Back in the squad: {PLAYER}, after his loan.
+retired = {PLAYER} ({AGE}) retired. | {PLAYER} ({AGE}) hangs up his boots. | End of an era: {PLAYER} ({AGE}) retires.
+intake = Youth intake: {PLAYER} ({AGE}, {POS}) joins from the academy. | From the academy: {PLAYER} ({AGE}, {POS}). | New face from the youth ranks: {PLAYER} ({AGE}, {POS}).
+promoted_kid = Short of {POSN}s, the club promoted {PLAYER} ({AGE}) from the academy on a youth wage. | No {POSN}s left, so {PLAYER} ({AGE}) steps up from the academy on a youth wage.
+too_many = Your squad is at {N} after loans returned. Sell before you can buy. | {N} players after the loans came back. You'll have to sell before you can buy.
+pc_leave = {PLAYER} leaves on a free to {TO} (pre-contract). | Pre-contract: {PLAYER} joins {TO} for nothing. | {PLAYER} is gone, free, to {TO} on his pre-contract.
+pc_arrive = {PLAYER} arrives on his pre-contract. | {PLAYER} is here, on his pre-contract. | Pre-contract signing {PLAYER} reports for duty.
+expired = {PLAYER}'s contract ran out. He leaves on a free. | Contract up: {PLAYER} leaves for nothing. | {PLAYER} walks away as his contract ends.
+calm = {PLAYER} has calmed down. He's happy to stay. | {PLAYER} is settled again. He's staying. | Peace restored: {PLAYER} is happy to stay.
+outgrown = {PLAYER} thinks he has outgrown {CLUB}. He wants a bigger stage and won't sign a new deal. Expect his agent to push bids this window. | {PLAYER} wants a bigger club than {CLUB} and won't sign a new deal. His agent will push for bids this window.
+feud = {A} and {B} have fallen out. The board wants one of them sold this window. Keep both and the dressing room will suffer. | Bust-up: {A} and {B} aren't speaking. The board wants one sold this window. Keep both and the dressing room suffers.
+rivals = Your rivals are spending: {LIST} have new money to close the gap. | New money for {LIST}. They want to close the gap on you. | {LIST} have been given money to spend. Watch out.
+
+# =====================================================================
+# FANS: deadline-day reactions and the season verdict of the fans
+# =====================================================================
+[fans]
+pre = {PLAYER} on a pre-contract. Free signing next summer, love it. | Free {PLAYER} next summer? I'll take that. | {PLAYER} for nothing in the summer. Business!
+lost_free = Losing {PLAYER} for NOTHING. How do you let that happen? | Free transfer out. Brilliant contract management, as always. | {PLAYER} walks for free. Somebody explain this.
+clause = They just paid {PLAYER}'s clause and we can't do a thing. Who put that in his contract?! | A release clause?! Who signed off on that? Goodbye {PLAYER}. | {PLAYER} gone for the clause. Whoever wrote that contract owes us an apology.
+nobuy = Not a single signing. Asleep at the wheel. | Deadline day came and went. Again. Unreal. | Zero signings. ZERO. | Another window, another shrug. Wake up.
+loan_good = {PLAYER} on loan is a decent shout. Shame he's gone in May. | Good loan, {PLAYER}. Wish we could keep him. | {PLAYER} on loan. Fine, but build something for once.
+loan_meh = Who is {SURNAME}? Another loan to make up the numbers? | {PLAYER} on loan. Squad filler. | A loan? Again? Who is {PLAYER} even?
+hype = {PLAYER}!!! We're actually doing this!! | Get in! {PLAYER} is a serious player for this level. | {PLAYER} signed. I've booked the open-top bus already. | WE GOT {PLAYER}! Best day in years. | {PLAYER}! Somebody pinch me.
+filler = {PLAYER}? He won't get near the team. | Squad filler. The board must be loving this. | {PLAYER}? Never heard of him. Not a good sign. | {PLAYER}. Bench warmer, nothing more.
+solid = {PLAYER} in. Solid. Not exciting, but solid. | Welcome {PLAYER}. Score some goals pls. | {PLAYER} will do a job. Fine. | {PLAYER}, decent signing. Let's see.
+sold_fav = You've sold {PLAYER}. Our {SURNAME}. I'm done with this club. | Selling {PLAYER} is a disgrace. Board out. | Not {SURNAME}. Anyone but {SURNAME}. Unbelievable.
+sold_starter = Selling a starter on deadline day? Who's replacing him? | {PLAYER} gone. Hope the money gets spent. | {PLAYER} sold and no replacement. Bold.
+top = Top of the league and you know it! | Top of the league. Nobody wake me up. | TOP OF THE TABLE. Screenshot it.
+up = Promotion places. Don't you dare bottle this. | Second. Second! Keep going. | In the automatic places. Hold your nerve.
+good = Best football I have seen in years. Ride the wave. | Way better than anyone expected. Fair play to the board. | Didn't see this coming. Loving it.
+ok = Decent half. Could be better, could be worse. | Solid. Not spectacular. Solid. | We're where we should be. Fine.
+low = Below where we should be. Sort it out. | Meh. Expected more, if I'm honest. | Not good enough. Not terrible either. Just not good enough.
+awful = Embarrassing. Every single week. | Sack everyone. Start with the director of football. | I've seen better football in the park on a Sunday. | This is painful to watch.
+star = {PLAYER}. That's the tweet. | Give {PLAYER} whatever he wants. | {PLAYER} is on another level. | {PLAYER} deserves a statue.
+lonely = {PLAYER} is the only one earning his wages right now. | Without {PLAYER} we'd be bottom. | {PLAYER} is carrying this team on his own.
+
+# =====================================================================
+# MATCH REPORTS: Gazette line per cup / European tie of yours
+# tags: won, lost, giant (beat a club 2+ divisions higher), upset (lost to 2+ lower),
+#       pens, aet, thrash (won by 3+), hammered (lost by 3+), final, foreign
+# =====================================================================
+[report]
+cup_win = {CLUB} beat {OPP} {SC} in the {CUP} {ROUND}. | Through: {CLUB} see off {OPP} {SC} in the {CUP}. | {CUP} {ROUND}: {CLUB} {SC} {OPP}.
+cup_win [giant] = GIANT-KILLING! {CLUB} stun {OPP} {SC} in the {CUP}. | David beats Goliath: {CLUB} knock out {OPP} {SC}! | Cup magic! {OPP} fall to {CLUB}, {SC}.
+cup_win [pens] = Nerves of steel: {CLUB} beat {OPP} on penalties in the {CUP}. | Shoot-out joy! {CLUB} edge {OPP} on penalties. | Spot-kick drama: {CLUB} through on penalties.
+cup_win [aet] = Extra-time winner: {CLUB} get past {OPP} {SC}. | {CLUB} need 120 minutes, but they beat {OPP} {SC}.
+cup_win [thrash] = {CLUB} run riot in the {CUP}: {SC} against {OPP}. | Cup rout: {CLUB} hit {OPP} for {SC}.
+cup_lost = {CLUB} go out of the {CUP} to {OPP}, {SC}. | {CUP} exit: {OPP} beat {CLUB} {SC}. | End of the road: {CLUB} lose {SC} to {OPP} in the {CUP}.
+cup_lost [upset] = SHOCK! {OPP} knock {CLUB} out of the {CUP}. | Red faces: {CLUB} beaten by {OPP} in the {CUP}. | Cup embarrassment: {OPP} {SC} {CLUB}.
+cup_lost [pens] = Heartbreak: {CLUB} lose on penalties to {OPP}. | Penalties, and the luck runs out: {CLUB} out of the {CUP}.
+cup_lost [hammered] = Cup humiliation: {OPP} thrash {CLUB} {SC}. | {CLUB} taken apart by {OPP} in the {CUP}.
+cup_final_won = CUP WINNERS! {CLUB} beat {OPP} {SC} in the {CUP} final. | {CLUB} lift the {CUP}! {SC} against {OPP}. | GLORY! {CLUB} win the {CUP} final.
+cup_final_lost = Final heartbreak: {OPP} beat {CLUB} {SC} in the {CUP} final. | So close: {CLUB} lose the {CUP} final to {OPP}. | Runners-up: {CLUB} fall short in the {CUP} final.
+eu_win = {CLUB} beat {OPP} {SC} in the {CUP} {ROUND}. | European night to remember: {CLUB} knock out {OPP}. | {CLUB} through in Europe: {SC} against {OPP} on aggregate.
+eu_win [pens] = Penalty glory in Europe: {CLUB} beat {OPP}. | {CLUB} hold their nerve: through on penalties against {OPP}.
+eu_win [giant] = Europe takes notice: {CLUB} knock out the mighty {OPP}! | Massive scalp: {CLUB} beat {OPP} in the {CUP}!
+eu_lost = {CLUB} go out of the {CUP} to {OPP}, {SC}. | European adventure over: {OPP} beat {CLUB} {SC}. | {OPP} end {CLUB}'s run in the {CUP}.
+eu_lost [pens] = Penalty pain in Europe: {CLUB} out against {OPP}. | Cruel: {CLUB} lose on penalties to {OPP}.
+eu_final_won = EUROPEAN CHAMPIONS! {CLUB} win the {CUP}! | {CLUB} conquer Europe: {CUP} winners! | THE {CUPU} IS THEIRS! {CLUB} beat {OPP} {SC}.
+eu_final_lost = So near: {CLUB} lose the {CUP} final to {OPP}. | Final heartbreak in Europe: {OPP} beat {CLUB} {SC}. | {CLUB} fall at the last: {CUP} runners-up.
