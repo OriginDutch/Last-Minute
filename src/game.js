@@ -357,8 +357,7 @@ function preEarly(pid){
  const p=P(pid);C.pre.quotes=C.pre.quotes||{};const ep=C.pre.quotes[pid]||(C.pre.quotes[pid]=earlyPrice(p));
  const m=my();
  if(refuses(p))return 'His agent says he won\'t drop that far.';
- if(squad(m.id).length<25&&!fund(ep.fee,ep.wage,null))return 'Can\'t afford it, even moving money between budgets.';
- if(squad(m.id).length>=25)return 'Squad is full.';
+ if(!fund(ep.fee,ep.wage,null))return 'Can\'t afford it, even moving money between budgets.';
  C.pre.acts--;
  const from=p.club?club(p.club):null;m.cash-=ep.fee;if(from)from.cash+=ep.fee;C.spentS=(C.spentS||0)+ep.fee;if(p.a<=21)C.signedU21=true;
  p.club=m.id;p.w=ep.wage;p.sb=C.season;p.sw=C.winN;boardSigned(p);p.ct=ctFrom(prefYears(p));p.opt=false;p.rc=0;p.pc=null;agent(p.ag).met=true;
@@ -538,7 +537,7 @@ function startBuy(pid,kind){
  if(p.lo)return {err:'He\'s out on loan.'};
  if(kind==='loan'&&refusesLoan(p))return {err:`${p.n} won't drop that far, not even on loan.`};
  if(kind==='loan'&&loansIn()>=loanCap())return {err:`League rules: max ${loanCap()} loan players at your level.`};
- if(kind!=='pre'&&squadCount()>=25)return {err:'Squad is full (25). Sell someone first.'};
+ 
  const late=lateHold(p,kind);if(late==='no')return {err:`Not at this time of night. ${p.n} is one of our best players: he's not for sale today.`};
  const a=agent(p.ag);a.met=true;
  const d={id:uid(),kind,pid,club:p.club,ag:p.ag,stage:kind==='free'||kind==='pre'||kind==='clause'?'terms':'fee',turn:'you',due:0,offer:{fee:0,wage:0},ask:{fee:0,wage:0,af:0},min:{fee:0,wage:0},rej:0,rival:rf(.12,.4),real:null,warned:false,flag:false,medOk:false};
@@ -1575,7 +1574,7 @@ function genIntake(){
  C.intake={ids:out,gold};
  if(gold)C.snews.unshift('Golden generation? The academy staff are buzzing about this year\'s intake.');
 }
-function signYouth(pid){const p=P(pid);if(!p||!p.yi)return;if(squad(C.club).length>=25)return 'Squad is full (25).';p.club=C.club;p.yi=false;p.ct=ctFrom(3);p.sb=0;p.acad=true;if(C.objS===C.season)C.signedU21=true;C.intake.ids=C.intake.ids.filter(x=>x!==pid);return null}
+function signYouth(pid){const p=P(pid);if(!p||!p.yi)return;p.club=C.club;p.yi=false;p.ct=ctFrom(3);p.sb=0;p.acad=true;if(C.objS===C.season)C.signedU21=true;C.intake.ids=C.intake.ids.filter(x=>x!==pid);return null}
 function releaseYouth(pid){const p=P(pid);if(p&&p.yi)ixRem(C.W,pid),delete C.W.players[pid];if(C.intake)C.intake.ids=C.intake.ids.filter(x=>x!==pid)}
 function dropIntake(){if(!C.intake)return;for(const id of C.intake.ids)releaseYouth(id);C.intake=null}
 // contract processing at season end (call before aging)
@@ -1685,7 +1684,7 @@ function releaseOffer(pid,amt){const p=P(pid);const e=releaseCheck(p);if(e)retur
  if(amt>=q.min*.7&&Q.tries<3){return {counter:true,msg:`Not enough. He walks away for ${money(nice(q.min*1.05))}, not a penny less.`}}
  return {no:true,msg:Q.tries>=3?'That\'s an insult. He\'ll see out his contract.':'He laughs. He\'s owed far more than that.'}}
 function canRecall(p){return !!(p&&p.lo&&p.lo.from===C.club&&C.win==='winter'&&(C.phase==='hub'||C.phase==='pre'||(C.phase==='day'&&D&&!D.end)))}
-function recallLoan(pid){const p=P(pid);if(!canRecall(p))return 'You can only recall him before or during the winter window.';if((C.phase==='day'&&D?squadCount():squad(C.club).length)>=25)return 'Squad is full (25).';const lc=club(p.club);const back=p.lo.w===C.winN?(p.lo.fee||0):0;if(back){my().cash-=back;lc.cash+=back;if(D&&!D.end)D.recv-=back}p.club=C.club;p.lo=null;p.loLow=null;p.recW=C.winN;const t=back?`${p.n} is recalled from ${lc.n} the same window he left, so you pay back their ${money(back)} loan fee.`:`${p.n} is recalled from ${lc.n}. They keep his loan fee.`;if(C.phase==='day'){news(t);reevaluate()}else (C.snews=C.snews||[]).push(t);if(D)D.dirty=true;return null}
+function recallLoan(pid){const p=P(pid);if(!canRecall(p))return 'You can only recall him before or during the winter window.';const lc=club(p.club);const back=p.lo.w===C.winN?(p.lo.fee||0):0;if(back){my().cash-=back;lc.cash+=back;if(D&&!D.end)D.recv-=back}p.club=C.club;p.lo=null;p.loLow=null;p.recW=C.winN;const t=back?`${p.n} is recalled from ${lc.n} the same window he left, so you pay back their ${money(back)} loan fee.`:`${p.n} is recalled from ${lc.n}. They keep his loan fee.`;if(C.phase==='day'){news(t);reevaluate()}else (C.snews=C.snews||[]).push(t);if(D)D.dirty=true;return null}
 function sendBack(pid){const p=P(pid);if(!p||!p.loan)return;p.club=p.loan.from;p.w=p.loan.w;p.loan=null;C.loanOpts=(C.loanOpts||[]).filter(x=>x!==pid)}
 // --- nemesis
 function placeNemesis(){if(!C.nem)return;const m=my();const nc=club(C.nem.club);if(nc&&nc.t===m.t&&nc.id!==m.id)return;const cs=leagueOf(m.t).filter(c=>c.id!==m.id);if(!cs.length)return;const c=pick(cs);C.nem.club=c.id;(C.snews=C.snews||[]).push(pick([`${C.nem.n} takes over as director of football at ${c.n}. Of course he does.`,`Guess who's at ${c.n} now? ${C.nem.n}.`,`${C.nem.n} has followed you into ${theDiv(c.t)}. He's at ${c.n}.`]))}
